@@ -1,0 +1,57 @@
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+===== RRL-FER PHASE 2E REAL POSTER++ BRIDGE SMOKE =====
+CUDA_VISIBLE_DEVICES: 1
+Logical CUDA device: cuda:0
+CUDA device name: NVIDIA GeForce RTX 4090
+PyTorch: 2.1.2+cu118
+
+
+========================================================================================
+RUNNING POSTER++ 7-class
+========================================================================================
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+[PASS] POSTER++ 7-class direct logits: (1, 7)
+[PASS] POSTER++ 7-class middle map: (1, 128, 14, 14)
+[PASS] POSTER++ 7-class global representation: (1, 768)
+[PASS] POSTER++ 7-class hidden MobileFaceNet output: (1, 136)
+[PASS] POSTER++ 7-class disabled exact equivalence: True
+[PASS] POSTER++ 7-class zero-reliability logits identity: True
+[PASS] POSTER++ 7-class zero-reliability embedding identity: True
+[INFO] POSTER++ 7-class raw 136-D range: 0.110466 to 0.922001
+[INFO] POSTER++ 7-class predicted reliability range: 0.131041 to 0.134454
+[INFO] POSTER++ 7-class peak allocated GPU memory: 0.278 GiB
+
+========================================================================================
+RUNNING POSTER++ 8-class
+========================================================================================
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+[PASS] POSTER++ 8-class direct logits: (1, 8)
+[PASS] POSTER++ 8-class middle map: (1, 128, 14, 14)
+[PASS] POSTER++ 8-class global representation: (1, 768)
+[PASS] POSTER++ 8-class hidden MobileFaceNet output: (1, 136)
+[PASS] POSTER++ 8-class disabled exact equivalence: True
+[PASS] POSTER++ 8-class zero-reliability logits identity: True
+[PASS] POSTER++ 8-class zero-reliability embedding identity: True
+[INFO] POSTER++ 8-class raw 136-D range: 0.110466 to 0.922001
+[INFO] POSTER++ 8-class predicted reliability range: 0.088288 to 0.093399
+[INFO] POSTER++ 8-class peak allocated GPU memory: 0.279 GiB
+
+========================================================================================
+FINAL STATUS
+========================================================================================
+PASS
+Real seven-class and eight-class POSTER++ bridge tests passed.
+JSON report: /home/hifza/RRL_FER/audits/phase2/phase2e_real_poster_bridge_smoke.json

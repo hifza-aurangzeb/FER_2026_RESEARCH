@@ -33,6 +33,7 @@ class CRRFReasonerOutput:
     region_probabilities: Tensor
     reliability_factors: ReliabilityHeadOutput
     effective_reliability: Tensor
+    fusion_reliability: Tensor
     diffusion: EvidenceDiffusionOutput
     regional_evidence: Tensor
     reliable_mass: Tensor
@@ -102,6 +103,7 @@ class CRRFReasoner(nn.Module):
         face_support: Optional[Tensor] = None,
         reliability_override: Optional[Tensor] = None,
         detach_graph_inputs: bool = True,
+        detach_reliability_for_fusion: bool = True,
     ) -> CRRFReasonerOutput:
         if fused_feature_map.ndim != 4:
             raise ValueError(
@@ -191,15 +193,21 @@ class CRRFReasoner(nn.Module):
                 ).clamp(0.0, 1.0)
             )
 
+        fusion_reliability = (
+            effective_reliability.detach()
+            if detach_reliability_for_fusion
+            else effective_reliability
+        )
+
         diffusion_output = self.diffusion(
             regional_tokens=token_output.regional_tokens,
-            reliability=effective_reliability,
+            reliability=fusion_reliability,
             region_probabilities=region_probabilities,
             detach_graph_inputs=detach_graph_inputs,
         )
 
         regional_evidence = (
-            effective_reliability.unsqueeze(-1)
+            fusion_reliability.unsqueeze(-1)
             * diffusion_output.refined_tokens
         ).mean(dim=1)
 
@@ -215,6 +223,7 @@ class CRRFReasoner(nn.Module):
             region_probabilities=region_probabilities,
             reliability_factors=reliability_factors,
             effective_reliability=effective_reliability,
+            fusion_reliability=fusion_reliability,
             diffusion=diffusion_output,
             regional_evidence=regional_evidence,
             reliable_mass=reliable_mass,
