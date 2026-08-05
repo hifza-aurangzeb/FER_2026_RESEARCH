@@ -1,0 +1,444 @@
+========================================================================================
+PHASE 3H COMPACT POSTER++ INITIALIZATION CONTRACT
+========================================================================================
+
+========================================================================================
+SOURCE: affectnet7_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py
+sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+
+[IMPORTANT CALLS]
+  line 215: pyramid_trans_expr2( img_size=224, num_classes=7, )
+  line 486: torch.load( checkpoint_path, map_location=device, )
+  line 491: model.load_state_dict( checkpoint["state_dict"] )
+  line 499: optimizer.load_state_dict( checkpoint["optimizer"] )
+  line 507: scheduler.load_state_dict( checkpoint["scheduler"] )
+
+[DECISIVE SOURCE LINES]
+  00068:         "--resume",
+  00071:         help="Resume full training checkpoint.",
+  00077:         help="Evaluate a checkpoint without training.",
+  00451: def build_checkpoint(
+  00464:         "state_dict": model.state_dict(),
+  00465:         "optimizer": optimizer.state_dict(),
+  00466:         "scheduler": scheduler.state_dict(),
+  00479: def load_checkpoint(
+  00480:     checkpoint_path,
+  00486:     checkpoint = torch.load(
+  00487:         checkpoint_path,
+  00491:     model.load_state_dict(
+  00492:         checkpoint["state_dict"]
+  00497:         and "optimizer" in checkpoint
+  00499:         optimizer.load_state_dict(
+  00500:             checkpoint["optimizer"]
+  00505:         and "scheduler" in checkpoint
+  00507:         scheduler.load_state_dict(
+  00508:             checkpoint["scheduler"]
+  00511:     return checkpoint
+  00530:     checkpoint_path,
+  00534:     checkpoint = load_checkpoint(
+  00535:         checkpoint_path=checkpoint_path,
+  00564:     saved_metrics["checkpoint"] = str(
+  00565:         checkpoint_path
+  00567:     saved_metrics["checkpoint_epoch"] = int(
+  00568:         checkpoint["epoch"]
+  00593:     checkpoint_dir = (
+  00594:         output_dir / "checkpoints"
+  00600:     checkpoint_dir.mkdir(
+  00688:             checkpoint_path=Path(
+  00714:     if args.resume is not None:
+  00715:         checkpoint = load_checkpoint(
+  00716:             checkpoint_path=args.resume,
+  00724:             int(checkpoint["epoch"]) + 1
+  00727:             checkpoint.get(
+  00733:             checkpoint.get(
+  00739:             checkpoint.get(
+  00755:             f"Resumed from epoch {start_epoch - 1}"
+  00905:         checkpoint_state = build_checkpoint(
+  00920:             checkpoint_state,
+  00921:             checkpoint_dir
+  00922:             / "last_checkpoint.pth",
+  00927:                 checkpoint_state,
+  00928:                 checkpoint_dir
+  00934:                 checkpoint_state,
+  00935:                 checkpoint_dir
+  00991:         checkpoint_dir
+  00995:         checkpoint_dir
+  01008:                 checkpoint_path=(
+  01022:             "Best-accuracy checkpoint:",
+  01033:                 checkpoint_path=(
+  01047:             "Best-Macro-F1 checkpoint:",
+
+========================================================================================
+SOURCE: affectnet8_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py
+sha256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+
+[IMPORTANT CALLS]
+  line 215: pyramid_trans_expr2( img_size=224, num_classes=8, )
+  line 486: torch.load( checkpoint_path, map_location=device, )
+  line 491: model.load_state_dict( checkpoint["state_dict"] )
+  line 499: optimizer.load_state_dict( checkpoint["optimizer"] )
+  line 507: scheduler.load_state_dict( checkpoint["scheduler"] )
+
+[DECISIVE SOURCE LINES]
+  00068:         "--resume",
+  00071:         help="Resume full training checkpoint.",
+  00077:         help="Evaluate a checkpoint without training.",
+  00451: def build_checkpoint(
+  00464:         "state_dict": model.state_dict(),
+  00465:         "optimizer": optimizer.state_dict(),
+  00466:         "scheduler": scheduler.state_dict(),
+  00479: def load_checkpoint(
+  00480:     checkpoint_path,
+  00486:     checkpoint = torch.load(
+  00487:         checkpoint_path,
+  00491:     model.load_state_dict(
+  00492:         checkpoint["state_dict"]
+  00497:         and "optimizer" in checkpoint
+  00499:         optimizer.load_state_dict(
+  00500:             checkpoint["optimizer"]
+  00505:         and "scheduler" in checkpoint
+  00507:         scheduler.load_state_dict(
+  00508:             checkpoint["scheduler"]
+  00511:     return checkpoint
+  00530:     checkpoint_path,
+  00534:     checkpoint = load_checkpoint(
+  00535:         checkpoint_path=checkpoint_path,
+  00564:     saved_metrics["checkpoint"] = str(
+  00565:         checkpoint_path
+  00567:     saved_metrics["checkpoint_epoch"] = int(
+  00568:         checkpoint["epoch"]
+  00593:     checkpoint_dir = (
+  00594:         output_dir / "checkpoints"
+  00600:     checkpoint_dir.mkdir(
+  00688:             checkpoint_path=Path(
+  00714:     if args.resume is not None:
+  00715:         checkpoint = load_checkpoint(
+  00716:             checkpoint_path=args.resume,
+  00724:             int(checkpoint["epoch"]) + 1
+  00727:             checkpoint.get(
+  00733:             checkpoint.get(
+  00739:             checkpoint.get(
+  00755:             f"Resumed from epoch {start_epoch - 1}"
+  00905:         checkpoint_state = build_checkpoint(
+  00920:             checkpoint_state,
+  00921:             checkpoint_dir
+  00922:             / "last_checkpoint.pth",
+  00927:                 checkpoint_state,
+  00928:                 checkpoint_dir
+  00934:                 checkpoint_state,
+  00935:                 checkpoint_dir
+  00991:         checkpoint_dir
+  00995:         checkpoint_dir
+  01008:                 checkpoint_path=(
+  01022:             "Best-accuracy checkpoint:",
+  01033:                 checkpoint_path=(
+  01047:             "Best-Macro-F1 checkpoint:",
+
+========================================================================================
+SOURCE: rafdb_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py
+sha256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+
+[IMPORTANT CALLS]
+  line 210: pyramid_trans_expr2( img_size=224, num_classes=7, )
+  line 478: torch.load( checkpoint_path, map_location=device, )
+  line 483: model.load_state_dict( checkpoint["state_dict"] )
+  line 491: optimizer.load_state_dict( checkpoint["optimizer"] )
+  line 499: scheduler.load_state_dict( checkpoint["scheduler"] )
+
+[DECISIVE SOURCE LINES]
+  00066:         "--resume",
+  00069:         help="Resume full training checkpoint.",
+  00075:         help="Evaluate a checkpoint without training.",
+  00443: def build_checkpoint(
+  00456:         "state_dict": model.state_dict(),
+  00457:         "optimizer": optimizer.state_dict(),
+  00458:         "scheduler": scheduler.state_dict(),
+  00471: def load_checkpoint(
+  00472:     checkpoint_path,
+  00478:     checkpoint = torch.load(
+  00479:         checkpoint_path,
+  00483:     model.load_state_dict(
+  00484:         checkpoint["state_dict"]
+  00489:         and "optimizer" in checkpoint
+  00491:         optimizer.load_state_dict(
+  00492:             checkpoint["optimizer"]
+  00497:         and "scheduler" in checkpoint
+  00499:         scheduler.load_state_dict(
+  00500:             checkpoint["scheduler"]
+  00503:     return checkpoint
+  00522:     checkpoint_path,
+  00526:     checkpoint = load_checkpoint(
+  00527:         checkpoint_path=checkpoint_path,
+  00556:     saved_metrics["checkpoint"] = str(
+  00557:         checkpoint_path
+  00559:     saved_metrics["checkpoint_epoch"] = int(
+  00560:         checkpoint["epoch"]
+  00585:     checkpoint_dir = (
+  00586:         output_dir / "checkpoints"
+  00592:     checkpoint_dir.mkdir(
+  00680:             checkpoint_path=Path(
+  00706:     if args.resume is not None:
+  00707:         checkpoint = load_checkpoint(
+  00708:             checkpoint_path=args.resume,
+  00716:             int(checkpoint["epoch"]) + 1
+  00719:             checkpoint.get(
+  00725:             checkpoint.get(
+  00731:             checkpoint.get(
+  00747:             f"Resumed from epoch {start_epoch - 1}"
+  00897:         checkpoint_state = build_checkpoint(
+  00912:             checkpoint_state,
+  00913:             checkpoint_dir
+  00914:             / "last_checkpoint.pth",
+  00919:                 checkpoint_state,
+  00920:                 checkpoint_dir
+  00926:                 checkpoint_state,
+  00927:                 checkpoint_dir
+  00983:         checkpoint_dir
+  00987:         checkpoint_dir
+  01000:                 checkpoint_path=(
+  01014:             "Best-accuracy checkpoint:",
+  01025:                 checkpoint_path=(
+  01039:             "Best-Macro-F1 checkpoint:",
+
+========================================================================================
+SOURCE: fer2013_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py
+sha256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+
+[IMPORTANT CALLS]
+  line 214: pyramid_trans_expr2( img_size=224, num_classes=7, )
+  line 482: torch.load( checkpoint_path, map_location=device, )
+  line 487: model.load_state_dict( checkpoint["state_dict"] )
+  line 495: optimizer.load_state_dict( checkpoint["optimizer"] )
+  line 503: scheduler.load_state_dict( checkpoint["scheduler"] )
+
+[DECISIVE SOURCE LINES]
+  00066:         "--resume",
+  00069:         help="Resume full training checkpoint.",
+  00075:         help="Evaluate a checkpoint without training.",
+  00447: def build_checkpoint(
+  00460:         "state_dict": model.state_dict(),
+  00461:         "optimizer": optimizer.state_dict(),
+  00462:         "scheduler": scheduler.state_dict(),
+  00475: def load_checkpoint(
+  00476:     checkpoint_path,
+  00482:     checkpoint = torch.load(
+  00483:         checkpoint_path,
+  00487:     model.load_state_dict(
+  00488:         checkpoint["state_dict"]
+  00493:         and "optimizer" in checkpoint
+  00495:         optimizer.load_state_dict(
+  00496:             checkpoint["optimizer"]
+  00501:         and "scheduler" in checkpoint
+  00503:         scheduler.load_state_dict(
+  00504:             checkpoint["scheduler"]
+  00507:     return checkpoint
+  00526:     checkpoint_path,
+  00530:     checkpoint = load_checkpoint(
+  00531:         checkpoint_path=checkpoint_path,
+  00560:     saved_metrics["checkpoint"] = str(
+  00561:         checkpoint_path
+  00563:     saved_metrics["checkpoint_epoch"] = int(
+  00564:         checkpoint["epoch"]
+  00589:     checkpoint_dir = (
+  00590:         output_dir / "checkpoints"
+  00596:     checkpoint_dir.mkdir(
+  00684:             checkpoint_path=Path(
+  00710:     if args.resume is not None:
+  00711:         checkpoint = load_checkpoint(
+  00712:             checkpoint_path=args.resume,
+  00720:             int(checkpoint["epoch"]) + 1
+  00723:             checkpoint.get(
+  00729:             checkpoint.get(
+  00735:             checkpoint.get(
+  00751:             f"Resumed from epoch {start_epoch - 1}"
+  00901:         checkpoint_state = build_checkpoint(
+  00916:             checkpoint_state,
+  00917:             checkpoint_dir
+  00918:             / "last_checkpoint.pth",
+  00923:                 checkpoint_state,
+  00924:                 checkpoint_dir
+  00930:                 checkpoint_state,
+  00931:                 checkpoint_dir
+  00987:         checkpoint_dir
+  00991:         checkpoint_dir
+  01004:                 checkpoint_path=(
+  01018:             "Best-accuracy checkpoint:",
+  01029:                 checkpoint_path=(
+  01043:             "Best-Macro-F1 checkpoint:",
+
+========================================================================================
+SOURCE: expw_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py
+sha256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+
+[IMPORTANT CALLS]
+  line 214: pyramid_trans_expr2( img_size=224, num_classes=7, )
+  line 482: torch.load( checkpoint_path, map_location=device, )
+  line 487: model.load_state_dict( checkpoint["state_dict"] )
+  line 495: optimizer.load_state_dict( checkpoint["optimizer"] )
+  line 503: scheduler.load_state_dict( checkpoint["scheduler"] )
+
+[DECISIVE SOURCE LINES]
+  00066:         "--resume",
+  00069:         help="Resume full training checkpoint.",
+  00075:         help="Evaluate a checkpoint without training.",
+  00447: def build_checkpoint(
+  00460:         "state_dict": model.state_dict(),
+  00461:         "optimizer": optimizer.state_dict(),
+  00462:         "scheduler": scheduler.state_dict(),
+  00475: def load_checkpoint(
+  00476:     checkpoint_path,
+  00482:     checkpoint = torch.load(
+  00483:         checkpoint_path,
+  00487:     model.load_state_dict(
+  00488:         checkpoint["state_dict"]
+  00493:         and "optimizer" in checkpoint
+  00495:         optimizer.load_state_dict(
+  00496:             checkpoint["optimizer"]
+  00501:         and "scheduler" in checkpoint
+  00503:         scheduler.load_state_dict(
+  00504:             checkpoint["scheduler"]
+  00507:     return checkpoint
+  00526:     checkpoint_path,
+  00530:     checkpoint = load_checkpoint(
+  00531:         checkpoint_path=checkpoint_path,
+  00560:     saved_metrics["checkpoint"] = str(
+  00561:         checkpoint_path
+  00563:     saved_metrics["checkpoint_epoch"] = int(
+  00564:         checkpoint["epoch"]
+  00589:     checkpoint_dir = (
+  00590:         output_dir / "checkpoints"
+  00596:     checkpoint_dir.mkdir(
+  00684:             checkpoint_path=Path(
+  00710:     if args.resume is not None:
+  00711:         checkpoint = load_checkpoint(
+  00712:             checkpoint_path=args.resume,
+  00720:             int(checkpoint["epoch"]) + 1
+  00723:             checkpoint.get(
+  00729:             checkpoint.get(
+  00735:             checkpoint.get(
+  00751:             f"Resumed from epoch {start_epoch - 1}"
+  00901:         checkpoint_state = build_checkpoint(
+  00916:             checkpoint_state,
+  00917:             checkpoint_dir
+  00918:             / "last_checkpoint.pth",
+  00923:                 checkpoint_state,
+  00924:                 checkpoint_dir
+  00930:                 checkpoint_state,
+  00931:                 checkpoint_dir
+  00987:         checkpoint_dir
+  00991:         checkpoint_dir
+  01004:                 checkpoint_path=(
+  01018:             "Best-accuracy checkpoint:",
+  01029:                 checkpoint_path=(
+  01043:             "Best-Macro-F1 checkpoint:",
+
+========================================================================================
+SOURCE: poster7_model
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_7cls.py
+sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+
+[IMPORTANT CALLS]
+  line 34: model.load_state_dict(model_dict)
+  line 250: MobileFaceNet([112, 112], 136)
+  line 251: torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+  line 253: self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+  line 260: Backbone(50, 0.0, 'ir')
+  line 261: torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+  line 318: pyramid_trans_expr2()
+
+[DECISIVE SOURCE LINES]
+  00004: from .mobilefacenet import MobileFaceNet
+  00005: from .ir50 import Backbone
+  00006: from .pretrained_loader import load_ir50_pretrained
+  00012: def load_pretrained_weights(model, checkpoint):
+  00014:     if 'state_dict' in checkpoint:
+  00015:         state_dict = checkpoint['state_dict']
+  00017:         state_dict = checkpoint
+  00018:     model_dict = model.state_dict()
+  00019:     new_state_dict = collections.OrderedDict()
+  00021:     for k, v in state_dict.items():
+  00022:         # If the pretrained state_dict was saved as nn.DataParallel,
+  00023:         # keys would contain "module.", which should be ignored.
+  00024:         if k.startswith('module.'):
+  00027:             new_state_dict[k] = v
+  00031:     # new_state_dict.requires_grad = False
+  00032:     model_dict.update(new_state_dict)
+  00034:     model.load_state_dict(model_dict)
+  00250:         self.face_landback = MobileFaceNet([112, 112], 136)
+  00251:         face_landback_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+  00253:         self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+  00255:         for param in self.face_landback.parameters():
+  00261:         ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+  00263:         self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+========================================================================================
+SOURCE: poster8_model
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_8cls.py
+sha256: 0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674
+
+[IMPORTANT CALLS]
+  line 33: model.load_state_dict(model_dict)
+  line 248: MobileFaceNet([112, 112], 136)
+  line 249: torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+  line 251: self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+  line 258: Backbone(50, 0.0, 'ir')
+  line 259: torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+  line 315: pyramid_trans_expr2()
+
+[DECISIVE SOURCE LINES]
+  00004: from .mobilefacenet import MobileFaceNet
+  00005: from .ir50 import Backbone
+  00006: from .pretrained_loader import load_ir50_pretrained
+  00011: def load_pretrained_weights(model, checkpoint):
+  00013:     if 'state_dict' in checkpoint:
+  00014:         state_dict = checkpoint['state_dict']
+  00016:         state_dict = checkpoint
+  00017:     model_dict = model.state_dict()
+  00018:     new_state_dict = collections.OrderedDict()
+  00020:     for k, v in state_dict.items():
+  00021:         # If the pretrained state_dict was saved as nn.DataParallel,
+  00022:         # keys would contain "module.", which should be ignored.
+  00023:         if k.startswith('module.'):
+  00026:             new_state_dict[k] = v
+  00030:     # new_state_dict.requires_grad = False
+  00031:     model_dict.update(new_state_dict)
+  00033:     model.load_state_dict(model_dict)
+  00248:         self.face_landback = MobileFaceNet([112, 112], 136)
+  00249:         face_landback_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+  00251:         self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+  00253:         for param in self.face_landback.parameters():
+  00259:         ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+  00261:         self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+  00287:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+========================================================================================
+SOURCE: mobilefacenet
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/mobilefacenet.py
+sha256: 747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff
+
+[IMPORTANT CALLS]
+  <none>
+
+[DECISIVE SOURCE LINES]
+  00018: ##################################  MobileFaceNet #############################################################
+  00120: class MobileFaceNet(Module):
+  00122:         super(MobileFaceNet, self).__init__()
+  00177: # model = MobileFaceNet([112, 112],136)
+
+========================================================================================
+STATUS: PASS
+========================================================================================
