@@ -1,0 +1,64 @@
+--- third_party/posterv2_locked_v2/models/PosterV2_7cls.py	2026-08-05 21:51:28.232589266 +0800
++++ third_party/posterv2_locked_v2/models/PosterV2_8cls.py	2026-08-05 21:51:28.233589305 +0800
+@@ -4,11 +4,10 @@
+ from .mobilefacenet import MobileFaceNet
+ from .ir50 import Backbone
+ from .pretrained_loader import load_ir50_pretrained
+-from .vit_model import VisionTransformer, PatchEmbed
++from .vit_model_8 import VisionTransformer, PatchEmbed
+ from timm.models.layers import trunc_normal_, DropPath
+ from thop import profile
+ 
+-
+ def load_pretrained_weights(model, checkpoint):
+     import collections
+     if 'state_dict' in checkpoint:
+@@ -234,9 +233,8 @@
+         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+         return x
+ 
+-
+ class pyramid_trans_expr2(nn.Module):
+-    def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
++    def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+         super().__init__()
+ 
+         self.img_size = img_size
+@@ -248,17 +246,17 @@
+         self.window_size = window_size
+         self.N = [win * win for win in window_size]
+         self.face_landback = MobileFaceNet([112, 112], 136)
+-        face_landback_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
++        face_landback_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+                                               map_location=lambda storage, loc: storage)
+         self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+ 
+         for param in self.face_landback.parameters():
+             param.requires_grad = False
+ 
+-        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim)
++        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim, num_classes=num_classes)
+ 
+         self.ir_back = Backbone(50, 0.0, 'ir')
+-        ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
++        ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+ 
+         self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+ 
+@@ -295,7 +293,6 @@
+                      _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+ 
+         x_ir1, x_ir2, x_ir3 = self.ir_back(x)
+-    
+         x_ir1, x_ir2, x_ir3 = self.conv1(x_ir1), self.conv2(x_ir2), self.conv3(x_ir3)
+         x_window1, shortcut1 = self.window1(x_ir1)
+         x_window2, shortcut2 = self.window2(x_ir2)
+@@ -318,6 +315,4 @@
+     model = pyramid_trans_expr2()
+     img = torch.rand(size=(1,3,224,224))
+     flops, params = profile(model, inputs=(img,))
+-    print(f'flops:{flops/1000**3}G,params:{params/1000**2}M')
+-
+-
++    print(f'flops:{flops/1000**3}G,params:{params/1000**2}M')
+\ No newline at end of file

@@ -1,0 +1,20 @@
+--- third_party/posterv2_locked_v2/models/vit_model.py	2026-08-05 21:51:28.236589424 +0800
++++ third_party/posterv2_locked_v2/models/vit_model_8.py	2026-08-05 22:15:43.370797960 +0800
+@@ -26,7 +26,7 @@
+ from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+ from timm.models.registry import register_model
+ from timm.models.vision_transformer import _cfg, Mlp, Block
+-# from .ir50 import Backbone
++from .ir50 import Backbone
+ 
+ 
+ def conv3x3(in_planes, out_planes, stride=1, groups=1, dilation=1):
+@@ -511,7 +511,7 @@
+ 
+ 
+ class VisionTransformer(nn.Module):
+-    def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=7,
++    def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=8,
+                  embed_dim=768, depth=6, num_heads=8, mlp_ratio=4.0, qkv_bias=True,
+                  qk_scale=None, representation_size=None, distilled=False, drop_ratio=0.,
+                  attn_drop_ratio=0., drop_path_ratio=0., embed_layer=PatchEmbed, norm_layer=None,

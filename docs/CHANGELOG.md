@@ -11,3 +11,20 @@
 - Created research requirements lock v1.
 - Created engineering requirements lock v1.
 - Created controlled development plan v1.
+
+## 2026-08-05: POSTER++ provenance snapshot v2
+
+- Identified a false positive in the first dependency-closure audit.
+- Confirmed that `PosterV2_8cls.py` imports `vit_model_8.py`.
+- Preserved the original immutable POSTER++ snapshot v1 unchanged.
+- Created dependency-complete POSTER++ snapshot v2.
+- Added an explicit audit correction record.
+
+## 2026-08-05: Phase 1B adaptation design
+
+- Completed the corrected dependency-closure audit.
+- Confirmed complete seven-class and eight-class POSTER++ dependencies.
+- Confirmed that the ViT implementations differ only in class-count default
+  and an unused import.
+- Approved one configurable active POSTER++ baseline.
+- Prohibited computational refactoring until numerical equivalence passes.

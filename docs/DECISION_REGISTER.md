@@ -63,3 +63,34 @@ Reserve GPU 0 for the final POSTER++ AffectNet-8 seed 44 run until completion.
 Reason:
 
 Prevent interference with the final baseline training session.
+
+## D-007: Unified configurable POSTER++ baseline
+
+Decision:
+
+Implement one active POSTER++ baseline supporting both seven and eight output
+classes through an explicit `num_classes` argument.
+
+Reason:
+
+The dependency-complete source audit showed that the seven-class and
+eight-class implementations differ operationally only in class-count defaults
+and explicit class-count forwarding. The remaining differences are an unused
+import, path-string formatting, and whitespace.
+
+Condition:
+
+This decision remains subject to exact state-dictionary and numerical
+equivalence tests for both class counts.
+
+## D-008: No baseline refactoring before equivalence
+
+Decision:
+
+Preserve the original forward computation and internal module names during
+Phase 1B.
+
+Reason:
+
+This minimizes the number of possible explanations for any mismatch between
+the frozen POSTER++ reference and the independent RRL-FER baseline.
