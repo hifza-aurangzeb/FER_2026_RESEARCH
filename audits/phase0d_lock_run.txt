@@ -1,0 +1,86 @@
+===== RRL-FER PHASE 0D =====
+Date: 2026-08-05T21:53:41+08:00
+Project: /home/hifza/RRL_FER
+Baseline: /home/hifza/POSTER_V2
+Environment: rrlfer
+
+===== REQUIRED FILE CHECK =====
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/data_preprocessing/sam.py
+[FOUND]   /home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py
+[FOUND]   /home/hifza/RRL_FER/assets/pretrained/ir50.pth
+[FOUND]   /home/hifza/RRL_FER/assets/pretrained/mobilefacenet_model_best.pth.tar
+
+===== BASELINE REVISION =====
+18de5591c3fa0b7b22bb9fe2d61e7f813e6e3b08
+
+===== SOURCE CHECKSUM GENERATION =====
+Generated:
+  /home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS
+  /home/hifza/RRL_FER/assets/pretrained/SHA256SUMS
+
+===== CONDA ENVIRONMENT LOCK =====
+
+===== PIP ENVIRONMENT LOCK =====
+No broken requirements found.
+
+===== RUNTIME ENVIRONMENT AUDIT =====
+Date: 2026-08-05T21:53:46+08:00
+Host: wslab
+Project: /home/hifza/RRL_FER
+Environment: rrlfer
+Python executable: /home/hifza/miniconda3/envs/rrlfer/bin/python
+
+Python 3.9.25
+
+Platform: Linux-6.8.0-124-generic-x86_64-with-glibc2.35
+Python: 3.9.25
+NumPy: 1.26.4
+PyTorch: 2.1.2+cu118
+torchvision: 0.16.2+cu118
+timm: 0.6.13
+PyTorch compiled CUDA: 11.8
+cuDNN: 8700
+
+===== NVIDIA DRIVER INVENTORY =====
+0, NVIDIA GeForce RTX 4090, 575.64.03, 24564 MiB
+1, NVIDIA GeForce RTX 4090, 575.64.03, 24564 MiB
+
+===== CHECKSUM VERIFICATION =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/BASELINE_GIT_REVISION.txt: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/data_preprocessing/sam.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/__init__.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py: OK
+/home/hifza/RRL_FER/assets/pretrained/ir50.pth: OK
+/home/hifza/RRL_FER/assets/pretrained/mobilefacenet_model_best.pth.tar: OK
+
+===== IMMUTABILITY PERMISSIONS =====
+Vendored baseline snapshot is now read-only.
+Pretrained assets are now read-only.
+
+===== FINAL STATUS =====
+PASS
+Summary: /home/hifza/RRL_FER/audits/phase0/phase0d_summary.txt

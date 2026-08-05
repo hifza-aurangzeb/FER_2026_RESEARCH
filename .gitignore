@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Runtime artifacts
+runs/logs/*
+runs/checkpoints/*
+runs/results/*
+!runs/logs/.gitkeep
+!runs/checkpoints/.gitkeep
+!runs/results/.gitkeep
+
+# Model and training binaries
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.onnx
+
+# Preserve pretrained checksums, but not binary weights
+!assets/pretrained/SHA256SUMS
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.log
+nohup.out
+
+# Generated plots and local reports
+artifacts/
+outputs/
+
+# Dataset content must remain external
+data/
+datasets_raw/

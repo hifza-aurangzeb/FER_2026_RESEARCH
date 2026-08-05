@@ -1,0 +1,11 @@
+destination	source
+models/PosterV2_7cls.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/PosterV2_7cls.py
+models/PosterV2_8cls.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/PosterV2_8cls.py
+models/ir50.py	/home/hifza/POSTER_V2/models/ir50.py
+models/mobilefacenet.py	/home/hifza/POSTER_V2/models/mobilefacenet.py
+models/vit_model.py	/home/hifza/POSTER_V2/models/vit_model.py
+models/pretrained_loader.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/pretrained_loader.py
+data_preprocessing/sam.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/sam.py
+datasets/	/home/hifza/POSTER_V2/datasets/
+evaluation/fer_metrics.py	/home/hifza/POSTER_V2/evaluation/fer_metrics.py
+training_reference/	/home/hifza/POSTER_V2 controlled locked training entrypoints

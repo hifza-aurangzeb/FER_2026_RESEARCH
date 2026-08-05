@@ -1,0 +1,20 @@
+Date: 2026-08-05T21:53:46+08:00
+Host: wslab
+Project: /home/hifza/RRL_FER
+Environment: rrlfer
+Python executable: /home/hifza/miniconda3/envs/rrlfer/bin/python
+
+Python 3.9.25
+
+Platform: Linux-6.8.0-124-generic-x86_64-with-glibc2.35
+Python: 3.9.25
+NumPy: 1.26.4
+PyTorch: 2.1.2+cu118
+torchvision: 0.16.2+cu118
+timm: 0.6.13
+PyTorch compiled CUDA: 11.8
+cuDNN: 8700
+
+===== NVIDIA DRIVER INVENTORY =====
+0, NVIDIA GeForce RTX 4090, 575.64.03, 24564 MiB
+1, NVIDIA GeForce RTX 4090, 575.64.03, 24564 MiB

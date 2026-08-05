@@ -1,0 +1,871 @@
+===== RRL-P RUNTIME TENSOR CHECK =====
+Python: 3.9.25 (main, Nov  3 2025, 22:33:05) 
+[GCC 11.2.0]
+Platform: Linux-6.8.0-124-generic-x86_64-with-glibc2.35
+PyTorch: 2.1.2+cu118
+CUDA available: True
+Selected device: cuda:0
+CUDA runtime: 11.8
+GPU: NVIDIA GeForce RTX 4090
+
+===== MODEL INITIALIZATION =====
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+
+===== PARAMETER COUNTS =====
+whole_model: total=58,316,594, trainable=57,309,346, frozen=1,007,248
+landmark_backbone: total=1,007,248, trainable=0, frozen=1,007,248
+ir50_backbone: total=30,459,584, trainable=30,459,584, frozen=0
+vision_transformer: total=17,097,300, trainable=17,097,300, frozen=0
+
+===== FORWARD PASS =====
+Input: torch.Size([1, 3, 224, 224])
+Output: torch.Size([1, 7])
+Output finite: True
+
+===== CAPTURED TENSOR STRUCTURES =====
+
+[face_landback]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          3,
+          112,
+          112
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          64,
+          28,
+          28
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          128,
+          14,
+          14
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          512,
+          7,
+          7
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  }
+}
+
+[ir_back]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          64,
+          56,
+          56
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          128,
+          28,
+          28
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          256,
+          14,
+          14
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  }
+}
+
+[conv1]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          64,
+          56,
+          56
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[conv2]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          128,
+          28,
+          28
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      128,
+      14,
+      14
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[conv3]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          256,
+          14,
+          14
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      256,
+      7,
+      7
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[attn1]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          784,
+          64
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          1,
+          2,
+          784,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      784,
+      64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[attn2]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          196,
+          128
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          1,
+          4,
+          196,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      196,
+      128
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[attn3]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          49,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          1,
+          8,
+          49,
+          32
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      49,
+      256
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[ffn1_cross_fused]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          784,
+          64
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          28,
+          28,
+          64
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      28,
+      28,
+      64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[ffn2_cross_fused]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          196,
+          128
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          14,
+          14,
+          128
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      14,
+      14,
+      128
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[ffn3_cross_fused]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          49,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      },
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          7,
+          7,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      7,
+      7,
+      256
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[embed_q]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          64,
+          28,
+          28
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      768,
+      7,
+      7
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[embed_k]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          128,
+          14,
+          14
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      768,
+      7,
+      7
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[embed_v]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          256,
+          7,
+          7
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      49,
+      768
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[vit_blocks]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          148,
+          768
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      148,
+      768
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[vit_norm]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          148,
+          768
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      148,
+      768
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[vit_se_block]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      768
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[vit_classifier]
+{
+  "input": {
+    "type": "tuple",
+    "items": [
+      {
+        "type": "tensor",
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0",
+        "finite": true
+      }
+    ]
+  },
+  "output": {
+    "type": "tensor",
+    "shape": [
+      1,
+      7
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "finite": true
+  }
+}
+
+[model_input]
+{
+  "type": "tensor",
+  "shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "dtype": "torch.float32",
+  "device": "cuda:0",
+  "finite": true
+}
+
+[model_output]
+{
+  "type": "tensor",
+  "shape": [
+    1,
+    7
+  ],
+  "dtype": "torch.float32",
+  "device": "cuda:0",
+  "finite": true
+}
+
+===== EXPECTED SHAPE CHECKS =====
+[PASS] ffn1_cross_fused: expected=[1, 28, 28, 64], actual=[1, 28, 28, 64]
+[PASS] ffn2_cross_fused: expected=[1, 14, 14, 128], actual=[1, 14, 14, 128]
+[PASS] ffn3_cross_fused: expected=[1, 7, 7, 256], actual=[1, 7, 7, 256]
+[PASS] embed_q: expected=[1, 768, 7, 7], actual=[1, 768, 7, 7]
+[PASS] embed_k: expected=[1, 768, 7, 7], actual=[1, 768, 7, 7]
+[PASS] embed_v: expected=[1, 49, 768], actual=[1, 49, 768]
+[PASS] vit_blocks: expected=[1, 148, 768], actual=[1, 148, 768]
+[PASS] vit_norm: expected=[1, 148, 768], actual=[1, 148, 768]
+[PASS] vit_se_block: expected=[1, 768], actual=[1, 768]
+[PASS] vit_classifier: expected=[1, 7], actual=[1, 7]
+[PASS] model_output: expected=[1, 7], actual=[1, 7]
+
+JSON report: /home/hifza/POSTER_V2/rrl_audit/runtime_tensor_shapes.json
+FINAL STATUS: PASS
+
+===== SOURCE: pyramid_trans_expr2.forward =====
+    def forward(self, x):
+        x_face = F.interpolate(x, size=112)
+        x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+        x_face3 = self.last_face_conv(x_face3)
+        x_face1, x_face2, x_face3 = _to_channel_last(x_face1), _to_channel_last(x_face2), _to_channel_last(x_face3)
+
+        q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+                     _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+                     _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+
+        x_ir1, x_ir2, x_ir3 = self.ir_back(x)
+    
+        x_ir1, x_ir2, x_ir3 = self.conv1(x_ir1), self.conv2(x_ir2), self.conv3(x_ir3)
+        x_window1, shortcut1 = self.window1(x_ir1)
+        x_window2, shortcut2 = self.window2(x_ir2)
+        x_window3, shortcut3 = self.window3(x_ir3)
+
+        o1, o2, o3 = self.attn1(x_window1, q1), self.attn2(x_window2, q2), self.attn3(x_window3, q3)
+
+        o1, o2, o3 = self.ffn1(o1, shortcut1), self.ffn2(o2, shortcut2), self.ffn3(o3, shortcut3)
+
+        o1, o2, o3 = _to_channel_first(o1), _to_channel_first(o2), _to_channel_first(o3)
+
+        o1, o2, o3 = self.embed_q(o1).flatten(2).transpose(1, 2), self.embed_k(o2).flatten(2).transpose(1, 2), self.embed_v(o3)
+
+        o = torch.cat([o1, o2, o3], dim=1)
+
+        out = self.VIT(o)
+        return out
+
+
+===== SOURCE: MobileFaceNet.forward =====
+    def forward(self, x):
+        out = self.conv1(x)
+        # print(out.shape)
+        out = self.conv2_dw(out)
+        # print(out.shape)
+        out = self.conv_23(out)
+        # print(out.shape)
+        out3 = self.conv_3(out)
+        # print(out.shape)
+        out = self.conv_34(out3)
+        # print(out.shape)
+        out4 = self.conv_4(out)  # [128, 14, 14]
+        # print(out.shape)
+        out = self.conv_45(out4)  # [128, 7, 7]
+        # print(out.shape)
+        out = self.conv_5(out)  # [128, 7, 7]
+        # print(out.shape)
+        conv_features = self.conv_6_sep(out)    ##### [B, 512, 7, 7]
+        out = self.output_layer(conv_features)  ##### [B, 136]
+        return out3, out4, conv_features
+
+
+===== SOURCE: IR50 Backbone.forward =====
+    def forward(self, x):
+        x = F.interpolate(x, size=112)
+        x = self.input_layer(x)
+        x1 = self.body1(x)
+        x2 = self.body2(x1)
+        x3 = self.body3(x2)
+
+        # x = self.output_layer(x)
+        # return l2_norm(x)
+
+        return x1, x2, x3
+
+
+===== SOURCE: VisionTransformer.forward_features =====
+    def forward_features(self, x):
+        # [B, C, H, W] -> [B, num_patches, embed_dim]
+        # x = self.patch_embed(x)  # [B, 196, 768]
+        # [1, 1, 768] -> [B, 1, 768]
+        # print(x.shape)
+
+        cls_token = self.cls_token.expand(x.shape[0], -1, -1)
+        if self.dist_token is None:
+            x = torch.cat((cls_token, x), dim=1)  # [B, 197, 768]
+        else:
+            x = torch.cat((cls_token, self.dist_token.expand(x.shape[0], -1, -1), x), dim=1)
+        # print(x.shape)
+        x = self.pos_drop(x + self.pos_embed)
+        x = self.blocks(x)
+        x = self.norm(x)
+        if self.dist_token is None:
+            return self.pre_logits(x[:, 0])
+        else:
+            return x[:, 0], x[:, 1]
+
