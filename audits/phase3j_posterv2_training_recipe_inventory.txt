@@ -1,0 +1,1386 @@
+===== PHASE 3J EXACT POSTER++ TRAINING RECIPES =====
+
+========================================================================================
+DATASET: affectnet7
+========================================================================================
+source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py
+sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+
+----- ARGUMENT DEFAULTS -----
+line 48: parser.add_argument( "--output-dir", type=str, default="results/posterv2_affectnet7_seed42", )
+line 54: parser.add_argument("--epochs", type=int, default=200)
+line 55: parser.add_argument("--patience", type=int, default=15)
+line 56: parser.add_argument("--batch-size", type=int, default=144)
+line 57: parser.add_argument("--workers", type=int, default=4)
+line 59: parser.add_argument("--lr", type=float, default=1e-6)
+line 61: parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+line 62: parser.add_argument("--sam-rho", type=float, default=0.05)
+line 64: parser.add_argument("--seed", type=int, default=42)
+line 67: parser.add_argument( "--resume", type=str, default=None, help="Resume full training checkpoint.", )
+line 73: parser.add_argument( "--evaluate", type=str, default=None, help="Evaluate a checkpoint without training.", )
+line 80: parser.add_argument( "--max-train-batches", type=int, default=None, help="Debugging only. Limit training batches.", )
+line 86: parser.add_argument( "--max-val-batches", type=int, default=None, help="Debugging only. Limit validation batches.", )
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, sampler=train_sampler, shuffle=False, drop_last=False, **common_loader_args, )
+line 198: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 215: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 228: SAM( model.parameters(), base_optimizer, lr=args.lr, weight_decay=args.weight_decay, rho=args.sam_rho, adaptive=False, )
+line 237: torch.optim.lr_scheduler.ExponentialLR( optimizer.base_optimizer, gamma=args.scheduler_gamma, )
+line 287: optimizer.first_step(zero_grad=True)
+line 296: optimizer.second_step(zero_grad=True)
+line 447: torch.save(state, temporary_path)
+line 486: torch.load( checkpoint_path, map_location=device, )
+line 491: model.load_state_dict( checkpoint["state_dict"] )
+line 499: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 507: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 661: nn.CrossEntropyLoss()
+line 794: scheduler.step()
+
+----- EARLY STOPPING / SCHEDULER CONTEXT -----
+[CONTEXT] lines 50-60
+00050:         type=str,
+00051:         default="results/posterv2_affectnet7_seed42",
+00052:     )
+00053: 
+00054:     parser.add_argument("--epochs", type=int, default=200)
+00055:     parser.add_argument("--patience", type=int, default=15)
+00056:     parser.add_argument("--batch-size", type=int, default=144)
+00057:     parser.add_argument("--workers", type=int, default=4)
+00058: 
+00059:     parser.add_argument("--lr", type=float, default=1e-6)
+00060:     parser.add_argument("--weight-decay", type=float, default=0.0)
+
+[CONTEXT] lines 452-473
+00452:     epoch,
+00453:     model,
+00454:     optimizer,
+00455:     scheduler,
+00456:     args,
+00457:     best_accuracy,
+00458:     best_macro_f1,
+00459:     epochs_no_improve,
+00460:     val_metrics,
+00461: ):
+00462:     return {
+00463:         "epoch": epoch,
+00464:         "state_dict": model.state_dict(),
+00465:         "optimizer": optimizer.state_dict(),
+00466:         "scheduler": scheduler.state_dict(),
+00467:         "best_accuracy": best_accuracy,
+00468:         "best_macro_f1": best_macro_f1,
+00469:         "epochs_no_improve": epochs_no_improve,
+00470:         "validation_metrics": val_metrics,
+00471:         "seed": args.seed,
+00472:         "arguments": vars(args),
+00473:         "class_names": list(
+
+[CONTEXT] lines 704-715
+00704:         model,
+00705:         args,
+00706:     )
+00707: 
+00708:     start_epoch = 1
+00709:     best_accuracy = -1.0
+00710:     best_macro_f1 = -1.0
+00711:     epochs_no_improve = 0
+00712:     history = []
+00713: 
+00714:     if args.resume is not None:
+00715:         checkpoint = load_checkpoint(
+
+[CONTEXT] lines 721-739
+00721:         )
+00722: 
+00723:         start_epoch = (
+00724:             int(checkpoint["epoch"]) + 1
+00725:         )
+00726:         best_accuracy = float(
+00727:             checkpoint.get(
+00728:                 "best_accuracy",
+00729:                 -1.0,
+00730:             )
+00731:         )
+00732:         best_macro_f1 = float(
+00733:             checkpoint.get(
+00734:                 "best_macro_f1",
+00735:                 -1.0,
+00736:             )
+00737:         )
+00738:         epochs_no_improve = int(
+00739:             checkpoint.get(
+
+[CONTEXT] lines 789-820
+00789:             criterion=criterion,
+00790:             device=device,
+00791:             max_batches=args.max_val_batches,
+00792:         )
+00793: 
+00794:         scheduler.step()
+00795: 
+00796:         accuracy_improved = (
+00797:             val_metrics["accuracy"]
+00798:             > best_accuracy
+00799:         )
+00800: 
+00801:         macro_f1_improved = (
+00802:             val_metrics["macro_f1"]
+00803:             > best_macro_f1
+00804:         )
+00805: 
+00806:         if accuracy_improved:
+00807:             best_accuracy = (
+00808:                 val_metrics["accuracy"]
+00809:             )
+00810:             epochs_no_improve = 0
+00811:         else:
+00812:             epochs_no_improve += 1
+00813: 
+00814:         if macro_f1_improved:
+00815:             best_macro_f1 = (
+00816:                 val_metrics["macro_f1"]
+00817:             )
+00818: 
+00819:         epoch_record = {
+00820:             "epoch": epoch,
+
+[CONTEXT] lines 879-893
+00879:             "val_duration_seconds": (
+00880:                 val_metrics[
+00881:                     "duration_seconds"
+00882:                 ]
+00883:             ),
+00884:             "best_accuracy": (
+00885:                 best_accuracy
+00886:             ),
+00887:             "best_macro_f1": (
+00888:                 best_macro_f1
+00889:             ),
+00890:             "epochs_no_improve": (
+00891:                 epochs_no_improve
+00892:             ),
+00893:         }
+
+[CONTEXT] lines 906-917
+00906:             epoch=epoch,
+00907:             model=model,
+00908:             optimizer=optimizer,
+00909:             scheduler=scheduler,
+00910:             args=args,
+00911:             best_accuracy=best_accuracy,
+00912:             best_macro_f1=best_macro_f1,
+00913:             epochs_no_improve=(
+00914:                 epochs_no_improve
+00915:             ),
+00916:             val_metrics=val_metrics,
+00917:         )
+
+[CONTEXT] lines 924-941
+00924: 
+00925:         if accuracy_improved:
+00926:             atomic_torch_save(
+00927:                 checkpoint_state,
+00928:                 checkpoint_dir
+00929:                 / "best_accuracy.pth",
+00930:             )
+00931: 
+00932:         if macro_f1_improved:
+00933:             atomic_torch_save(
+00934:                 checkpoint_state,
+00935:                 checkpoint_dir
+00936:                 / "best_macro_f1.pth",
+00937:             )
+00938: 
+00939:         print(
+00940:             f"Train loss: "
+00941:             f"{train_metrics['loss']:.5f}"
+
+[CONTEXT] lines 964-1018
+00964:             f"Validation ECE: "
+00965:             f"{val_metrics['ece']:.5f}"
+00966:         )
+00967:         print(
+00968:             f"Best accuracy: "
+00969:             f"{best_accuracy * 100:.3f}%"
+00970:         )
+00971:         print(
+00972:             f"Best Macro F1: "
+00973:             f"{best_macro_f1 * 100:.3f}%"
+00974:         )
+00975:         print(
+00976:             f"No accuracy improvement: "
+00977:             f"{epochs_no_improve}/"
+00978:             f"{args.patience}"
+00979:         )
+00980: 
+00981:         if (
+00982:             epochs_no_improve
+00983:             >= args.patience
+00984:         ):
+00985:             print(
+00986:                 "Early stopping activated."
+00987:             )
+00988:             break
+00989: 
+00990:     best_accuracy_path = (
+00991:         checkpoint_dir
+00992:         / "best_accuracy.pth"
+00993:     )
+00994:     best_macro_f1_path = (
+00995:         checkpoint_dir
+00996:         / "best_macro_f1.pth"
+00997:     )
+00998: 
+00999:     print("\nRunning final full evaluations...")
+01000: 
+01001:     if best_accuracy_path.is_file():
+01002:         accuracy_metrics = (
+01003:             save_full_evaluation(
+01004:                 model=model,
+01005:                 loader=val_loader,
+01006:                 criterion=criterion,
+01007:                 device=device,
+01008:                 checkpoint_path=(
+01009:                     best_accuracy_path
+01010:                 ),
+01011:                 evaluation_dir=(
+01012:                     evaluation_root
+01013:                     / "best_accuracy"
+01014:                 ),
+01015:                 max_val_batches=(
+01016:                     args.max_val_batches
+01017:                 ),
+01018:             )
+
+[CONTEXT] lines 1021-1043
+01021:         print(
+01022:             "Best-accuracy checkpoint:",
+01023:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01024:         )
+01025: 
+01026:     if best_macro_f1_path.is_file():
+01027:         macro_metrics = (
+01028:             save_full_evaluation(
+01029:                 model=model,
+01030:                 loader=val_loader,
+01031:                 criterion=criterion,
+01032:                 device=device,
+01033:                 checkpoint_path=(
+01034:                     best_macro_f1_path
+01035:                 ),
+01036:                 evaluation_dir=(
+01037:                     evaluation_root
+01038:                     / "best_macro_f1"
+01039:                 ),
+01040:                 max_val_batches=(
+01041:                     args.max_val_batches
+01042:                 ),
+01043:             )
+
+========================================================================================
+DATASET: affectnet8
+========================================================================================
+source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py
+sha256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+
+----- ARGUMENT DEFAULTS -----
+line 48: parser.add_argument( "--output-dir", type=str, default="results/posterv2_affectnet8_seed42", )
+line 54: parser.add_argument("--epochs", type=int, default=200)
+line 55: parser.add_argument("--patience", type=int, default=15)
+line 56: parser.add_argument("--batch-size", type=int, default=144)
+line 57: parser.add_argument("--workers", type=int, default=4)
+line 59: parser.add_argument("--lr", type=float, default=1e-6)
+line 61: parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+line 62: parser.add_argument("--sam-rho", type=float, default=0.05)
+line 64: parser.add_argument("--seed", type=int, default=42)
+line 67: parser.add_argument( "--resume", type=str, default=None, help="Resume full training checkpoint.", )
+line 73: parser.add_argument( "--evaluate", type=str, default=None, help="Evaluate a checkpoint without training.", )
+line 80: parser.add_argument( "--max-train-batches", type=int, default=None, help="Debugging only. Limit training batches.", )
+line 86: parser.add_argument( "--max-val-batches", type=int, default=None, help="Debugging only. Limit validation batches.", )
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, sampler=train_sampler, shuffle=False, drop_last=False, **common_loader_args, )
+line 198: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 215: pyramid_trans_expr2( img_size=224, num_classes=8, )
+line 228: SAM( model.parameters(), base_optimizer, lr=args.lr, weight_decay=args.weight_decay, rho=args.sam_rho, adaptive=False, )
+line 237: torch.optim.lr_scheduler.ExponentialLR( optimizer.base_optimizer, gamma=args.scheduler_gamma, )
+line 287: optimizer.first_step(zero_grad=True)
+line 296: optimizer.second_step(zero_grad=True)
+line 447: torch.save(state, temporary_path)
+line 486: torch.load( checkpoint_path, map_location=device, )
+line 491: model.load_state_dict( checkpoint["state_dict"] )
+line 499: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 507: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 661: nn.CrossEntropyLoss()
+line 794: scheduler.step()
+
+----- EARLY STOPPING / SCHEDULER CONTEXT -----
+[CONTEXT] lines 50-60
+00050:         type=str,
+00051:         default="results/posterv2_affectnet8_seed42",
+00052:     )
+00053: 
+00054:     parser.add_argument("--epochs", type=int, default=200)
+00055:     parser.add_argument("--patience", type=int, default=15)
+00056:     parser.add_argument("--batch-size", type=int, default=144)
+00057:     parser.add_argument("--workers", type=int, default=4)
+00058: 
+00059:     parser.add_argument("--lr", type=float, default=1e-6)
+00060:     parser.add_argument("--weight-decay", type=float, default=0.0)
+
+[CONTEXT] lines 452-473
+00452:     epoch,
+00453:     model,
+00454:     optimizer,
+00455:     scheduler,
+00456:     args,
+00457:     best_accuracy,
+00458:     best_macro_f1,
+00459:     epochs_no_improve,
+00460:     val_metrics,
+00461: ):
+00462:     return {
+00463:         "epoch": epoch,
+00464:         "state_dict": model.state_dict(),
+00465:         "optimizer": optimizer.state_dict(),
+00466:         "scheduler": scheduler.state_dict(),
+00467:         "best_accuracy": best_accuracy,
+00468:         "best_macro_f1": best_macro_f1,
+00469:         "epochs_no_improve": epochs_no_improve,
+00470:         "validation_metrics": val_metrics,
+00471:         "seed": args.seed,
+00472:         "arguments": vars(args),
+00473:         "class_names": list(
+
+[CONTEXT] lines 704-715
+00704:         model,
+00705:         args,
+00706:     )
+00707: 
+00708:     start_epoch = 1
+00709:     best_accuracy = -1.0
+00710:     best_macro_f1 = -1.0
+00711:     epochs_no_improve = 0
+00712:     history = []
+00713: 
+00714:     if args.resume is not None:
+00715:         checkpoint = load_checkpoint(
+
+[CONTEXT] lines 721-739
+00721:         )
+00722: 
+00723:         start_epoch = (
+00724:             int(checkpoint["epoch"]) + 1
+00725:         )
+00726:         best_accuracy = float(
+00727:             checkpoint.get(
+00728:                 "best_accuracy",
+00729:                 -1.0,
+00730:             )
+00731:         )
+00732:         best_macro_f1 = float(
+00733:             checkpoint.get(
+00734:                 "best_macro_f1",
+00735:                 -1.0,
+00736:             )
+00737:         )
+00738:         epochs_no_improve = int(
+00739:             checkpoint.get(
+
+[CONTEXT] lines 789-820
+00789:             criterion=criterion,
+00790:             device=device,
+00791:             max_batches=args.max_val_batches,
+00792:         )
+00793: 
+00794:         scheduler.step()
+00795: 
+00796:         accuracy_improved = (
+00797:             val_metrics["accuracy"]
+00798:             > best_accuracy
+00799:         )
+00800: 
+00801:         macro_f1_improved = (
+00802:             val_metrics["macro_f1"]
+00803:             > best_macro_f1
+00804:         )
+00805: 
+00806:         if accuracy_improved:
+00807:             best_accuracy = (
+00808:                 val_metrics["accuracy"]
+00809:             )
+00810:             epochs_no_improve = 0
+00811:         else:
+00812:             epochs_no_improve += 1
+00813: 
+00814:         if macro_f1_improved:
+00815:             best_macro_f1 = (
+00816:                 val_metrics["macro_f1"]
+00817:             )
+00818: 
+00819:         epoch_record = {
+00820:             "epoch": epoch,
+
+[CONTEXT] lines 879-893
+00879:             "val_duration_seconds": (
+00880:                 val_metrics[
+00881:                     "duration_seconds"
+00882:                 ]
+00883:             ),
+00884:             "best_accuracy": (
+00885:                 best_accuracy
+00886:             ),
+00887:             "best_macro_f1": (
+00888:                 best_macro_f1
+00889:             ),
+00890:             "epochs_no_improve": (
+00891:                 epochs_no_improve
+00892:             ),
+00893:         }
+
+[CONTEXT] lines 906-917
+00906:             epoch=epoch,
+00907:             model=model,
+00908:             optimizer=optimizer,
+00909:             scheduler=scheduler,
+00910:             args=args,
+00911:             best_accuracy=best_accuracy,
+00912:             best_macro_f1=best_macro_f1,
+00913:             epochs_no_improve=(
+00914:                 epochs_no_improve
+00915:             ),
+00916:             val_metrics=val_metrics,
+00917:         )
+
+[CONTEXT] lines 924-941
+00924: 
+00925:         if accuracy_improved:
+00926:             atomic_torch_save(
+00927:                 checkpoint_state,
+00928:                 checkpoint_dir
+00929:                 / "best_accuracy.pth",
+00930:             )
+00931: 
+00932:         if macro_f1_improved:
+00933:             atomic_torch_save(
+00934:                 checkpoint_state,
+00935:                 checkpoint_dir
+00936:                 / "best_macro_f1.pth",
+00937:             )
+00938: 
+00939:         print(
+00940:             f"Train loss: "
+00941:             f"{train_metrics['loss']:.5f}"
+
+[CONTEXT] lines 964-1018
+00964:             f"Validation ECE: "
+00965:             f"{val_metrics['ece']:.5f}"
+00966:         )
+00967:         print(
+00968:             f"Best accuracy: "
+00969:             f"{best_accuracy * 100:.3f}%"
+00970:         )
+00971:         print(
+00972:             f"Best Macro F1: "
+00973:             f"{best_macro_f1 * 100:.3f}%"
+00974:         )
+00975:         print(
+00976:             f"No accuracy improvement: "
+00977:             f"{epochs_no_improve}/"
+00978:             f"{args.patience}"
+00979:         )
+00980: 
+00981:         if (
+00982:             epochs_no_improve
+00983:             >= args.patience
+00984:         ):
+00985:             print(
+00986:                 "Early stopping activated."
+00987:             )
+00988:             break
+00989: 
+00990:     best_accuracy_path = (
+00991:         checkpoint_dir
+00992:         / "best_accuracy.pth"
+00993:     )
+00994:     best_macro_f1_path = (
+00995:         checkpoint_dir
+00996:         / "best_macro_f1.pth"
+00997:     )
+00998: 
+00999:     print("\nRunning final full evaluations...")
+01000: 
+01001:     if best_accuracy_path.is_file():
+01002:         accuracy_metrics = (
+01003:             save_full_evaluation(
+01004:                 model=model,
+01005:                 loader=val_loader,
+01006:                 criterion=criterion,
+01007:                 device=device,
+01008:                 checkpoint_path=(
+01009:                     best_accuracy_path
+01010:                 ),
+01011:                 evaluation_dir=(
+01012:                     evaluation_root
+01013:                     / "best_accuracy"
+01014:                 ),
+01015:                 max_val_batches=(
+01016:                     args.max_val_batches
+01017:                 ),
+01018:             )
+
+[CONTEXT] lines 1021-1043
+01021:         print(
+01022:             "Best-accuracy checkpoint:",
+01023:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01024:         )
+01025: 
+01026:     if best_macro_f1_path.is_file():
+01027:         macro_metrics = (
+01028:             save_full_evaluation(
+01029:                 model=model,
+01030:                 loader=val_loader,
+01031:                 criterion=criterion,
+01032:                 device=device,
+01033:                 checkpoint_path=(
+01034:                     best_macro_f1_path
+01035:                 ),
+01036:                 evaluation_dir=(
+01037:                     evaluation_root
+01038:                     / "best_macro_f1"
+01039:                 ),
+01040:                 max_val_batches=(
+01041:                     args.max_val_batches
+01042:                 ),
+01043:             )
+
+========================================================================================
+DATASET: rafdb
+========================================================================================
+source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py
+sha256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+
+----- ARGUMENT DEFAULTS -----
+line 47: parser.add_argument( "--output-dir", type=str, default="results/posterv2_rafdb_seed42", )
+line 53: parser.add_argument("--epochs", type=int, default=200)
+line 54: parser.add_argument("--patience", type=int, default=200)
+line 55: parser.add_argument("--batch-size", type=int, default=144)
+line 56: parser.add_argument("--workers", type=int, default=4)
+line 58: parser.add_argument("--lr", type=float, default=3.5e-5)
+line 60: parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+line 62: parser.add_argument("--seed", type=int, default=42)
+line 65: parser.add_argument( "--resume", type=str, default=None, help="Resume full training checkpoint.", )
+line 71: parser.add_argument( "--evaluate", type=str, default=None, help="Evaluate a checkpoint without training.", )
+line 78: parser.add_argument( "--max-train-batches", type=int, default=None, help="Debugging only. Limit training batches.", )
+line 84: parser.add_argument( "--max-test-batches", type=int, default=None, help="Debugging only. Limit test batches.", )
+
+----- IMPORTANT CALLS -----
+line 185: DataLoader( train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=False, **common_loader_args, )
+line 193: DataLoader( test_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 210: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 221: SAM( model.parameters(), torch.optim.Adam, lr=args.lr, rho=0.05, adaptive=False, )
+line 229: torch.optim.lr_scheduler.ExponentialLR( optimizer.base_optimizer, gamma=args.scheduler_gamma, )
+line 279: optimizer.first_step(zero_grad=True)
+line 288: optimizer.second_step(zero_grad=True)
+line 439: torch.save(state, temporary_path)
+line 478: torch.load( checkpoint_path, map_location=device, )
+line 483: model.load_state_dict( checkpoint["state_dict"] )
+line 491: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 499: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 653: nn.CrossEntropyLoss()
+line 786: scheduler.step()
+
+----- EARLY STOPPING / SCHEDULER CONTEXT -----
+[CONTEXT] lines 49-59
+00049:         type=str,
+00050:         default="results/posterv2_rafdb_seed42",
+00051:     )
+00052: 
+00053:     parser.add_argument("--epochs", type=int, default=200)
+00054:     parser.add_argument("--patience", type=int, default=200)
+00055:     parser.add_argument("--batch-size", type=int, default=144)
+00056:     parser.add_argument("--workers", type=int, default=4)
+00057: 
+00058:     parser.add_argument("--lr", type=float, default=3.5e-5)
+00059:     parser.add_argument("--weight-decay", type=float, default=0.0)
+
+[CONTEXT] lines 444-465
+00444:     epoch,
+00445:     model,
+00446:     optimizer,
+00447:     scheduler,
+00448:     args,
+00449:     best_accuracy,
+00450:     best_macro_f1,
+00451:     epochs_no_improve,
+00452:     test_metrics,
+00453: ):
+00454:     return {
+00455:         "epoch": epoch,
+00456:         "state_dict": model.state_dict(),
+00457:         "optimizer": optimizer.state_dict(),
+00458:         "scheduler": scheduler.state_dict(),
+00459:         "best_accuracy": best_accuracy,
+00460:         "best_macro_f1": best_macro_f1,
+00461:         "epochs_no_improve": epochs_no_improve,
+00462:         "test_metrics": test_metrics,
+00463:         "seed": args.seed,
+00464:         "arguments": vars(args),
+00465:         "class_names": list(
+
+[CONTEXT] lines 696-707
+00696:         model,
+00697:         args,
+00698:     )
+00699: 
+00700:     start_epoch = 1
+00701:     best_accuracy = -1.0
+00702:     best_macro_f1 = -1.0
+00703:     epochs_no_improve = 0
+00704:     history = []
+00705: 
+00706:     if args.resume is not None:
+00707:         checkpoint = load_checkpoint(
+
+[CONTEXT] lines 713-731
+00713:         )
+00714: 
+00715:         start_epoch = (
+00716:             int(checkpoint["epoch"]) + 1
+00717:         )
+00718:         best_accuracy = float(
+00719:             checkpoint.get(
+00720:                 "best_accuracy",
+00721:                 -1.0,
+00722:             )
+00723:         )
+00724:         best_macro_f1 = float(
+00725:             checkpoint.get(
+00726:                 "best_macro_f1",
+00727:                 -1.0,
+00728:             )
+00729:         )
+00730:         epochs_no_improve = int(
+00731:             checkpoint.get(
+
+[CONTEXT] lines 781-812
+00781:             criterion=criterion,
+00782:             device=device,
+00783:             max_batches=args.max_test_batches,
+00784:         )
+00785: 
+00786:         scheduler.step()
+00787: 
+00788:         accuracy_improved = (
+00789:             test_metrics["accuracy"]
+00790:             > best_accuracy
+00791:         )
+00792: 
+00793:         macro_f1_improved = (
+00794:             test_metrics["macro_f1"]
+00795:             > best_macro_f1
+00796:         )
+00797: 
+00798:         if accuracy_improved:
+00799:             best_accuracy = (
+00800:                 test_metrics["accuracy"]
+00801:             )
+00802:             epochs_no_improve = 0
+00803:         else:
+00804:             epochs_no_improve += 1
+00805: 
+00806:         if macro_f1_improved:
+00807:             best_macro_f1 = (
+00808:                 test_metrics["macro_f1"]
+00809:             )
+00810: 
+00811:         epoch_record = {
+00812:             "epoch": epoch,
+
+[CONTEXT] lines 871-885
+00871:             "test_duration_seconds": (
+00872:                 test_metrics[
+00873:                     "duration_seconds"
+00874:                 ]
+00875:             ),
+00876:             "best_accuracy": (
+00877:                 best_accuracy
+00878:             ),
+00879:             "best_macro_f1": (
+00880:                 best_macro_f1
+00881:             ),
+00882:             "epochs_no_improve": (
+00883:                 epochs_no_improve
+00884:             ),
+00885:         }
+
+[CONTEXT] lines 898-909
+00898:             epoch=epoch,
+00899:             model=model,
+00900:             optimizer=optimizer,
+00901:             scheduler=scheduler,
+00902:             args=args,
+00903:             best_accuracy=best_accuracy,
+00904:             best_macro_f1=best_macro_f1,
+00905:             epochs_no_improve=(
+00906:                 epochs_no_improve
+00907:             ),
+00908:             test_metrics=test_metrics,
+00909:         )
+
+[CONTEXT] lines 916-933
+00916: 
+00917:         if accuracy_improved:
+00918:             atomic_torch_save(
+00919:                 checkpoint_state,
+00920:                 checkpoint_dir
+00921:                 / "best_accuracy.pth",
+00922:             )
+00923: 
+00924:         if macro_f1_improved:
+00925:             atomic_torch_save(
+00926:                 checkpoint_state,
+00927:                 checkpoint_dir
+00928:                 / "best_macro_f1.pth",
+00929:             )
+00930: 
+00931:         print(
+00932:             f"Train loss: "
+00933:             f"{train_metrics['loss']:.5f}"
+
+[CONTEXT] lines 956-1010
+00956:             f"Test ECE: "
+00957:             f"{test_metrics['ece']:.5f}"
+00958:         )
+00959:         print(
+00960:             f"Best accuracy: "
+00961:             f"{best_accuracy * 100:.3f}%"
+00962:         )
+00963:         print(
+00964:             f"Best Macro F1: "
+00965:             f"{best_macro_f1 * 100:.3f}%"
+00966:         )
+00967:         print(
+00968:             f"No accuracy improvement: "
+00969:             f"{epochs_no_improve}/"
+00970:             f"{args.patience}"
+00971:         )
+00972: 
+00973:         if (
+00974:             epochs_no_improve
+00975:             >= args.patience
+00976:         ):
+00977:             print(
+00978:                 "Early stopping activated."
+00979:             )
+00980:             break
+00981: 
+00982:     best_accuracy_path = (
+00983:         checkpoint_dir
+00984:         / "best_accuracy.pth"
+00985:     )
+00986:     best_macro_f1_path = (
+00987:         checkpoint_dir
+00988:         / "best_macro_f1.pth"
+00989:     )
+00990: 
+00991:     print("\nRunning final full evaluations...")
+00992: 
+00993:     if best_accuracy_path.is_file():
+00994:         accuracy_metrics = (
+00995:             save_full_evaluation(
+00996:                 model=model,
+00997:                 loader=test_loader,
+00998:                 criterion=criterion,
+00999:                 device=device,
+01000:                 checkpoint_path=(
+01001:                     best_accuracy_path
+01002:                 ),
+01003:                 evaluation_dir=(
+01004:                     evaluation_root
+01005:                     / "best_accuracy"
+01006:                 ),
+01007:                 max_test_batches=(
+01008:                     args.max_test_batches
+01009:                 ),
+01010:             )
+
+[CONTEXT] lines 1013-1035
+01013:         print(
+01014:             "Best-accuracy checkpoint:",
+01015:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01016:         )
+01017: 
+01018:     if best_macro_f1_path.is_file():
+01019:         macro_metrics = (
+01020:             save_full_evaluation(
+01021:                 model=model,
+01022:                 loader=test_loader,
+01023:                 criterion=criterion,
+01024:                 device=device,
+01025:                 checkpoint_path=(
+01026:                     best_macro_f1_path
+01027:                 ),
+01028:                 evaluation_dir=(
+01029:                     evaluation_root
+01030:                     / "best_macro_f1"
+01031:                 ),
+01032:                 max_test_batches=(
+01033:                     args.max_test_batches
+01034:                 ),
+01035:             )
+
+========================================================================================
+DATASET: fer2013
+========================================================================================
+source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py
+sha256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+
+----- ARGUMENT DEFAULTS -----
+line 47: parser.add_argument( "--output-dir", type=str, default="results/posterv2_fer2013_seed42", )
+line 53: parser.add_argument("--epochs", type=int, default=200)
+line 54: parser.add_argument("--patience", type=int, default=200)
+line 55: parser.add_argument("--batch-size", type=int, default=144)
+line 56: parser.add_argument("--workers", type=int, default=4)
+line 58: parser.add_argument("--lr", type=float, default=3.5e-5)
+line 60: parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+line 62: parser.add_argument("--seed", type=int, default=42)
+line 65: parser.add_argument( "--resume", type=str, default=None, help="Resume full training checkpoint.", )
+line 71: parser.add_argument( "--evaluate", type=str, default=None, help="Evaluate a checkpoint without training.", )
+line 78: parser.add_argument( "--max-train-batches", type=int, default=None, help="Debugging only. Limit training batches.", )
+line 84: parser.add_argument( "--max-val-batches", type=int, default=None, help="Debugging only. Limit test batches.", )
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=False, **common_loader_args, )
+line 197: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 214: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 225: SAM( model.parameters(), torch.optim.Adam, lr=args.lr, rho=0.05, adaptive=False, )
+line 233: torch.optim.lr_scheduler.ExponentialLR( optimizer.base_optimizer, gamma=args.scheduler_gamma, )
+line 283: optimizer.first_step(zero_grad=True)
+line 292: optimizer.second_step(zero_grad=True)
+line 443: torch.save(state, temporary_path)
+line 482: torch.load( checkpoint_path, map_location=device, )
+line 487: model.load_state_dict( checkpoint["state_dict"] )
+line 495: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 503: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 657: nn.CrossEntropyLoss()
+line 790: scheduler.step()
+
+----- EARLY STOPPING / SCHEDULER CONTEXT -----
+[CONTEXT] lines 49-59
+00049:         type=str,
+00050:         default="results/posterv2_fer2013_seed42",
+00051:     )
+00052: 
+00053:     parser.add_argument("--epochs", type=int, default=200)
+00054:     parser.add_argument("--patience", type=int, default=200)
+00055:     parser.add_argument("--batch-size", type=int, default=144)
+00056:     parser.add_argument("--workers", type=int, default=4)
+00057: 
+00058:     parser.add_argument("--lr", type=float, default=3.5e-5)
+00059:     parser.add_argument("--weight-decay", type=float, default=0.0)
+
+[CONTEXT] lines 448-469
+00448:     epoch,
+00449:     model,
+00450:     optimizer,
+00451:     scheduler,
+00452:     args,
+00453:     best_accuracy,
+00454:     best_macro_f1,
+00455:     epochs_no_improve,
+00456:     val_metrics,
+00457: ):
+00458:     return {
+00459:         "epoch": epoch,
+00460:         "state_dict": model.state_dict(),
+00461:         "optimizer": optimizer.state_dict(),
+00462:         "scheduler": scheduler.state_dict(),
+00463:         "best_accuracy": best_accuracy,
+00464:         "best_macro_f1": best_macro_f1,
+00465:         "epochs_no_improve": epochs_no_improve,
+00466:         "val_metrics": val_metrics,
+00467:         "seed": args.seed,
+00468:         "arguments": vars(args),
+00469:         "class_names": list(
+
+[CONTEXT] lines 700-711
+00700:         model,
+00701:         args,
+00702:     )
+00703: 
+00704:     start_epoch = 1
+00705:     best_accuracy = -1.0
+00706:     best_macro_f1 = -1.0
+00707:     epochs_no_improve = 0
+00708:     history = []
+00709: 
+00710:     if args.resume is not None:
+00711:         checkpoint = load_checkpoint(
+
+[CONTEXT] lines 717-735
+00717:         )
+00718: 
+00719:         start_epoch = (
+00720:             int(checkpoint["epoch"]) + 1
+00721:         )
+00722:         best_accuracy = float(
+00723:             checkpoint.get(
+00724:                 "best_accuracy",
+00725:                 -1.0,
+00726:             )
+00727:         )
+00728:         best_macro_f1 = float(
+00729:             checkpoint.get(
+00730:                 "best_macro_f1",
+00731:                 -1.0,
+00732:             )
+00733:         )
+00734:         epochs_no_improve = int(
+00735:             checkpoint.get(
+
+[CONTEXT] lines 785-816
+00785:             criterion=criterion,
+00786:             device=device,
+00787:             max_batches=args.max_val_batches,
+00788:         )
+00789: 
+00790:         scheduler.step()
+00791: 
+00792:         accuracy_improved = (
+00793:             val_metrics["accuracy"]
+00794:             > best_accuracy
+00795:         )
+00796: 
+00797:         macro_f1_improved = (
+00798:             val_metrics["macro_f1"]
+00799:             > best_macro_f1
+00800:         )
+00801: 
+00802:         if accuracy_improved:
+00803:             best_accuracy = (
+00804:                 val_metrics["accuracy"]
+00805:             )
+00806:             epochs_no_improve = 0
+00807:         else:
+00808:             epochs_no_improve += 1
+00809: 
+00810:         if macro_f1_improved:
+00811:             best_macro_f1 = (
+00812:                 val_metrics["macro_f1"]
+00813:             )
+00814: 
+00815:         epoch_record = {
+00816:             "epoch": epoch,
+
+[CONTEXT] lines 875-889
+00875:             "test_duration_seconds": (
+00876:                 val_metrics[
+00877:                     "duration_seconds"
+00878:                 ]
+00879:             ),
+00880:             "best_accuracy": (
+00881:                 best_accuracy
+00882:             ),
+00883:             "best_macro_f1": (
+00884:                 best_macro_f1
+00885:             ),
+00886:             "epochs_no_improve": (
+00887:                 epochs_no_improve
+00888:             ),
+00889:         }
+
+[CONTEXT] lines 902-913
+00902:             epoch=epoch,
+00903:             model=model,
+00904:             optimizer=optimizer,
+00905:             scheduler=scheduler,
+00906:             args=args,
+00907:             best_accuracy=best_accuracy,
+00908:             best_macro_f1=best_macro_f1,
+00909:             epochs_no_improve=(
+00910:                 epochs_no_improve
+00911:             ),
+00912:             val_metrics=val_metrics,
+00913:         )
+
+[CONTEXT] lines 920-937
+00920: 
+00921:         if accuracy_improved:
+00922:             atomic_torch_save(
+00923:                 checkpoint_state,
+00924:                 checkpoint_dir
+00925:                 / "best_accuracy.pth",
+00926:             )
+00927: 
+00928:         if macro_f1_improved:
+00929:             atomic_torch_save(
+00930:                 checkpoint_state,
+00931:                 checkpoint_dir
+00932:                 / "best_macro_f1.pth",
+00933:             )
+00934: 
+00935:         print(
+00936:             f"Train loss: "
+00937:             f"{train_metrics['loss']:.5f}"
+
+[CONTEXT] lines 960-1014
+00960:             f"Validation ECE: "
+00961:             f"{val_metrics['ece']:.5f}"
+00962:         )
+00963:         print(
+00964:             f"Best accuracy: "
+00965:             f"{best_accuracy * 100:.3f}%"
+00966:         )
+00967:         print(
+00968:             f"Best Macro F1: "
+00969:             f"{best_macro_f1 * 100:.3f}%"
+00970:         )
+00971:         print(
+00972:             f"No accuracy improvement: "
+00973:             f"{epochs_no_improve}/"
+00974:             f"{args.patience}"
+00975:         )
+00976: 
+00977:         if (
+00978:             epochs_no_improve
+00979:             >= args.patience
+00980:         ):
+00981:             print(
+00982:                 "Early stopping activated."
+00983:             )
+00984:             break
+00985: 
+00986:     best_accuracy_path = (
+00987:         checkpoint_dir
+00988:         / "best_accuracy.pth"
+00989:     )
+00990:     best_macro_f1_path = (
+00991:         checkpoint_dir
+00992:         / "best_macro_f1.pth"
+00993:     )
+00994: 
+00995:     print("\nRunning final full evaluations...")
+00996: 
+00997:     if best_accuracy_path.is_file():
+00998:         accuracy_metrics = (
+00999:             save_full_evaluation(
+01000:                 model=model,
+01001:                 loader=val_loader,
+01002:                 criterion=criterion,
+01003:                 device=device,
+01004:                 checkpoint_path=(
+01005:                     best_accuracy_path
+01006:                 ),
+01007:                 evaluation_dir=(
+01008:                     evaluation_root
+01009:                     / "best_accuracy"
+01010:                 ),
+01011:                 max_val_batches=(
+01012:                     args.max_val_batches
+01013:                 ),
+01014:             )
+
+[CONTEXT] lines 1017-1039
+01017:         print(
+01018:             "Best-accuracy checkpoint:",
+01019:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01020:         )
+01021: 
+01022:     if best_macro_f1_path.is_file():
+01023:         macro_metrics = (
+01024:             save_full_evaluation(
+01025:                 model=model,
+01026:                 loader=val_loader,
+01027:                 criterion=criterion,
+01028:                 device=device,
+01029:                 checkpoint_path=(
+01030:                     best_macro_f1_path
+01031:                 ),
+01032:                 evaluation_dir=(
+01033:                     evaluation_root
+01034:                     / "best_macro_f1"
+01035:                 ),
+01036:                 max_val_batches=(
+01037:                     args.max_val_batches
+01038:                 ),
+01039:             )
+
+========================================================================================
+DATASET: expw
+========================================================================================
+source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py
+sha256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+
+----- ARGUMENT DEFAULTS -----
+line 47: parser.add_argument( "--output-dir", type=str, default="results/posterv2_expw_seed42", )
+line 53: parser.add_argument("--epochs", type=int, default=200)
+line 54: parser.add_argument("--patience", type=int, default=200)
+line 55: parser.add_argument("--batch-size", type=int, default=144)
+line 56: parser.add_argument("--workers", type=int, default=4)
+line 58: parser.add_argument("--lr", type=float, default=3.5e-5)
+line 60: parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+line 62: parser.add_argument("--seed", type=int, default=42)
+line 65: parser.add_argument( "--resume", type=str, default=None, help="Resume full training checkpoint.", )
+line 71: parser.add_argument( "--evaluate", type=str, default=None, help="Evaluate a checkpoint without training.", )
+line 78: parser.add_argument( "--max-train-batches", type=int, default=None, help="Debugging only. Limit training batches.", )
+line 84: parser.add_argument( "--max-val-batches", type=int, default=None, help="Debugging only. Limit test batches.", )
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=False, **common_loader_args, )
+line 197: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 214: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 225: SAM( model.parameters(), torch.optim.Adam, lr=args.lr, rho=0.05, adaptive=False, )
+line 233: torch.optim.lr_scheduler.ExponentialLR( optimizer.base_optimizer, gamma=args.scheduler_gamma, )
+line 283: optimizer.first_step(zero_grad=True)
+line 292: optimizer.second_step(zero_grad=True)
+line 443: torch.save(state, temporary_path)
+line 482: torch.load( checkpoint_path, map_location=device, )
+line 487: model.load_state_dict( checkpoint["state_dict"] )
+line 495: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 503: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 657: nn.CrossEntropyLoss()
+line 790: scheduler.step()
+
+----- EARLY STOPPING / SCHEDULER CONTEXT -----
+[CONTEXT] lines 49-59
+00049:         type=str,
+00050:         default="results/posterv2_expw_seed42",
+00051:     )
+00052: 
+00053:     parser.add_argument("--epochs", type=int, default=200)
+00054:     parser.add_argument("--patience", type=int, default=200)
+00055:     parser.add_argument("--batch-size", type=int, default=144)
+00056:     parser.add_argument("--workers", type=int, default=4)
+00057: 
+00058:     parser.add_argument("--lr", type=float, default=3.5e-5)
+00059:     parser.add_argument("--weight-decay", type=float, default=0.0)
+
+[CONTEXT] lines 448-469
+00448:     epoch,
+00449:     model,
+00450:     optimizer,
+00451:     scheduler,
+00452:     args,
+00453:     best_accuracy,
+00454:     best_macro_f1,
+00455:     epochs_no_improve,
+00456:     val_metrics,
+00457: ):
+00458:     return {
+00459:         "epoch": epoch,
+00460:         "state_dict": model.state_dict(),
+00461:         "optimizer": optimizer.state_dict(),
+00462:         "scheduler": scheduler.state_dict(),
+00463:         "best_accuracy": best_accuracy,
+00464:         "best_macro_f1": best_macro_f1,
+00465:         "epochs_no_improve": epochs_no_improve,
+00466:         "val_metrics": val_metrics,
+00467:         "seed": args.seed,
+00468:         "arguments": vars(args),
+00469:         "class_names": list(
+
+[CONTEXT] lines 700-711
+00700:         model,
+00701:         args,
+00702:     )
+00703: 
+00704:     start_epoch = 1
+00705:     best_accuracy = -1.0
+00706:     best_macro_f1 = -1.0
+00707:     epochs_no_improve = 0
+00708:     history = []
+00709: 
+00710:     if args.resume is not None:
+00711:         checkpoint = load_checkpoint(
+
+[CONTEXT] lines 717-735
+00717:         )
+00718: 
+00719:         start_epoch = (
+00720:             int(checkpoint["epoch"]) + 1
+00721:         )
+00722:         best_accuracy = float(
+00723:             checkpoint.get(
+00724:                 "best_accuracy",
+00725:                 -1.0,
+00726:             )
+00727:         )
+00728:         best_macro_f1 = float(
+00729:             checkpoint.get(
+00730:                 "best_macro_f1",
+00731:                 -1.0,
+00732:             )
+00733:         )
+00734:         epochs_no_improve = int(
+00735:             checkpoint.get(
+
+[CONTEXT] lines 785-816
+00785:             criterion=criterion,
+00786:             device=device,
+00787:             max_batches=args.max_val_batches,
+00788:         )
+00789: 
+00790:         scheduler.step()
+00791: 
+00792:         accuracy_improved = (
+00793:             val_metrics["accuracy"]
+00794:             > best_accuracy
+00795:         )
+00796: 
+00797:         macro_f1_improved = (
+00798:             val_metrics["macro_f1"]
+00799:             > best_macro_f1
+00800:         )
+00801: 
+00802:         if accuracy_improved:
+00803:             best_accuracy = (
+00804:                 val_metrics["accuracy"]
+00805:             )
+00806:             epochs_no_improve = 0
+00807:         else:
+00808:             epochs_no_improve += 1
+00809: 
+00810:         if macro_f1_improved:
+00811:             best_macro_f1 = (
+00812:                 val_metrics["macro_f1"]
+00813:             )
+00814: 
+00815:         epoch_record = {
+00816:             "epoch": epoch,
+
+[CONTEXT] lines 875-889
+00875:             "test_duration_seconds": (
+00876:                 val_metrics[
+00877:                     "duration_seconds"
+00878:                 ]
+00879:             ),
+00880:             "best_accuracy": (
+00881:                 best_accuracy
+00882:             ),
+00883:             "best_macro_f1": (
+00884:                 best_macro_f1
+00885:             ),
+00886:             "epochs_no_improve": (
+00887:                 epochs_no_improve
+00888:             ),
+00889:         }
+
+[CONTEXT] lines 902-913
+00902:             epoch=epoch,
+00903:             model=model,
+00904:             optimizer=optimizer,
+00905:             scheduler=scheduler,
+00906:             args=args,
+00907:             best_accuracy=best_accuracy,
+00908:             best_macro_f1=best_macro_f1,
+00909:             epochs_no_improve=(
+00910:                 epochs_no_improve
+00911:             ),
+00912:             val_metrics=val_metrics,
+00913:         )
+
+[CONTEXT] lines 920-937
+00920: 
+00921:         if accuracy_improved:
+00922:             atomic_torch_save(
+00923:                 checkpoint_state,
+00924:                 checkpoint_dir
+00925:                 / "best_accuracy.pth",
+00926:             )
+00927: 
+00928:         if macro_f1_improved:
+00929:             atomic_torch_save(
+00930:                 checkpoint_state,
+00931:                 checkpoint_dir
+00932:                 / "best_macro_f1.pth",
+00933:             )
+00934: 
+00935:         print(
+00936:             f"Train loss: "
+00937:             f"{train_metrics['loss']:.5f}"
+
+[CONTEXT] lines 960-1014
+00960:             f"Validation ECE: "
+00961:             f"{val_metrics['ece']:.5f}"
+00962:         )
+00963:         print(
+00964:             f"Best accuracy: "
+00965:             f"{best_accuracy * 100:.3f}%"
+00966:         )
+00967:         print(
+00968:             f"Best Macro F1: "
+00969:             f"{best_macro_f1 * 100:.3f}%"
+00970:         )
+00971:         print(
+00972:             f"No accuracy improvement: "
+00973:             f"{epochs_no_improve}/"
+00974:             f"{args.patience}"
+00975:         )
+00976: 
+00977:         if (
+00978:             epochs_no_improve
+00979:             >= args.patience
+00980:         ):
+00981:             print(
+00982:                 "Early stopping activated."
+00983:             )
+00984:             break
+00985: 
+00986:     best_accuracy_path = (
+00987:         checkpoint_dir
+00988:         / "best_accuracy.pth"
+00989:     )
+00990:     best_macro_f1_path = (
+00991:         checkpoint_dir
+00992:         / "best_macro_f1.pth"
+00993:     )
+00994: 
+00995:     print("\nRunning final full evaluations...")
+00996: 
+00997:     if best_accuracy_path.is_file():
+00998:         accuracy_metrics = (
+00999:             save_full_evaluation(
+01000:                 model=model,
+01001:                 loader=val_loader,
+01002:                 criterion=criterion,
+01003:                 device=device,
+01004:                 checkpoint_path=(
+01005:                     best_accuracy_path
+01006:                 ),
+01007:                 evaluation_dir=(
+01008:                     evaluation_root
+01009:                     / "best_accuracy"
+01010:                 ),
+01011:                 max_val_batches=(
+01012:                     args.max_val_batches
+01013:                 ),
+01014:             )
+
+[CONTEXT] lines 1017-1039
+01017:         print(
+01018:             "Best-accuracy checkpoint:",
+01019:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01020:         )
+01021: 
+01022:     if best_macro_f1_path.is_file():
+01023:         macro_metrics = (
+01024:             save_full_evaluation(
+01025:                 model=model,
+01026:                 loader=val_loader,
+01027:                 criterion=criterion,
+01028:                 device=device,
+01029:                 checkpoint_path=(
+01030:                     best_macro_f1_path
+01031:                 ),
+01032:                 evaluation_dir=(
+01033:                     evaluation_root
+01034:                     / "best_macro_f1"
+01035:                 ),
+01036:                 max_val_batches=(
+01037:                     args.max_val_batches
+01038:                 ),
+01039:             )
+
+========================================================================================
+FINAL STATUS: PASS
