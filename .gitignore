@@ -65,3 +65,8 @@ datasets_raw/
 
 # Large local diagnostic/training checkpoints
 /audits/phase3/*.pt
+
+# RRL-P generated experiment artifacts
+/results/rrl_p/
+/audits/phase3/**/checkpoints/
+/audits/phase3/**/*.pth

@@ -1,0 +1,36 @@
+===== RRL-P TRAINING =====
+Dataset: rafdb
+Device: cuda:0
+Seed: 42
+Output: audits/phase3/phase3l_rafdb_one_epoch_integration
+CUDA_VISIBLE_DEVICES: 1
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+
+========================================================================================
+EPOCH 1/1 lr=3.5e-05
+========================================================================================
+[TRAIN] epoch=001 batch=00001 loss1=2.639935 loss2=3.698265 grad1=20.7579 grad2=21.7603
+[TRAIN] epoch=001 batch=00002 loss1=2.338939 loss2=2.759423 grad1=7.9861 grad2=9.3043
+[EVAL] accuracy=0.464286 macro_f1=0.090592 weighted_f1=0.294425 nll=1.631076
+[BEST] accuracy=0.464286 macro_f1=0.090592 no_improvement=0/1
+
+========================================================================================
+FINAL STATUS: PASS
+Best accuracy: 0.464286
+Best macro-F1: 0.090592
+Summary: audits/phase3/phase3l_rafdb_one_epoch_integration/training_summary.json
