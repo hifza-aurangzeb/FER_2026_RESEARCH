@@ -1,0 +1,83 @@
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+===== RRL-FER PHASE 3E RAF-DB BALANCED DIAGNOSTIC =====
+CUDA_VISIBLE_DEVICES: 1
+Logical device: cuda:0
+CUDA device: NVIDIA GeForce RTX 4090
+PyTorch: 2.1.2+cu118
+Seed: 42
+Steps: 2
+Samples per class per step: 2
+
+[PASS] Locked RAF-DB records loaded: 12271
+[INFO] Dataset class histogram: {0: 2524, 1: 4772, 2: 1982, 3: 1290, 4: 281, 5: 717, 6: 705}
+[PASS] Balanced diagnostic batches: 2
+[INFO] Diagnostic batch size: 14
+Constructing real RRL-P student...
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+Constructing real EMA teacher...
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+
+===== SAM STEP 1/2 =====
+[PASS] Class-balanced labels: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2}
+[INFO] Student degradation sum: 159.058594
+[INFO] Relative-flip samples: 10/14
+[LOSS] first total: 2.75171089
+[LOSS] first classification: 1.93951774
+[LOSS] first availability: 0.70148218
+[LOSS] first stability: 0.02287674
+[LOSS] first usefulness: 0.08783438
+[LOSS] second total: 3.42741680
+[INFO] First gradient norm: 13.84502792
+[INFO] Second gradient norm: 14.21819496
+[INFO] Reliability range: 0.131784 to 0.178969
+[INFO] Mean reliability: 0.156263
+[INFO] Region means: 0.155063, 0.144255, 0.157962, 0.159775, 0.162275, 0.158247
+[INFO] Diagnostic batch accuracy: 0.4286
+[PASS] SAM update and EMA update completed.
+
+===== SAM STEP 2/2 =====
+[PASS] Class-balanced labels: {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2}
+[INFO] Student degradation sum: 226.488281
+[INFO] Relative-flip samples: 9/14
+[LOSS] first total: 2.59227610
+[LOSS] first classification: 1.93105602
+[LOSS] first availability: 0.54159367
+[LOSS] first stability: 0.02257386
+[LOSS] first usefulness: 0.09705255
+[LOSS] second total: 2.83704209
+[INFO] First gradient norm: 4.66485167
+[INFO] Second gradient norm: 5.30296659
+[INFO] Reliability range: 0.146215 to 0.199977
+[INFO] Mean reliability: 0.172978
+[INFO] Region means: 0.171633, 0.162742, 0.175779, 0.173861, 0.180010, 0.173842
+[INFO] Diagnostic batch accuracy: 0.3571
+[PASS] SAM update and EMA update completed.
+
+[PASS] Student projection changed: 0.000200137496
+[PASS] Teacher EMA projection changed: 0.000002995133
+[PASS] Teacher gradient count: 0
+[PASS] Checkpoint written: /home/hifza/RRL_FER/audits/phase3/phase3e_rafdb_balanced_diagnostic_checkpoint.pt
+[PASS] Student, teacher, objective, and optimizer checkpoint state reloaded.
+[INFO] Peak allocated GPU memory: 2.339 GiB
+
+========================================================================================
+FINAL STATUS
+========================================================================================
+PASS
+Balanced real RAF-DB SAM/EMA diagnostic completed.
+This diagnostic is not an accuracy result.
+JSON report: /home/hifza/RRL_FER/audits/phase3/phase3e_rafdb_balanced_diagnostic.json
+Checkpoint: /home/hifza/RRL_FER/audits/phase3/phase3e_rafdb_balanced_diagnostic_checkpoint.pt

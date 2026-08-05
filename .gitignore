@@ -62,3 +62,6 @@ datasets_raw/
 # Keep the RRL-FER Python data package under version control.
 !src/rrlfer/data/
 !src/rrlfer/data/**
+
+# Large local diagnostic/training checkpoints
+/audits/phase3/*.pt

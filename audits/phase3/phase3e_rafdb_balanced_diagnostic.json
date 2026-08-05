@@ -1,0 +1,243 @@
+{
+  "batch_size": 14,
+  "checkpoint_path": "/home/hifza/RRL_FER/audits/phase3/phase3e_rafdb_balanced_diagnostic_checkpoint.pt",
+  "checkpoint_reload_passed": true,
+  "cuda_visible_devices": "1",
+  "dataset": "RAF-DB",
+  "dataset_class_histogram": {
+    "0": 2524,
+    "1": 4772,
+    "2": 1982,
+    "3": 1290,
+    "4": 281,
+    "5": 717,
+    "6": 705
+  },
+  "dataset_record_count": 12271,
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "ema_decay": 0.99,
+  "learning_rate": 0.0001,
+  "logical_device": "cuda:0",
+  "normalization": "none_diagnostic_only",
+  "peak_gpu_memory_bytes": 2511174144,
+  "protocol": "RAFDB_BENCHMARK_v1",
+  "purpose": "bounded_real_data_diagnostic_not_reportable",
+  "samples_per_class_per_step": 2,
+  "seed": 42,
+  "selected_samples": [
+    {
+      "indices": [
+        8692,
+        10881,
+        1747,
+        5330,
+        8098,
+        6959,
+        9700,
+        7391,
+        5492,
+        9183,
+        6907,
+        5403,
+        12135,
+        3791
+      ],
+      "labels": [
+        3,
+        0,
+        3,
+        2,
+        2,
+        1,
+        5,
+        4,
+        6,
+        4,
+        6,
+        5,
+        0,
+        1
+      ],
+      "sample_ids": [
+        "train_08693_aligned.jpg",
+        "train_10882_aligned.jpg",
+        "train_01748_aligned.jpg",
+        "train_05331_aligned.jpg",
+        "train_08099_aligned.jpg",
+        "train_06960_aligned.jpg",
+        "train_09701_aligned.jpg",
+        "train_07392_aligned.jpg",
+        "train_05493_aligned.jpg",
+        "train_09184_aligned.jpg",
+        "train_06908_aligned.jpg",
+        "train_05404_aligned.jpg",
+        "train_12136_aligned.jpg",
+        "train_03792_aligned.jpg"
+      ],
+      "step": 1
+    },
+    {
+      "indices": [
+        5931,
+        8539,
+        6591,
+        10457,
+        9659,
+        5363,
+        11331,
+        9554,
+        6471,
+        4133,
+        4964,
+        6998,
+        9308,
+        9356
+      ],
+      "labels": [
+        2,
+        6,
+        6,
+        0,
+        5,
+        3,
+        0,
+        5,
+        1,
+        3,
+        1,
+        2,
+        4,
+        4
+      ],
+      "sample_ids": [
+        "train_05932_aligned.jpg",
+        "train_08540_aligned.jpg",
+        "train_06592_aligned.jpg",
+        "train_10458_aligned.jpg",
+        "train_09660_aligned.jpg",
+        "train_05364_aligned.jpg",
+        "train_11332_aligned.jpg",
+        "train_09555_aligned.jpg",
+        "train_06472_aligned.jpg",
+        "train_04134_aligned.jpg",
+        "train_04965_aligned.jpg",
+        "train_06999_aligned.jpg",
+        "train_09309_aligned.jpg",
+        "train_09357_aligned.jpg"
+      ],
+      "step": 2
+    }
+  ],
+  "status": "PASS",
+  "step_reports": [
+    {
+      "class_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2
+      },
+      "ema_update": {
+        "copied_buffers": 295,
+        "decay": 0.99,
+        "updated_parameters": 492
+      },
+      "first_gradient_norm": 13.845027923583984,
+      "first_pass": {
+        "availability": 0.7014821767807007,
+        "classification": 1.9395177364349365,
+        "stability": 0.022876743227243423,
+        "total": 2.751710891723633,
+        "usefulness": 0.08783438056707382
+      },
+      "relative_flip_count": 10,
+      "second_gradient_norm": 14.218194961547852,
+      "second_pass": {
+        "availability": 1.293327808380127,
+        "classification": 1.998691201210022,
+        "stability": 0.02291756123304367,
+        "total": 3.4274168014526367,
+        "usefulness": 0.11248042434453964
+      },
+      "state": {
+        "automatic_landmarks": true,
+        "batch_accuracy": 0.42857142857142855,
+        "batch_size": 14,
+        "correct": 6,
+        "region_mean_reliability": [
+          0.15506277978420258,
+          0.14425544440746307,
+          0.15796232223510742,
+          0.1597750186920166,
+          0.16227534413337708,
+          0.15824666619300842
+        ],
+        "reliability_maximum": 0.17896869778633118,
+        "reliability_mean": 0.15626291930675507,
+        "reliability_minimum": 0.1317843198776245
+      },
+      "step": 1,
+      "student_degradation_sum": 159.05859375
+    },
+    {
+      "class_histogram": {
+        "0": 2,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2
+      },
+      "ema_update": {
+        "copied_buffers": 295,
+        "decay": 0.99,
+        "updated_parameters": 492
+      },
+      "first_gradient_norm": 4.664851665496826,
+      "first_pass": {
+        "availability": 0.5415936708450317,
+        "classification": 1.931056022644043,
+        "stability": 0.02257385663688183,
+        "total": 2.592276096343994,
+        "usefulness": 0.09705255180597305
+      },
+      "relative_flip_count": 9,
+      "second_gradient_norm": 5.302966594696045,
+      "second_pass": {
+        "availability": 0.7143967151641846,
+        "classification": 1.983765721321106,
+        "stability": 0.023339008912444115,
+        "total": 2.8370420932769775,
+        "usefulness": 0.1155405342578888
+      },
+      "state": {
+        "automatic_landmarks": true,
+        "batch_accuracy": 0.35714285714285715,
+        "batch_size": 14,
+        "correct": 5,
+        "region_mean_reliability": [
+          0.17163267731666565,
+          0.1627422273159027,
+          0.17577892541885376,
+          0.17386148869991302,
+          0.18001028895378113,
+          0.17384232580661774
+        ],
+        "reliability_maximum": 0.19997748732566833,
+        "reliability_mean": 0.1729779988527298,
+        "reliability_minimum": 0.1462154984474182
+      },
+      "step": 2,
+      "student_degradation_sum": 226.48828125
+    }
+  ],
+  "steps": 2,
+  "student_projection_change": 0.00020013749599456787,
+  "teacher_gradient_count": 0,
+  "teacher_projection_change": 2.995133399963379e-06,
+  "torch_version": "2.1.2+cu118"
+}
