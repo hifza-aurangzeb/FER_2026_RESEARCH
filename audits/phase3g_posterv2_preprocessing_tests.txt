@@ -1,0 +1,12 @@
+test_dataset_specific_erasing_contracts (tests.unit.test_posterv2_preprocessing.TestPosterV2PreprocessingRegistry) ... ok
+test_runtime_contract (tests.unit.test_posterv2_preprocessing.TestPosterV2PreprocessingRegistry) ... ok
+test_standard_transform_order (tests.unit.test_posterv2_preprocessing.TestPosterV2PreprocessingRegistry) ... ok
+test_erasing_is_tracked_after_normalization (tests.unit.test_posterv2_preprocessing.TestTrackedPosterV2PairTransform) ... ok
+test_local_generator_is_reproducible (tests.unit.test_posterv2_preprocessing.TestTrackedPosterV2PairTransform) ... ok
+test_student_matches_torchvision_exactly (tests.unit.test_posterv2_preprocessing.TestTrackedPosterV2PairTransform) ... ok
+test_teacher_matches_evaluation_transform (tests.unit.test_posterv2_preprocessing.TestTrackedPosterV2PairTransform) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.055s
+
+OK

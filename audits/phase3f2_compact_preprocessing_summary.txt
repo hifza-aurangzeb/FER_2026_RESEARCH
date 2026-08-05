@@ -1,0 +1,88 @@
+===== FRAMEWORK =====
+torch: 2.1.2+cu118
+torchvision: 0.16.2+cu118
+resize_default_interpolation: BILINEAR
+resize_antialias_attribute: warn
+random_erasing_default_ratio: [0.3, 3.3]
+random_erasing_default_value: 0
+random_erasing_default_inplace: False
+
+===== AFFECTNET7 =====
+[build_transforms]
+transforms.Compose([ transforms.Resize((224, 224)), transforms.RandomHorizontalFlip(), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), transforms.RandomErasing( p=1.0, scale=(0.05, 0.05), ), ])
+transforms.Resize((224, 224))
+transforms.RandomHorizontalFlip()
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+transforms.RandomErasing( p=1.0, scale=(0.05, 0.05), )
+transforms.Compose([ transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), ])
+transforms.Resize((224, 224))
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+[RGB/LOADING]
+image = image.convert("RGB").copy()
+with Image.open(image_path) as image:
+
+===== AFFECTNET8 =====
+[build_transforms]
+transforms.Compose([ transforms.Resize((224, 224)), transforms.RandomHorizontalFlip(), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), transforms.RandomErasing( p=1.0, scale=(0.05, 0.05), ), ])
+transforms.Resize((224, 224))
+transforms.RandomHorizontalFlip()
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+transforms.RandomErasing( p=1.0, scale=(0.05, 0.05), )
+transforms.Compose([ transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), ])
+transforms.Resize((224, 224))
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+[RGB/LOADING]
+image = image.convert("RGB").copy()
+with Image.open(image_path) as image:
+
+===== RAFDB =====
+[build_transforms]
+transforms.Compose([ transforms.Resize((224, 224)), transforms.RandomHorizontalFlip(), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), transforms.RandomErasing( p=0.5, scale=(0.02, 0.10), ), ])
+transforms.Resize((224, 224))
+transforms.RandomHorizontalFlip()
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+transforms.RandomErasing( p=0.5, scale=(0.02, 0.10), )
+transforms.Compose([ transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), ])
+transforms.Resize((224, 224))
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+[RGB/LOADING]
+image = image.convert("RGB").copy()
+with Image.open(image_path) as image:
+
+===== FER2013 =====
+[build_transforms]
+transforms.Compose([ transforms.Resize((224, 224)), transforms.RandomHorizontalFlip(), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), transforms.RandomErasing( p=0.5, scale=(0.02, 0.10), ), ])
+transforms.Resize((224, 224))
+transforms.RandomHorizontalFlip()
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+transforms.RandomErasing( p=0.5, scale=(0.02, 0.10), )
+transforms.Compose([ transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), ])
+transforms.Resize((224, 224))
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+[RGB/LOADING]
+image = image.convert("RGB").copy()
+with Image.open(image_path) as image:
+
+===== EXPW =====
+[build_transforms]
+transforms.Compose([ transforms.Resize((224, 224)), transforms.RandomHorizontalFlip(), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), transforms.RandomErasing( p=0.5, scale=(0.02, 0.10), ), ])
+transforms.Resize((224, 224))
+transforms.RandomHorizontalFlip()
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+transforms.RandomErasing( p=0.5, scale=(0.02, 0.10), )
+transforms.Compose([ transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], ), ])
+transforms.Resize((224, 224))
+transforms.ToTensor()
+transforms.Normalize( mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], )
+[RGB/LOADING]
+image = image.convert(
+with Image.open(image_path) as image:
