@@ -55,6 +55,12 @@ def parse_arguments() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--resume",
+        type=Path,
+        default=None,
+    )
+
+    parser.add_argument(
         "--required-accuracy",
         type=float,
         default=0.95,
@@ -245,7 +251,7 @@ def main() -> None:
         max_train_batches=None,
         max_evaluation_batches=None,
         log_interval=1,
-        resume=None,
+        resume=arguments.resume,
         evaluation_split_override="train",
         train_indices=selected_tuple,
         evaluation_indices=selected_tuple,

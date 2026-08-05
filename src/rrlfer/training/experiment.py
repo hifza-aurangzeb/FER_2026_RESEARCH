@@ -1312,10 +1312,14 @@ def run_training(
         ),
         "start_epoch": start_epoch,
         "final_epoch": final_epoch,
-        "completed_epoch_count": (
+        "completed_epoch_count": len(history),
+        "completed_epoch_count_this_invocation": (
             final_epoch - start_epoch + 1
             if final_epoch >= start_epoch
             else 0
+        ),
+        "resume_noop": bool(
+            start_epoch >= config.epochs
         ),
         "stopped_early": stopped_early,
         "best_accuracy": best_accuracy,

@@ -49,14 +49,19 @@ def parse_arguments() -> argparse.Namespace:
 
 def summarize(
     values: List[float],
-) -> Dict[str, float]:
+) -> Dict[str, object]:
+    if not values:
+        raise ValueError(
+            "Cannot summarize an empty metric list."
+        )
+
     return {
         "count": len(values),
         "mean": mean(values),
         "std": (
             stdev(values)
             if len(values) > 1
-            else 0.0
+            else None
         ),
         "minimum": min(values),
         "maximum": max(values),
@@ -191,10 +196,18 @@ def main() -> None:
     print(f"Seeds: {output['seeds']}")
 
     for key in METRIC_KEYS:
+        metric_summary = summary[key]
+        standard_deviation = metric_summary["std"]
+
+        if standard_deviation is None:
+            spread = "N/A (n=1)"
+        else:
+            spread = f"{standard_deviation:.6f}"
+
         print(
             f"{key}: "
-            f"{summary[key]['mean']:.6f} "
-            f"± {summary[key]['std']:.6f}"
+            f"{metric_summary['mean']:.6f} "
+            f"± {spread}"
         )
 
 
