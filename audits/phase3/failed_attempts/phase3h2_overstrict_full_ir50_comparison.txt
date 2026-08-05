@@ -1,0 +1,22 @@
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+Traceback (most recent call last):
+  File "/home/hifza/RRL_FER/scripts/audit/phase3h2_component_initialization_preflight.py", line 660, in <module>
+    main()
+  File "/home/hifza/RRL_FER/scripts/audit/phase3h2_component_initialization_preflight.py", line 432, in main
+    raise AssertionError(
+AssertionError: 7-class and 8-class IR50 states differ.

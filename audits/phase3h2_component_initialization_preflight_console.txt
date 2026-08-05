@@ -1,0 +1,147 @@
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+===== PHASE 3H.2 COMPONENT INITIALIZATION PREFLIGHT =====
+
+===== WEIGHT FILES =====
+MobileFaceNet: /home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar
+MobileFaceNet SHA-256: b994af026bfddbafc507a6f1c8737a9896bab20ed2b0cfb6ae90b81736970313
+MobileFaceNet size: 12281146
+MobileFaceNet checkpoint: {"nested_state_dict_count": 333, "python_type": "dict", "top_level_key_count": 5, "top_level_keys": ["epoch", "state_dict", "acc", "best_acc", "optimizer"], "top_level_tensor_count": 1}
+
+IR50: /home/hifza/POSTER_V2/models/pretrain/ir50.pth
+IR50 SHA-256: f696a1d2216439c05dec042b42249a1c835f4a2106b91e14fbf09ed0fbd8acfa
+IR50 size: 174472765
+IR50 checkpoint: {"nested_state_dict_count": null, "python_type": "OrderedDict", "top_level_key_count": 349, "top_level_keys": ["input_layer.0.weight", "input_layer.1.weight", "input_layer.1.bias", "input_layer.1.running_mean", "input_layer.1.running_var", "input_layer.1.num_batches_tracked", "input_layer.2.weight", "output_layer.0.weight", "output_layer.0.bias", "output_layer.0.running_mean", "output_layer.0.running_var", "output_layer.0.num_batches_tracked", "output_layer.3.weight", "output_layer.3.bias", "output_layer.4.weight", "output_layer.4.bias", "output_layer.4.running_mean", "output_layer.4.running_var", "output_layer.4.num_batches_tracked", "body.0.res_layer.0.weight", "body.0.res_layer.0.bias", "body.0.res_layer.0.running_mean", "body.0.res_layer.0.running_var", "body.0.res_layer.0.num_batches_tracked", "body.0.res_layer.1.weight", "body.0.res_layer.2.weight", "body.0.res_layer.3.weight", "body.0.res_layer.4.weight", "body.0.res_layer.4.bias", "body.0.res_layer.4.running_mean", "body.0.res_layer.4.running_var", "body.0.res_layer.4.num_batches_tracked", "body.1.res_layer.0.weight", "body.1.res_layer.0.bias", "body.1.res_layer.0.running_mean", "body.1.res_layer.0.running_var", "body.1.res_layer.0.num_batches_tracked", "body.1.res_layer.1.weight", "body.1.res_layer.2.weight", "body.1.res_layer.3.weight"], "top_level_tensor_count": 349}
+
+===== IR50 LOADER SOURCE =====
+def load_ir50_pretrained(
+    model: nn.Module,
+    checkpoint: Any,
+) -> nn.Module:
+    checkpoint_state = _extract_state_dict(checkpoint)
+    model_state = model.state_dict()
+
+    mapped_state = {}
+    skipped_checkpoint_keys = []
+    shape_mismatches = []
+
+    for checkpoint_key, value in checkpoint_state.items():
+        model_key = _map_ir50_key(checkpoint_key)
+
+        if model_key is None:
+            skipped_checkpoint_keys.append(checkpoint_key)
+            continue
+
+        if model_key not in model_state:
+            skipped_checkpoint_keys.append(checkpoint_key)
+            continue
+
+        if tuple(value.shape) != tuple(model_state[model_key].shape):
+            shape_mismatches.append(
+                (
+                    checkpoint_key,
+                    model_key,
+                    tuple(value.shape),
+                    tuple(model_state[model_key].shape),
+                )
+            )
+            continue
+
+        mapped_state[model_key] = value
+
+    incompatible = model.load_state_dict(mapped_state, strict=False)
+
+    # output_layer is registered in the local IR50 implementation but is not
+    # called by its forward method. It is intentionally not loaded.
+    active_missing = [
+        key
+        for key in incompatible.missing_keys
+        if not key.startswith("output_layer.")
+    ]
+
+    if active_missing:
+        preview = "\n".join(active_missing[:20])
+        raise RuntimeError(
+            "IR50 active backbone tensors remain missing:\n" + preview
+        )
+
+    if shape_mismatches:
+        preview = "\n".join(str(item) for item in shape_mismatches[:20])
+        raise RuntimeError(
+            "IR50 checkpoint shape mismatches were found:\n" + preview
+        )
+
+    loaded_elements = sum(tensor.numel() for tensor in mapped_state.values())
+
+    active_elements = sum(
+        tensor.numel()
+        for key, tensor in model_state.items()
+        if not key.startswith("output_layer.")
+    )
+
+    coverage = 100.0 * loaded_elements / active_elements
+
+    print("IR50 pretrained loading:")
+    print(f"  Loaded tensors:             {len(mapped_state)}")
+    print(f"  Missing active tensors:     {len(active_missing)}")
+    print(f"  Missing unused tensors:     {len(incompatible.missing_keys)}")
+    print(f"  Shape mismatches:           {len(shape_mismatches)}")
+    print(f"  Active parameter coverage:  {coverage:.2f}%")
+    print(f"  Skipped checkpoint tensors: {len(skipped_checkpoint_keys)}")
+
+    return model
+
+===== MODEL7 =====
+num_classes: 7
+total parameters: 58316594
+trainable parameters: 57309346
+MobileFaceNet strict equality: True
+MobileFaceNet frozen: True
+MobileFaceNet state SHA-256: 40416f6f25c4d3f1dc9bba9f4ddfab194ef2f6776665a8638899cd7cc41c26cb
+IR50 state entries: 304
+IR50 changed entries: 292
+IR50 unchanged entries: 12
+IR50 loaded-state SHA-256: 89d156e8828aa975ea6773f1e5ce9f05efd6ca16756ce2588677e61ed2e84698
+IR50 unchanged entry sample: ['output_layer.0.bias', 'output_layer.0.num_batches_tracked', 'output_layer.0.running_mean', 'output_layer.0.running_var', 'output_layer.0.weight', 'output_layer.3.bias', 'output_layer.3.weight', 'output_layer.4.bias', 'output_layer.4.num_batches_tracked', 'output_layer.4.running_mean', 'output_layer.4.running_var', 'output_layer.4.weight']
+
+===== MODEL8 =====
+num_classes: 8
+total parameters: 58317363
+trainable parameters: 57310115
+MobileFaceNet strict equality: True
+MobileFaceNet frozen: True
+MobileFaceNet state SHA-256: 40416f6f25c4d3f1dc9bba9f4ddfab194ef2f6776665a8638899cd7cc41c26cb
+IR50 state entries: 304
+IR50 changed entries: 292
+IR50 unchanged entries: 12
+IR50 loaded-state SHA-256: 6d3c3203567f1cf8241bf693bbd32dfc059f8d8c0919388d9e9a7015c76845df
+IR50 unchanged entry sample: ['output_layer.0.bias', 'output_layer.0.num_batches_tracked', 'output_layer.0.running_mean', 'output_layer.0.running_var', 'output_layer.0.weight', 'output_layer.3.bias', 'output_layer.3.weight', 'output_layer.4.bias', 'output_layer.4.num_batches_tracked', 'output_layer.4.running_mean', 'output_layer.4.running_var', 'output_layer.4.weight']
+
+===== CROSS-VARIANT CHECK =====
+Same MobileFaceNet state: True
+Same actively loaded IR50 state: True
+Full IR50 state identical: False
+Full-state differing entries: 2
+Differences untouched in both variants: ['output_layer.3.bias', 'output_layer.3.weight']
+Unexpected active differences: []
+
+Fresh training uses component initialization only.
+Full POSTER++ checkpoint loading is resume/evaluation-only.
+
+FINAL STATUS: PASS
+JSON report: /home/hifza/RRL_FER/audits/phase3/phase3h2_component_initialization_preflight.json
+Text report: /home/hifza/RRL_FER/audits/phase3h2_component_initialization_preflight.txt
