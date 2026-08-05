@@ -1,0 +1,6 @@
+test_complete_sam_and_ema_update (tests.unit.test_crrf_sam_engine.TestCRRFSAMEngine) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+OK
