@@ -1,0 +1,25 @@
+===== FER2013 CANONICAL IDENTITY AUDIT =====
+
+[TRAIN] PASS
+  rows: 28709
+  duplicate image-name groups: 2
+  duplicate path groups: 0
+  duplicate row-index groups: 0
+  duplicate-name label conflicts: 2
+
+[VAL] PASS
+  rows: 3589
+  duplicate image-name groups: 0
+  duplicate path groups: 0
+  duplicate row-index groups: 0
+  duplicate-name label conflicts: 0
+
+[TEST] PASS
+  rows: 3589
+  duplicate image-name groups: 0
+  duplicate path groups: 0
+  duplicate row-index groups: 0
+  duplicate-name label conflicts: 0
+
+FINAL STATUS: PASS
+IDENTITY DECISION: use path, not image basename.

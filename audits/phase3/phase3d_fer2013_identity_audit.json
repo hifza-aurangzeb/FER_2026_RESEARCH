@@ -1,0 +1,127 @@
+{
+  "identity_decision": "Use canonical manifest path as the stable sample ID within each split.",
+  "splits": {
+    "test": {
+      "duplicate_image_examples": {},
+      "duplicate_image_group_count": 0,
+      "duplicate_image_label_conflict_count": 0,
+      "duplicate_path_group_count": 0,
+      "duplicate_row_index_group_count": 0,
+      "image_label_conflict_examples": {},
+      "manifest": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/test.csv",
+      "row_count": 3589,
+      "status": "PASS",
+      "unique_image_count": 3589,
+      "unique_path_count": 3589
+    },
+    "train": {
+      "duplicate_image_examples": {
+        "Training_52789098.jpg": [
+          {
+            "class_name": "neutral",
+            "image": "Training_52789098.jpg",
+            "label": "0",
+            "path": "train/neutral/Training_52789098.jpg",
+            "row_index": "2386",
+            "sha256": "e4f7f6244cbaf634106a0e0034ab45e68d2a6d65b0eaf0efe3ea98f6c5ed215f",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/neutral/Training_52789098.jpg"
+          },
+          {
+            "class_name": "surprise",
+            "image": "Training_52789098.jpg",
+            "label": "3",
+            "path": "train/surprise/Training_52789098.jpg",
+            "row_index": "18485",
+            "sha256": "cfead8521b149c3e88a03a7b52072b8432bd3bfdd884b68d1d26e18ac582cd01",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/surprise/Training_52789098.jpg"
+          }
+        ],
+        "Training_8475486.jpg": [
+          {
+            "class_name": "surprise",
+            "image": "Training_8475486.jpg",
+            "label": "3",
+            "path": "train/surprise/Training_8475486.jpg",
+            "row_index": "19653",
+            "sha256": "2c04467f036ae2c416124bb896b6c3a31b96be9b1a0552f993213772638047ac",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/surprise/Training_8475486.jpg"
+          },
+          {
+            "class_name": "angry",
+            "image": "Training_8475486.jpg",
+            "label": "6",
+            "path": "train/angry/Training_8475486.jpg",
+            "row_index": "28017",
+            "sha256": "ee964ebb8b64334af9107b08eb3b0d469db54f56394bc2b09a0533de6fece44e",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/angry/Training_8475486.jpg"
+          }
+        ]
+      },
+      "duplicate_image_group_count": 2,
+      "duplicate_image_label_conflict_count": 2,
+      "duplicate_path_group_count": 0,
+      "duplicate_row_index_group_count": 0,
+      "image_label_conflict_examples": {
+        "Training_52789098.jpg": [
+          {
+            "class_name": "neutral",
+            "image": "Training_52789098.jpg",
+            "label": "0",
+            "path": "train/neutral/Training_52789098.jpg",
+            "row_index": "2386",
+            "sha256": "e4f7f6244cbaf634106a0e0034ab45e68d2a6d65b0eaf0efe3ea98f6c5ed215f",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/neutral/Training_52789098.jpg"
+          },
+          {
+            "class_name": "surprise",
+            "image": "Training_52789098.jpg",
+            "label": "3",
+            "path": "train/surprise/Training_52789098.jpg",
+            "row_index": "18485",
+            "sha256": "cfead8521b149c3e88a03a7b52072b8432bd3bfdd884b68d1d26e18ac582cd01",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/surprise/Training_52789098.jpg"
+          }
+        ],
+        "Training_8475486.jpg": [
+          {
+            "class_name": "surprise",
+            "image": "Training_8475486.jpg",
+            "label": "3",
+            "path": "train/surprise/Training_8475486.jpg",
+            "row_index": "19653",
+            "sha256": "2c04467f036ae2c416124bb896b6c3a31b96be9b1a0552f993213772638047ac",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/surprise/Training_8475486.jpg"
+          },
+          {
+            "class_name": "angry",
+            "image": "Training_8475486.jpg",
+            "label": "6",
+            "path": "train/angry/Training_8475486.jpg",
+            "row_index": "28017",
+            "sha256": "ee964ebb8b64334af9107b08eb3b0d469db54f56394bc2b09a0533de6fece44e",
+            "source_path": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/angry/Training_8475486.jpg"
+          }
+        ]
+      },
+      "manifest": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/train.csv",
+      "row_count": 28709,
+      "status": "PASS",
+      "unique_image_count": 28707,
+      "unique_path_count": 28709
+    },
+    "val": {
+      "duplicate_image_examples": {},
+      "duplicate_image_group_count": 0,
+      "duplicate_image_label_conflict_count": 0,
+      "duplicate_path_group_count": 0,
+      "duplicate_row_index_group_count": 0,
+      "image_label_conflict_examples": {},
+      "manifest": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/val.csv",
+      "row_count": 3589,
+      "status": "PASS",
+      "unique_image_count": 3589,
+      "unique_path_count": 3589
+    }
+  },
+  "status": "PASS"
+}

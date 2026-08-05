@@ -58,3 +58,7 @@ outputs/
 # Dataset content must remain external
 data/
 datasets_raw/
+
+# Keep the RRL-FER Python data package under version control.
+!src/rrlfer/data/
+!src/rrlfer/data/**

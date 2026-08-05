@@ -1,0 +1,140 @@
+===== RRL-FER PHASE 3D LOCKED PROTOCOL PREFLIGHT =====
+
+[PASS] affectnet7:train
+       dataset:  AffectNet
+       protocol: 7class
+       records:  275866
+       classes:  7
+       histogram: {"0": 73405, "1": 131194, "2": 24103, "3": 13654, "4": 6048, "5": 3657, "6": 23805}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 01801672feb34bfebca860a46e02a3acc3997bd6243cc1e10454385acd34912c
+       elapsed: 3.390s
+
+[PASS] affectnet7:val
+       dataset:  AffectNet
+       protocol: 7class
+       records:  3493
+       classes:  7
+       histogram: {"0": 500, "1": 500, "2": 498, "3": 498, "4": 500, "5": 498, "6": 499}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 0b01b24a46e19de750d49909c0f7c7662a4740e22b59bde61ae43de271799905
+       elapsed: 0.061s
+
+[PASS] affectnet8:train
+       dataset:  AffectNet
+       protocol: 8class
+       records:  279470
+       classes:  8
+       histogram: {"0": 73391, "1": 131157, "2": 24101, "3": 13653, "4": 6048, "5": 3655, "6": 23798, "7": 3667}
+       missing labels: []
+       representative images decoded: 10
+       manifest SHA-256: 69e31d3686c496156238679b54301d62577b69a3d8f21416730fae2f28c39715
+       elapsed: 3.180s
+
+[PASS] affectnet8:val
+       dataset:  AffectNet
+       protocol: 8class
+       records:  3993
+       classes:  8
+       histogram: {"0": 500, "1": 500, "2": 498, "3": 498, "4": 500, "5": 498, "6": 499, "7": 500}
+       missing labels: []
+       representative images decoded: 10
+       manifest SHA-256: 64c4d8b072b90c0b26530876217a94273668622969937f528847a87ee5981f27
+       elapsed: 0.071s
+
+[PASS] expw_v2:test
+       dataset:  ExpW
+       protocol: ExpW_BENCHMARK_v2.0
+       records:  9091
+       classes:  7
+       histogram: {"0": 3454, "1": 3024, "2": 1046, "3": 699, "4": 108, "5": 396, "6": 364}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 84ea69b61776454fbb7466bed9caae3313f71ae52c6c22dfb036d9bccc890f97
+       elapsed: 0.061s
+
+[PASS] expw_v2:train
+       dataset:  ExpW
+       protocol: ExpW_BENCHMARK_v2.0
+       records:  57810
+       classes:  7
+       histogram: {"0": 21970, "1": 19238, "2": 6648, "3": 4436, "4": 687, "5": 2521, "6": 2310}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 1cf292854cb7084befabcf2324c1019709425ba8e36c0eedb27b879a34efebaf
+       elapsed: 0.587s
+
+[PASS] expw_v2:val
+       dataset:  ExpW
+       protocol: ExpW_BENCHMARK_v2.0
+       records:  6422
+       classes:  7
+       histogram: {"0": 2443, "1": 2131, "2": 739, "3": 505, "4": 73, "5": 274, "6": 257}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: dc3c6c2a447fc14242638cf3d7d7e51f24f3b11ce638b6340844bcf1a9a330fa
+       elapsed: 0.044s
+
+[PASS] fer2013:test
+       dataset:  FER2013
+       protocol: FER2013_CANONICAL_v1.0
+       records:  3589
+       classes:  7
+       histogram: {"0": 626, "1": 879, "2": 594, "3": 416, "4": 528, "5": 55, "6": 491}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 5a376ee63bf4778a6fa48c0a298e33cc34d238e10ec76a85896c76d9a58cc523
+       elapsed: 0.032s
+
+[PASS] fer2013:train
+       dataset:  FER2013
+       protocol: FER2013_CANONICAL_v1.0
+       records:  28709
+       classes:  7
+       histogram: {"0": 4965, "1": 7215, "2": 4830, "3": 3171, "4": 4097, "5": 436, "6": 3995}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 31c4f0db5558e713b74845250d41913c4d5c862ae3966ab5659190ebd1e1709a
+       elapsed: 0.357s
+
+[PASS] fer2013:val
+       dataset:  FER2013
+       protocol: FER2013_CANONICAL_v1.0
+       records:  3589
+       classes:  7
+       histogram: {"0": 607, "1": 895, "2": 653, "3": 415, "4": 496, "5": 56, "6": 467}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: b59044652faf5e7a313ef8a53d82a6f18dbe4147b7dd86b7f9dbca5c84bb2f0a
+       elapsed: 0.055s
+
+[PASS] rafdb:test
+       dataset:  RAF-DB
+       protocol: RAFDB_BENCHMARK_v1
+       records:  3068
+       classes:  7
+       histogram: {"0": 680, "1": 1185, "2": 478, "3": 329, "4": 74, "5": 160, "6": 162}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 6ea6a515b7b055ce641c14f8533137e40b3eb799d21f97e2beffd716ee0f0b72
+       elapsed: 0.228s
+
+[PASS] rafdb:train
+       dataset:  RAF-DB
+       protocol: RAFDB_BENCHMARK_v1
+       records:  12271
+       classes:  7
+       histogram: {"0": 2524, "1": 4772, "2": 1982, "3": 1290, "4": 281, "5": 717, "6": 705}
+       missing labels: []
+       representative images decoded: 9
+       manifest SHA-256: 703d16cfabbb8ffafef9eb6613ed2e240d1b14239e4356af0e4171bdd2ef3764
+       elapsed: 0.257s
+
+===== SUMMARY =====
+Registered splits: 12
+Manifest rows parsed: 687371
+Total elapsed: 8.695s
+
+FINAL STATUS: PASS

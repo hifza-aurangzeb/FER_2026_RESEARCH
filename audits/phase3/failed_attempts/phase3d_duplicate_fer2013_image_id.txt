@@ -1,0 +1,27 @@
+[RUN] affectnet7:train
+[PASS] affectnet7:train records=275866 decoded=9
+[RUN] affectnet7:val
+[PASS] affectnet7:val records=3493 decoded=9
+[RUN] affectnet8:train
+[PASS] affectnet8:train records=279470 decoded=10
+[RUN] affectnet8:val
+[PASS] affectnet8:val records=3993 decoded=10
+[RUN] expw_v2:test
+[PASS] expw_v2:test records=9091 decoded=9
+[RUN] expw_v2:train
+[PASS] expw_v2:train records=57810 decoded=9
+[RUN] expw_v2:val
+[PASS] expw_v2:val records=6422 decoded=9
+[RUN] fer2013:test
+[PASS] fer2013:test records=3589 decoded=9
+[RUN] fer2013:train
+Traceback (most recent call last):
+  File "/home/hifza/RRL_FER/scripts/audit/phase3d_locked_protocol_preflight.py", line 378, in <module>
+    main()
+  File "/home/hifza/RRL_FER/scripts/audit/phase3d_locked_protocol_preflight.py", line 320, in main
+    report = audit_split(specification)
+  File "/home/hifza/RRL_FER/scripts/audit/phase3d_locked_protocol_preflight.py", line 151, in audit_split
+    records = load_locked_manifest_records(
+  File "/home/hifza/RRL_FER/src/rrlfer/data/locked_manifest.py", line 457, in load_locked_manifest_records
+    raise ValueError(
+ValueError: Duplicate sample ID 'Training_52789098.jpg' in /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/train.csv
