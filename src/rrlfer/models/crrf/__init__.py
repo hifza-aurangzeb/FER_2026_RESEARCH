@@ -1,10 +1,26 @@
 """Counterfactual Regional Reliability Field components."""
 
-from .crrf import CRRFCore, CRRFCoreOutput
+from .counterfactual_probe import (
+    CounterfactualProbeOutput,
+    CounterfactualRegionalProbe,
+)
+from .crrf import (
+    CRRFCore,
+    CRRFCoreOutput,
+)
+from .diagnostics import (
+    ReliabilityDiagnostics,
+    ReliabilityDiagnosticsOutput,
+    normalized_entropy,
+)
 from .evidence_diffusion import (
     EvidenceDiffusionOutput,
     ReliabilityConstrainedDiffusion,
     pairwise_jensen_shannon,
+)
+from .fusion import (
+    ResidualFusionOutput,
+    ResidualReliabilityFusion,
 )
 from .reasoner import (
     CRRFReasoner,
@@ -42,6 +58,8 @@ __all__ = [
     "CRRFCoreOutput",
     "CRRFReasoner",
     "CRRFReasonerOutput",
+    "CounterfactualProbeOutput",
+    "CounterfactualRegionalProbe",
     "EvidenceDiffusionOutput",
     "FLIP_REGION_PERMUTATION",
     "LandmarkConditionedRegionField",
@@ -52,7 +70,11 @@ __all__ = [
     "RegionalTokenExtractor",
     "RegionalTokenOutput",
     "ReliabilityConstrainedDiffusion",
+    "ReliabilityDiagnostics",
+    "ReliabilityDiagnosticsOutput",
     "ReliabilityHeadOutput",
+    "ResidualFusionOutput",
+    "ResidualReliabilityFusion",
     "StabilityTargetBuilder",
     "StabilityTargetOutput",
     "UsefulnessTargetBuilder",
@@ -60,5 +82,6 @@ __all__ = [
     "aligned_jensen_shannon",
     "apply_region_permutation",
     "multiplicative_reliability",
+    "normalized_entropy",
     "pairwise_jensen_shannon",
 ]
