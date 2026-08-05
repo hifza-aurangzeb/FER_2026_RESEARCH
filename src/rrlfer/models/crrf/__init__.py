@@ -50,14 +50,23 @@ from .reliability_targets import (
     UsefulnessTargetOutput,
     aligned_jensen_shannon,
 )
+from .training_objective import (
+    CRRFLossWeights,
+    CRRFTrainingLossOutput,
+    CRRFTrainingObjective,
+    weighted_smooth_l1_loss,
+)
 
 __all__ = [
     "AvailabilityTargetBuilder",
     "AvailabilityTargetOutput",
     "CRRFCore",
     "CRRFCoreOutput",
+    "CRRFLossWeights",
     "CRRFReasoner",
     "CRRFReasonerOutput",
+    "CRRFTrainingLossOutput",
+    "CRRFTrainingObjective",
     "CounterfactualProbeOutput",
     "CounterfactualRegionalProbe",
     "EvidenceDiffusionOutput",
@@ -84,4 +93,5 @@ __all__ = [
     "multiplicative_reliability",
     "normalized_entropy",
     "pairwise_jensen_shannon",
+    "weighted_smooth_l1_loss",
 ]

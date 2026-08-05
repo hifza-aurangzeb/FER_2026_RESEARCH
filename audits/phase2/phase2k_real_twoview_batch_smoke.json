@@ -1,0 +1,52 @@
+{
+  "losses": {
+    "availability": 0.716587245464325,
+    "classification": 2.000913619995117,
+    "stability": 0.007823772728443146,
+    "total": 2.826706647872925,
+    "usefulness": 0.10138192027807236
+  },
+  "peak_gpu_memory_bytes": 800079872,
+  "pre_clipping_gradient_norm": 23.66127586364746,
+  "reliability_gradient_sum": 963.5875804978423,
+  "selected_images": [
+    "/home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0081.png",
+    "/home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0097.png"
+  ],
+  "status": "PASS",
+  "student_availability_target_maximum": 0.9911374449729919,
+  "student_availability_target_minimum": 0.5162662267684937,
+  "student_image_shape": [
+    2,
+    3,
+    224,
+    224
+  ],
+  "student_landmark_source": "mobilefacenet_interleaved_xy",
+  "teacher_gradient_count": 0,
+  "teacher_image_shape": [
+    2,
+    3,
+    224,
+    224
+  ],
+  "teacher_landmark_source": "mobilefacenet_interleaved_xy",
+  "teacher_region_permutations": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      0,
+      2,
+      3,
+      5,
+      4
+    ]
+  ]
+}

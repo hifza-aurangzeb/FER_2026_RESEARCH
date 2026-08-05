@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from dataclasses import dataclass
-from typing import Mapping, Optional, Sequence, Tuple
+from typing import Mapping, Optional, Sequence, Tuple, Union
 
 import torch
 from torch import Tensor, nn
@@ -85,9 +85,17 @@ class RegionalTokenOutput:
 
 def apply_region_permutation(
     tensor: Tensor,
-    permutation: Sequence[int] = FLIP_REGION_PERMUTATION,
+    permutation: Union[Sequence[int], Tensor] = (
+        FLIP_REGION_PERMUTATION
+    ),
 ) -> Tensor:
-    """Permute the region dimension at tensor index 1."""
+    """Permute the region dimension at tensor index 1.
+
+    ``permutation`` may be:
+
+    - one shared permutation with shape ``[R]``;
+    - one permutation per sample with shape ``[B, R]``.
+    """
 
     if tensor.ndim < 2:
         raise ValueError(
@@ -95,11 +103,8 @@ def apply_region_permutation(
             f"but received shape {tuple(tensor.shape)}."
         )
 
-    if tensor.shape[1] != len(permutation):
-        raise ValueError(
-            "Region count and permutation length differ: "
-            f"{tensor.shape[1]} versus {len(permutation)}."
-        )
+    batch_size = tensor.shape[0]
+    region_count = tensor.shape[1]
 
     index = torch.as_tensor(
         permutation,
@@ -107,7 +112,86 @@ def apply_region_permutation(
         device=tensor.device,
     )
 
-    return tensor.index_select(1, index)
+    if index.ndim == 1:
+        if index.shape[0] != region_count:
+            raise ValueError(
+                "Region count and permutation length differ: "
+                f"{region_count} versus {index.shape[0]}."
+            )
+
+        expected = torch.arange(
+            region_count,
+            device=tensor.device,
+        )
+
+        if not torch.equal(
+            torch.sort(index).values,
+            expected,
+        ):
+            raise ValueError(
+                "Shared region permutation is not a valid "
+                f"permutation of [0, {region_count - 1}]."
+            )
+
+        return tensor.index_select(1, index)
+
+    if index.ndim == 2:
+        expected_shape = (
+            batch_size,
+            region_count,
+        )
+
+        if tuple(index.shape) != expected_shape:
+            raise ValueError(
+                "Batched permutation must have shape "
+                f"{expected_shape}, but received "
+                f"{tuple(index.shape)}."
+            )
+
+        expected = torch.arange(
+            region_count,
+            device=tensor.device,
+        ).view(1, region_count).expand(
+            batch_size,
+            region_count,
+        )
+
+        sorted_rows = torch.sort(
+            index,
+            dim=1,
+        ).values
+
+        if not torch.equal(
+            sorted_rows,
+            expected,
+        ):
+            raise ValueError(
+                "At least one batched region permutation is invalid."
+            )
+
+        gather_shape = [
+            batch_size,
+            region_count,
+        ] + [1] * (tensor.ndim - 2)
+
+        expanded_shape = list(tensor.shape)
+
+        gather_index = index.view(
+            *gather_shape
+        ).expand(
+            *expanded_shape
+        )
+
+        return torch.gather(
+            tensor,
+            dim=1,
+            index=gather_index,
+        )
+
+    raise ValueError(
+        "Region permutation must have shape [R] or [B, R], "
+        f"but received {tuple(index.shape)}."
+    )
 
 
 class LandmarkConditionedRegionField(nn.Module):

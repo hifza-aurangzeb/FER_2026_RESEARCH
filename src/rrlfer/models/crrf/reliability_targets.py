@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Sequence
+from typing import Optional, Sequence, Union
 
 import math
 import torch
@@ -227,7 +227,7 @@ class StabilityTargetBuilder(nn.Module):
         first_availability: Tensor,
         second_availability: Tensor,
         second_view_permutation: Optional[
-            Sequence[int]
+            Union[Sequence[int], Tensor]
         ] = None,
     ) -> StabilityTargetOutput:
         if first_tokens.shape != second_tokens.shape:
