@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/hifza/RRL_FER/scripts/audit/phase2g_real_training_step_smoke.py", line 632, in <module>
+    main()
+  File "/home/hifza/RRL_FER/scripts/audit/phase2g_real_training_step_smoke.py", line 172, in main
+    torch.cuda.reset_peak_memory_stats(device)
+  File "/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/cuda/memory.py", line 307, in reset_peak_memory_stats
+    return torch._C._cuda_resetPeakMemoryStats(device)
+RuntimeError: Invalid device argument 0: did you call init?

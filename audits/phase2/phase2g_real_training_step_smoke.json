@@ -1,0 +1,68 @@
+{
+  "batch_size": 2,
+  "counterfactual_probability_shape": [
+    2,
+    6,
+    7
+  ],
+  "cuda_visible_devices": "1",
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "gradient_groups": {
+    "baseline": {
+      "absolute_gradient_sum": 70737.09080048432,
+      "finite": true,
+      "gradient_elements": 42842709,
+      "maximum_absolute_gradient": 0.647910475730896,
+      "parameter_elements": 57309346,
+      "parameter_tensors": 270,
+      "tensors_with_gradient": 252
+    },
+    "regional_projection": {
+      "absolute_gradient_sum": 10.334038615226746,
+      "finite": true,
+      "gradient_elements": 99072,
+      "maximum_absolute_gradient": 0.006478879600763321,
+      "parameter_elements": 99072,
+      "parameter_tensors": 2,
+      "tensors_with_gradient": 2
+    },
+    "reliability_heads": {
+      "absolute_gradient_sum": 1091.5257286699489,
+      "finite": true,
+      "gradient_elements": 501521,
+      "maximum_absolute_gradient": 0.3589649200439453,
+      "parameter_elements": 501521,
+      "parameter_tensors": 33,
+      "tensors_with_gradient": 33
+    },
+    "residual_fusion": {
+      "absolute_gradient_sum": 4.9414629756938666e-05,
+      "finite": true,
+      "gradient_elements": 1,
+      "maximum_absolute_gradient": 4.9414629756938666e-05,
+      "parameter_elements": 1,
+      "parameter_tensors": 1,
+      "tensors_with_gradient": 1
+    }
+  },
+  "logical_device": "cuda:0",
+  "losses": {
+    "availability": 0.6784615516662598,
+    "classification": 2.0223195552825928,
+    "stability": 0.005971119739115238,
+    "total": 2.820404291152954,
+    "usefulness": 0.11365188658237457
+  },
+  "maximum_projection_update": 2.2351741790771484e-08,
+  "peak_gpu_memory_bytes": 801367040,
+  "pre_clipping_gradient_norm": 24.795869827270508,
+  "reliability_shape": [
+    2,
+    6
+  ],
+  "status": "PASS",
+  "student_reliability_maximum": 0.1494131088256836,
+  "student_reliability_minimum": 0.1161273792386055,
+  "teacher_gradient_count": 0,
+  "torch_version": "2.1.2+cu118"
+}
