@@ -1,0 +1,326 @@
+{
+  "aggregate": {
+    "interleaved": {
+      "chain_continuity": 0.060472437646239996,
+      "coordinate_fraction_in_unit_range": 0.9917279407382011,
+      "flip_mean_point_error": 0.05640646256506443,
+      "flip_median_point_error": 0.05434453068301082,
+      "flip_rmse": 0.04265411454252899,
+      "jaw_monotonic_fraction": 0.90625,
+      "x_span": 0.7183143645524979,
+      "y_span": 0.7274257615208626
+    },
+    "split": {
+      "chain_continuity": 0.395045630633831,
+      "coordinate_fraction_in_unit_range": 0.9917279407382011,
+      "flip_mean_point_error": 0.4097571335732937,
+      "flip_median_point_error": 0.39778633043169975,
+      "flip_rmse": 0.32797858119010925,
+      "jaw_monotonic_fraction": 0.5,
+      "x_span": 0.7968806177377701,
+      "y_span": 0.5196053348481655
+    }
+  },
+  "evidence_strength": "STRONG_NUMERICAL_SEPARATION",
+  "image_count": 8,
+  "layout_separation_ratio": 0.13005152466893863,
+  "mirror_permutation": [
+    16,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    27,
+    28,
+    29,
+    30,
+    35,
+    34,
+    33,
+    32,
+    31,
+    45,
+    44,
+    43,
+    42,
+    47,
+    46,
+    39,
+    38,
+    37,
+    36,
+    41,
+    40,
+    54,
+    53,
+    52,
+    51,
+    50,
+    49,
+    48,
+    59,
+    58,
+    57,
+    56,
+    55,
+    64,
+    63,
+    62,
+    61,
+    60,
+    67,
+    66,
+    65
+  ],
+  "normalization": "none",
+  "preferred_layout_by_flip_equivariance": "interleaved",
+  "records": [
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/00_comparison.png",
+      "image": "/home/hifza/Datasets/DATASET_AUDITS/cross_dataset/visual_review/near_duplicate_review_sheet_001.jpg",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.06329208612442017,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.0558038167655468,
+          "flip_median_point_error": 0.05431988090276718,
+          "flip_rmse": 0.042380042374134064,
+          "jaw_monotonic_fraction": 0.875,
+          "x_span": 0.6936603784561157,
+          "y_span": 0.7868967652320862
+        },
+        "split": {
+          "chain_continuity": 0.36645808815956116,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.40818965435028076,
+          "flip_median_point_error": 0.3843987286090851,
+          "flip_rmse": 0.32443028688430786,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.7868967652320862,
+          "y_span": 0.49311649799346924
+        }
+      },
+      "raw_maximum": 0.93260657787323,
+      "raw_minimum": 0.1457098126411438
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/01_comparison.png",
+      "image": "/home/hifza/Datasets/DATASET_AUDITS/cross_dataset/visual_review/near_duplicate_review_sheet_002.jpg",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.06174440681934357,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.05166063830256462,
+          "flip_median_point_error": 0.050892654806375504,
+          "flip_rmse": 0.03894687816500664,
+          "jaw_monotonic_fraction": 0.9375,
+          "x_span": 0.6941380500793457,
+          "y_span": 0.7583625316619873
+        },
+        "split": {
+          "chain_continuity": 0.34604737162590027,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.39161062240600586,
+          "flip_median_point_error": 0.3675163686275482,
+          "flip_rmse": 0.31499841809272766,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.7583625316619873,
+          "y_span": 0.4765777289867401
+        }
+      },
+      "raw_maximum": 0.9159486293792725,
+      "raw_minimum": 0.15758609771728516
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/02_comparison.png",
+      "image": "/home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0081.png",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.07033059000968933,
+          "coordinate_fraction_in_unit_range": 0.9632353186607361,
+          "flip_mean_point_error": 0.02304387465119362,
+          "flip_median_point_error": 0.02147500403225422,
+          "flip_rmse": 0.017109401524066925,
+          "jaw_monotonic_fraction": 1.0,
+          "x_span": 0.8339124917984009,
+          "y_span": 0.7970318794250488
+        },
+        "split": {
+          "chain_continuity": 0.4354628026485443,
+          "coordinate_fraction_in_unit_range": 0.9632353186607361,
+          "flip_mean_point_error": 0.45741209387779236,
+          "flip_median_point_error": 0.42473360896110535,
+          "flip_rmse": 0.3728518486022949,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.9336650967597961,
+          "y_span": 0.5541112422943115
+        }
+      },
+      "raw_maximum": 1.0323641300201416,
+      "raw_minimum": 0.09869901835918427
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/03_comparison.png",
+      "image": "/home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0097.png",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.0678083524107933,
+          "coordinate_fraction_in_unit_range": 0.970588207244873,
+          "flip_mean_point_error": 0.023559749126434326,
+          "flip_median_point_error": 0.022358758375048637,
+          "flip_rmse": 0.017352843657135963,
+          "jaw_monotonic_fraction": 0.9375,
+          "x_span": 0.8035658001899719,
+          "y_span": 0.7844384908676147
+        },
+        "split": {
+          "chain_continuity": 0.41538292169570923,
+          "coordinate_fraction_in_unit_range": 0.970588207244873,
+          "flip_mean_point_error": 0.44662436842918396,
+          "flip_median_point_error": 0.4132300317287445,
+          "flip_rmse": 0.36639779806137085,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.9091836214065552,
+          "y_span": 0.5093450546264648
+        }
+      },
+      "raw_maximum": 1.0205998420715332,
+      "raw_minimum": 0.11141622811555862
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/04_comparison.png",
+      "image": "/home/hifza/Datasets/ExpwCleaned/amazed_African_921_5.png",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.041866037994623184,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.08023341000080109,
+          "flip_median_point_error": 0.06571894139051437,
+          "flip_rmse": 0.0644344836473465,
+          "jaw_monotonic_fraction": 0.75,
+          "x_span": 0.6002001762390137,
+          "y_span": 0.5701704025268555
+        },
+        "split": {
+          "chain_continuity": 0.3085479736328125,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.3276122212409973,
+          "flip_median_point_error": 0.344194620847702,
+          "flip_rmse": 0.25382551550865173,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.6144024133682251,
+          "y_span": 0.35541337728500366
+        }
+      },
+      "raw_maximum": 0.8911901116371155,
+      "raw_minimum": 0.27678772807121277
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/05_comparison.png",
+      "image": "/home/hifza/Datasets/ExpwCleaned/fighting_father_115_0.png",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.048955291509628296,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.1197529137134552,
+          "flip_median_point_error": 0.1221943125128746,
+          "flip_rmse": 0.08712277561426163,
+          "jaw_monotonic_fraction": 0.9375,
+          "x_span": 0.5820336937904358,
+          "y_span": 0.6027260422706604
+        },
+        "split": {
+          "chain_continuity": 0.37860870361328125,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.35955432057380676,
+          "flip_median_point_error": 0.3501262664794922,
+          "flip_rmse": 0.2819806635379791,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.7012485861778259,
+          "y_span": 0.5730301141738892
+        }
+      },
+      "raw_maximum": 0.9203978776931763,
+      "raw_minimum": 0.21914930641651154
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/06_comparison.png",
+      "image": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/test/angry/PrivateTest_10131363.jpg",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.07538677752017975,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.04964307323098183,
+          "flip_median_point_error": 0.0495346337556839,
+          "flip_rmse": 0.036869972944259644,
+          "jaw_monotonic_fraction": 0.875,
+          "x_span": 0.8719432353973389,
+          "y_span": 0.7556960582733154
+        },
+        "split": {
+          "chain_continuity": 0.4265079200267792,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.41078412532806396,
+          "flip_median_point_error": 0.3962445855140686,
+          "flip_rmse": 0.3314560353755951,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.9072020053863525,
+          "y_span": 0.6000349521636963
+        }
+      },
+      "raw_maximum": 0.9925940632820129,
+      "raw_minimum": 0.08539208769798279
+    },
+    {
+      "comparison_image": "audits/phase2/landmark_semantics/07_comparison.png",
+      "image": "/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/test/angry/PrivateTest_10304478.jpg",
+      "layouts": {
+        "interleaved": {
+          "chain_continuity": 0.05439595878124237,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.047554224729537964,
+          "flip_median_point_error": 0.048262059688568115,
+          "flip_rmse": 0.03701651841402054,
+          "jaw_monotonic_fraction": 0.9375,
+          "x_span": 0.6670610904693604,
+          "y_span": 0.7640839219093323
+        },
+        "split": {
+          "chain_continuity": 0.4833492636680603,
+          "coordinate_fraction_in_unit_range": 1.0,
+          "flip_mean_point_error": 0.4762696623802185,
+          "flip_median_point_error": 0.501846432685852,
+          "flip_rmse": 0.3778880834579468,
+          "jaw_monotonic_fraction": 0.5,
+          "x_span": 0.7640839219093323,
+          "y_span": 0.5952137112617493
+        }
+      },
+      "raw_maximum": 0.9317992925643921,
+      "raw_minimum": 0.167715385556221
+    }
+  ],
+  "status": "NEEDS_VISUAL_CONFIRMATION"
+}

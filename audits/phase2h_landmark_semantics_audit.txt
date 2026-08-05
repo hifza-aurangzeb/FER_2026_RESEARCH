@@ -1,0 +1,57 @@
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+===== RRL-FER PHASE 2H LANDMARK SEMANTICS AUDIT =====
+CUDA_VISIBLE_DEVICES: 1
+Device: NVIDIA GeForce RTX 4090
+Images: 8
+Normalization: none
+
+[IMAGE 00] /home/hifza/Datasets/DATASET_AUDITS/cross_dataset/visual_review/near_duplicate_review_sheet_001.jpg
+  interleaved flip RMSE: 0.042380
+  split flip RMSE:       0.324430
+  visualization: audits/phase2/landmark_semantics/00_comparison.png
+[IMAGE 01] /home/hifza/Datasets/DATASET_AUDITS/cross_dataset/visual_review/near_duplicate_review_sheet_002.jpg
+  interleaved flip RMSE: 0.038947
+  split flip RMSE:       0.314998
+  visualization: audits/phase2/landmark_semantics/01_comparison.png
+[IMAGE 02] /home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0081.png
+  interleaved flip RMSE: 0.017109
+  split flip RMSE:       0.372852
+  visualization: audits/phase2/landmark_semantics/02_comparison.png
+[IMAGE 03] /home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0097.png
+  interleaved flip RMSE: 0.017353
+  split flip RMSE:       0.366398
+  visualization: audits/phase2/landmark_semantics/03_comparison.png
+[IMAGE 04] /home/hifza/Datasets/ExpwCleaned/amazed_African_921_5.png
+  interleaved flip RMSE: 0.064434
+  split flip RMSE:       0.253826
+  visualization: audits/phase2/landmark_semantics/04_comparison.png
+[IMAGE 05] /home/hifza/Datasets/ExpwCleaned/fighting_father_115_0.png
+  interleaved flip RMSE: 0.087123
+  split flip RMSE:       0.281981
+  visualization: audits/phase2/landmark_semantics/05_comparison.png
+[IMAGE 06] /home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/test/angry/PrivateTest_10131363.jpg
+  interleaved flip RMSE: 0.036870
+  split flip RMSE:       0.331456
+  visualization: audits/phase2/landmark_semantics/06_comparison.png
+[IMAGE 07] /home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/test/angry/PrivateTest_10304478.jpg
+  interleaved flip RMSE: 0.037017
+  split flip RMSE:       0.377888
+  visualization: audits/phase2/landmark_semantics/07_comparison.png
+
+===== AGGREGATE RESULTS =====
+Interleaved mean flip RMSE: 0.042654
+Split mean flip RMSE:       0.327979
+Preferred numerical layout: interleaved
+Separation ratio: 0.130052
+Evidence strength: STRONG_NUMERICAL_SEPARATION
+
+FINAL STATUS: NEEDS_VISUAL_CONFIRMATION
+JSON report: audits/phase2/landmark_semantics/landmark_semantics_report.json

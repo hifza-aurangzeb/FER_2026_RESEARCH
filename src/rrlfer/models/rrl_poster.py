@@ -16,6 +16,9 @@ from .crrf import (
     ResidualFusionOutput,
     ResidualReliabilityFusion,
 )
+from .landmark_decoder import (
+    MobileFaceNetLandmarkDecoder,
+)
 from .poster_feature_bridge import (
     PosterFeatureBridge,
     PosterFeatureBundle,
@@ -33,15 +36,17 @@ class RRLPosterOutput:
     crrf: Optional[CRRFReasonerOutput]
     fusion: Optional[ResidualFusionOutput]
     diagnostics: Optional[ReliabilityDiagnosticsOutput]
+    landmarks_used: Optional[Tensor]
+    landmark_source: str
     crrf_enabled: bool
 
 
 class RRLPoster(nn.Module):
     """POSTER++ with reliability-conditioned regional reasoning.
 
-    Until the MobileFaceNet 136-dimensional output is semantically verified,
-    active CRRF forward passes require explicit normalized landmarks with
-    shape [B, 68, 2].
+    The verified MobileFaceNet interleaved 136-dimensional output is
+    decoded automatically as 68 normalized xy landmarks. Explicit normalized
+    landmarks may still be supplied for controlled experiments.
 
     Disabled CRRF mode returns the original POSTER++ logits directly.
     """
@@ -67,6 +72,13 @@ class RRLPoster(nn.Module):
         self.embed_dim = int(embed_dim)
         self.num_regions = int(num_regions)
         self.crrf_enabled = bool(crrf_enabled)
+
+        self.landmark_decoder = (
+            MobileFaceNetLandmarkDecoder(
+                num_landmarks=68,
+                clamp_to_unit_range=True,
+            )
+        )
 
         self.bridge = PosterFeatureBridge(
             baseline=baseline,
@@ -177,15 +189,19 @@ class RRLPoster(nn.Module):
                 crrf=None,
                 fusion=None,
                 diagnostics=None,
+                landmarks_used=None,
+                landmark_source="none",
                 crrf_enabled=False,
             )
 
         if landmarks is None:
-            raise ValueError(
-                "Active CRRF currently requires explicit normalized "
-                "landmarks. The captured MobileFaceNet 136-D output "
-                "will not be reshaped until its semantics are verified."
+            decoded_landmarks = self.landmark_decoder(
+                baseline_features.raw_landmark_output
             )
+            landmarks = decoded_landmarks.coordinates
+            landmark_source = "mobilefacenet_interleaved_xy"
+        else:
+            landmark_source = "external"
 
         self._validate_normalized_landmarks(
             landmarks,
@@ -256,5 +272,7 @@ class RRLPoster(nn.Module):
             crrf=crrf_output,
             fusion=fusion_output,
             diagnostics=diagnostics_output,
+            landmarks_used=landmarks,
+            landmark_source=landmark_source,
             crrf_enabled=True,
         )
