@@ -94,3 +94,40 @@ Reason:
 
 This minimizes the number of possible explanations for any mismatch between
 the frozen POSTER++ reference and the independent RRL-FER baseline.
+
+## D-009: RRL-FER is a scientific architecture project
+
+Decision:
+
+RRL-FER must introduce a genuine computer-vision research contribution rather
+than combining existing modules or performing incremental architecture
+engineering.
+
+Reason:
+
+The central goal is to advance the modeling and interpretation of regional
+evidence reliability in ambiguous facial-expression recognition.
+
+## D-010: Baseline adaptation is not novelty
+
+Decision:
+
+Independent POSTER++ adaptation and equivalence are treated only as
+experimental infrastructure.
+
+Reason:
+
+Engineering a controlled baseline is necessary for attribution but is not a
+scientific contribution.
+
+## D-011: Hypothesis-first architecture development
+
+Decision:
+
+CRRF must be mathematically and scientifically designed before full
+implementation.
+
+Reason:
+
+This prevents architecture search and retrospective justification from
+replacing principled research.

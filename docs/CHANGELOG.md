@@ -28,3 +28,12 @@
   and an unused import.
 - Approved one configurable active POSTER++ baseline.
 - Prohibited computational refactoring until numerical equivalence passes.
+
+## 2026-08-05: Research novelty charter
+
+- Locked RRL-FER as a genuine AI and computer-vision research project.
+- Distinguished regional reliability from ordinary attention.
+- Required architectural, mathematical, learning, and falsifiability
+  contributions.
+- Defined anti-degeneracy and capacity-control requirements.
+- Classified POSTER++ adaptation as infrastructure rather than novelty.
