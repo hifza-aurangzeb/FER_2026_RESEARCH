@@ -344,6 +344,7 @@ def build_locked_rrl_poster(
         Union[str, torch.device]
     ] = None,
     crrf_enabled: bool = True,
+    initial_residual_scale: float = 0.128,
 ) -> Tuple[RRLPoster, PosterV2BuildMetadata]:
     """Construct the frozen RRL-P architecture around locked POSTER++."""
 
@@ -363,7 +364,7 @@ def build_locked_rrl_poster(
         reliability_hidden_dim=256,
         diffusion_strength=0.50,
         agreement_temperature=0.25,
-        initial_residual_scale=0.128,
+        initial_residual_scale=initial_residual_scale,
         crrf_enabled=crrf_enabled,
     )
 

@@ -75,6 +75,7 @@ class RRLExperimentConfig:
     lambda_availability: float
     lambda_stability: float
     lambda_usefulness: float
+    initial_residual_scale: float = 0.128
 
     max_train_batches: Optional[int] = None
     max_evaluation_batches: Optional[int] = None
@@ -946,6 +947,7 @@ def run_training(
             num_classes=recipe.num_classes,
             device=device,
             crrf_enabled=True,
+            initial_residual_scale=config.initial_residual_scale,
         )
     )
 
@@ -954,6 +956,7 @@ def run_training(
             num_classes=recipe.num_classes,
             device=device,
             crrf_enabled=True,
+            initial_residual_scale=config.initial_residual_scale,
         )
     )
 

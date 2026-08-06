@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import math
+
 import argparse
 from pathlib import Path
 
@@ -152,7 +155,111 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
     )
 
+
+    parser.add_argument(
+        "--train-indices-file",
+        type=Path,
+        default=None,
+        help=(
+            "JSON list of indices from the locked "
+            "training split used for optimization."
+        ),
+    )
+
+    parser.add_argument(
+        "--evaluation-indices-file",
+        type=Path,
+        default=None,
+        help=(
+            "JSON list of indices from the selected "
+            "evaluation split."
+        ),
+    )
+
+    parser.add_argument(
+        "--initial-residual-scale",
+        type=_positive_finite_float,
+        default=0.128,
+        help=(
+            "Initial effective CRRF residual-fusion "
+            "scale. Default: 0.128."
+        ),
+    )
+
     return parser.parse_args()
+
+
+
+def _load_indices_file(
+    path: Path | None,
+) -> tuple[int, ...] | None:
+    """Load and validate a JSON list of dataset indices."""
+
+    if path is None:
+        return None
+
+    if not path.is_file():
+        raise ValueError(
+            f"Index file does not exist: {path}"
+        )
+
+    payload = json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+    if not isinstance(payload, list):
+        raise ValueError(
+            f"Index file must contain a JSON list: {path}"
+        )
+
+    if not payload:
+        raise ValueError(
+            f"Index file is empty: {path}"
+        )
+
+    indices = []
+
+    for position, value in enumerate(payload):
+        if isinstance(value, bool) or not isinstance(
+            value,
+            int,
+        ):
+            raise ValueError(
+                "Each index must be an integer; "
+                f"position={position}, value={value!r}"
+            )
+
+        if value < 0:
+            raise ValueError(
+                "Indices must be non-negative; "
+                f"position={position}, value={value}"
+            )
+
+        indices.append(int(value))
+
+    if len(set(indices)) != len(indices):
+        raise ValueError(
+            f"Duplicate indices detected in: {path}"
+        )
+
+    return tuple(indices)
+
+
+def _positive_finite_float(
+    value: str,
+) -> float:
+    parsed = float(value)
+
+    if (
+        not math.isfinite(parsed)
+        or parsed <= 0.0
+    ):
+        raise ValueError(
+            "Value must be positive and finite, "
+            f"got {value!r}."
+        )
+
+    return parsed
 
 
 def main() -> None:
@@ -243,6 +350,9 @@ def main() -> None:
         deterministic=(
             not arguments.non_deterministic
         ),
+        initial_residual_scale=arguments.initial_residual_scale,
+        train_indices=_load_indices_file(arguments.train_indices_file),
+        evaluation_indices=_load_indices_file(arguments.evaluation_indices_file),
     )
 
     run_training(config)
