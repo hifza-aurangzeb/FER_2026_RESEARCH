@@ -64,6 +64,7 @@ class RRLPoster(nn.Module):
         agreement_temperature: float = 0.25,
         initial_residual_scale: float = 0.128,
         crrf_enabled: bool = True,
+        classification_fusion_enabled: bool = True,
     ) -> None:
         super().__init__()
 
@@ -72,6 +73,9 @@ class RRLPoster(nn.Module):
         self.embed_dim = int(embed_dim)
         self.num_regions = int(num_regions)
         self.crrf_enabled = bool(crrf_enabled)
+        self.classification_fusion_enabled = bool(
+            classification_fusion_enabled
+        )
 
         self.landmark_decoder = (
             MobileFaceNetLandmarkDecoder(
@@ -159,6 +163,7 @@ class RRLPoster(nn.Module):
         landmarks: Optional[Tensor] = None,
         face_support: Optional[Tensor] = None,
         enable_crrf: Optional[bool] = None,
+        enable_classification_fusion: Optional[bool] = None,
         reliability_override: Optional[Tensor] = None,
         fusion_multiplier: float = 1.0,
         detach_reliability_for_fusion: bool = True,
@@ -171,6 +176,12 @@ class RRLPoster(nn.Module):
             self.crrf_enabled
             if enable_crrf is None
             else bool(enable_crrf)
+        )
+
+        fusion_active = (
+            self.classification_fusion_enabled
+            if enable_classification_fusion is None
+            else bool(enable_classification_fusion)
         )
 
         if not active:
@@ -237,7 +248,7 @@ class RRLPoster(nn.Module):
             regional_evidence=(
                 crrf_output.regional_evidence
             ),
-            enabled=True,
+            enabled=fusion_active,
             multiplier=fusion_multiplier,
         )
 

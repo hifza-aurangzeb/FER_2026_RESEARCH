@@ -76,6 +76,7 @@ class RRLExperimentConfig:
     lambda_stability: float
     lambda_usefulness: float
     initial_residual_scale: float = 0.128
+    classification_fusion_enabled: bool = True
 
     max_train_batches: Optional[int] = None
     max_evaluation_batches: Optional[int] = None
@@ -948,6 +949,9 @@ def run_training(
             device=device,
             crrf_enabled=True,
             initial_residual_scale=config.initial_residual_scale,
+            classification_fusion_enabled=(
+                config.classification_fusion_enabled
+            ),
         )
     )
 
@@ -957,6 +961,9 @@ def run_training(
             device=device,
             crrf_enabled=True,
             initial_residual_scale=config.initial_residual_scale,
+            classification_fusion_enabled=(
+                config.classification_fusion_enabled
+            ),
         )
     )
 

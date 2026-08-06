@@ -186,6 +186,17 @@ def parse_arguments() -> argparse.Namespace:
         ),
     )
 
+
+    parser.add_argument(
+        "--disable-classification-fusion",
+        action="store_true",
+        help=(
+            "Keep CRRF reliability learning active but "
+            "disable its residual contribution to the "
+            "classification embedding."
+        ),
+    )
+
     return parser.parse_args()
 
 
@@ -351,6 +362,9 @@ def main() -> None:
             not arguments.non_deterministic
         ),
         initial_residual_scale=arguments.initial_residual_scale,
+        classification_fusion_enabled=(
+            not arguments.disable_classification_fusion
+        ),
         train_indices=_load_indices_file(arguments.train_indices_file),
         evaluation_indices=_load_indices_file(arguments.evaluation_indices_file),
     )
