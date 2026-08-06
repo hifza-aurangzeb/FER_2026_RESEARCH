@@ -137,7 +137,7 @@ class CRRFTrainingObjective(nn.Module):
         counterfactual_probe_scale: float = 1.0,
         stability_embedding_temperature: float = 1.0,
         stability_probability_temperature: float = 1.0,
-        usefulness_temperature: float = 0.10,
+        usefulness_temperature: float = 0.001,
         smooth_l1_beta: float = 1.0,
         loss_weights: Optional[CRRFLossWeights] = None,
         eps: float = 1e-8,

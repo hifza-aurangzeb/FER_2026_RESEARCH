@@ -363,7 +363,7 @@ def build_locked_rrl_poster(
         reliability_hidden_dim=256,
         diffusion_strength=0.50,
         agreement_temperature=0.25,
-        initial_residual_scale=1e-3,
+        initial_residual_scale=0.128,
         crrf_enabled=crrf_enabled,
     )
 

@@ -46,7 +46,7 @@ class ResidualReliabilityFusion(nn.Module):
 
     def __init__(
         self,
-        initial_scale: float = 1e-3,
+        initial_scale: float = 0.064,
         enabled: bool = True,
     ) -> None:
         super().__init__()

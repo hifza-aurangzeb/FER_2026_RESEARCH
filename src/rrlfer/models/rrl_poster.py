@@ -62,7 +62,7 @@ class RRLPoster(nn.Module):
         reliability_hidden_dim: int = 256,
         diffusion_strength: float = 0.5,
         agreement_temperature: float = 0.25,
-        initial_residual_scale: float = 1e-3,
+        initial_residual_scale: float = 0.128,
         crrf_enabled: bool = True,
     ) -> None:
         super().__init__()

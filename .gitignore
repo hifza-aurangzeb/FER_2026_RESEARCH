@@ -70,3 +70,12 @@ datasets_raw/
 /results/rrl_p/
 /audits/phase3/**/checkpoints/
 /audits/phase3/**/*.pth
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Local audit outputs
+audits/
+logs/
+results/

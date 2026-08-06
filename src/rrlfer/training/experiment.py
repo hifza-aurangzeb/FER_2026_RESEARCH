@@ -388,7 +388,7 @@ def create_objective(
         counterfactual_probe_scale=1.0,
         stability_embedding_temperature=1.0,
         stability_probability_temperature=1.0,
-        usefulness_temperature=0.10,
+        usefulness_temperature=0.001,
         smooth_l1_beta=1.0,
         loss_weights=CRRFLossWeights(
             classification=1.0,

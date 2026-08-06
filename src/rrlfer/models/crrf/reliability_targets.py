@@ -346,7 +346,7 @@ class UsefulnessTargetBuilder(nn.Module):
 
     def __init__(
         self,
-        usefulness_temperature: float = 0.10,
+        usefulness_temperature: float = 0.001,
         detach_targets: bool = True,
     ) -> None:
         super().__init__()
