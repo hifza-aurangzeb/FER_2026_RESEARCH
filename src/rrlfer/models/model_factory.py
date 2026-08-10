@@ -346,6 +346,7 @@ def build_locked_rrl_poster(
     crrf_enabled: bool = True,
     initial_residual_scale: float = 0.128,
     classification_fusion_enabled: bool = True,
+    decision_rectifier_enabled: bool = False,
 ) -> Tuple[RRLPoster, PosterV2BuildMetadata]:
     """Construct the frozen RRL-P architecture around locked POSTER++."""
 
@@ -369,6 +370,9 @@ def build_locked_rrl_poster(
         crrf_enabled=crrf_enabled,
         classification_fusion_enabled=(
             classification_fusion_enabled
+        ),
+        decision_rectifier_enabled=(
+            decision_rectifier_enabled
         ),
     )
 

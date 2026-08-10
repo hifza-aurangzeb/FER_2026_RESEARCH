@@ -197,6 +197,25 @@ def parse_arguments() -> argparse.Namespace:
         ),
     )
 
+    parser.add_argument(
+        "--lambda-regional",
+        type=float,
+        default=0.5,
+        help=(
+            "Weight of detached-reliability regional "
+            "classification loss."
+        ),
+    )
+
+    parser.add_argument(
+        "--decision-rectifier",
+        action="store_true",
+        help=(
+            "Enable region-preserving class-conditional "
+            "reliability rectification."
+        ),
+    )
+
     return parser.parse_args()
 
 
@@ -347,6 +366,9 @@ def main() -> None:
         lambda_usefulness=(
             arguments.lambda_usefulness
         ),
+        lambda_regional=(
+            arguments.lambda_regional
+        ),
         max_train_batches=(
             arguments.max_train_batches
         ),
@@ -364,6 +386,9 @@ def main() -> None:
         initial_residual_scale=arguments.initial_residual_scale,
         classification_fusion_enabled=(
             not arguments.disable_classification_fusion
+        ),
+        decision_rectifier_enabled=(
+            arguments.decision_rectifier
         ),
         train_indices=_load_indices_file(arguments.train_indices_file),
         evaluation_indices=_load_indices_file(arguments.evaluation_indices_file),

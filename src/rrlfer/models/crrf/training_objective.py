@@ -32,6 +32,10 @@ from .reliability_targets import (
     UsefulnessTargetOutput,
 )
 
+from .regional_rectifier import (
+    reliability_weighted_regional_cross_entropy,
+)
+
 if TYPE_CHECKING:
     from ..rrl_poster import RRLPosterOutput
 
@@ -41,6 +45,8 @@ class CRRFLossWeights:
     """Weights for the four primary CRRF objectives."""
 
     classification: float = 1.0
+    rectifier: float = 1.0
+    regional: float = 0.5
     availability: float = 1.0
     stability: float = 1.0
     usefulness: float = 1.0
@@ -48,6 +54,8 @@ class CRRFLossWeights:
     def __post_init__(self) -> None:
         values = {
             "classification": self.classification,
+            "rectifier": self.rectifier,
+            "regional": self.regional,
             "availability": self.availability,
             "stability": self.stability,
             "usefulness": self.usefulness,
@@ -66,6 +74,8 @@ class CRRFTrainingLossOutput:
 
     total_loss: Tensor
     classification_loss: Tensor
+    rectifier_classification_loss: Tensor
+    regional_classification_loss: Tensor
     availability_loss: Tensor
     stability_loss: Tensor
     usefulness_loss: Tensor
@@ -266,10 +276,54 @@ class CRRFTrainingObjective(nn.Module):
         student_crrf = student_output.crrf
         teacher_crrf = teacher_output.crrf
 
+        # --------------------------------------------------------------
+        # RRL-P v2.2 dual-classification objective.
+        #
+        # The original POSTER++ global classifier keeps its own clean CE.
+        # The rectifier is trained separately from detached global and
+        # regional evidence.  Therefore L_rect / L_reg cannot sacrifice
+        # the global representation to improve the correction branch.
+        # --------------------------------------------------------------
         classification_loss = F.cross_entropy(
-            student_output.logits,
+            student_output.baseline_logits,
             labels.long(),
         )
+
+        if student_output.rectifier is None:
+            rectifier_classification_loss = (
+                classification_loss.new_zeros(())
+            )
+
+            regional_classification_loss = (
+                classification_loss.new_zeros(())
+            )
+
+        else:
+            rectifier_classification_loss = (
+                F.cross_entropy(
+                    student_output
+                    .rectifier
+                    .logits,
+                    labels.long(),
+                )
+            )
+
+            regional_classification_loss = (
+                reliability_weighted_regional_cross_entropy(
+                    regional_logits=(
+                        student_output
+                        .rectifier
+                        .regional_logits
+                    ),
+                    labels=labels.long(),
+                    reliability=(
+                        student_crrf
+                        .effective_reliability
+                    ),
+                    detach_reliability=True,
+                    eps=self.eps,
+                )
+            )
 
         student_availability_target = (
             self.availability_target_builder(
@@ -399,20 +453,30 @@ class CRRFTrainingObjective(nn.Module):
 
         weights = self.loss_weights
 
+        # RRL-P v2.3 protected CORE objective.
+        #
+        # Rectifier/regional losses may still be computed above for
+        # diagnostics, but they are deliberately excluded from the SAM loss.
         total_loss = (
-            weights.classification
+            self.loss_weights.classification
             * classification_loss
-            + weights.availability
+            + self.loss_weights.availability
             * availability_loss
-            + weights.stability
+            + self.loss_weights.stability
             * stability_loss
-            + weights.usefulness
+            + self.loss_weights.usefulness
             * usefulness_loss
         )
 
         return CRRFTrainingLossOutput(
             total_loss=total_loss,
             classification_loss=classification_loss,
+            rectifier_classification_loss=(
+                rectifier_classification_loss
+            ),
+            regional_classification_loss=(
+                regional_classification_loss
+            ),
             availability_loss=availability_loss,
             stability_loss=stability_loss,
             usefulness_loss=usefulness_loss,

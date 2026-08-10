@@ -51,7 +51,7 @@ from third_party.posterv2_locked_v2.data_preprocessing.sam import (
 )
 
 
-CHECKPOINT_FORMAT_VERSION = 1
+CHECKPOINT_FORMAT_VERSION = 3
 
 
 @dataclass
@@ -75,8 +75,10 @@ class RRLExperimentConfig:
     lambda_availability: float
     lambda_stability: float
     lambda_usefulness: float
+    lambda_regional: float = 0.5
     initial_residual_scale: float = 0.128
     classification_fusion_enabled: bool = True
+    decision_rectifier_enabled: bool = False
 
     max_train_batches: Optional[int] = None
     max_evaluation_batches: Optional[int] = None
@@ -96,6 +98,11 @@ class RRLExperimentConfig:
     deterministic: bool = True
 
     def validate(self) -> None:
+        if self.lambda_regional < 0.0:
+            raise ValueError(
+                "lambda_regional must be non-negative."
+            )
+
         if self.epochs <= 0:
             raise ValueError(
                 "epochs must be positive."
@@ -394,6 +401,7 @@ def create_objective(
         smooth_l1_beta=1.0,
         loss_weights=CRRFLossWeights(
             classification=1.0,
+            regional=config.lambda_regional,
             availability=(
                 config.lambda_availability
             ),
@@ -409,17 +417,56 @@ def create_objective(
     return objective.to(device)
 
 
+
+def _partition_trainable_parameters(
+    student: nn.Module,
+):
+    core = []
+    decision = []
+
+    for name, parameter in (
+        student.named_parameters()
+    ):
+        if not parameter.requires_grad:
+            continue
+
+        if name.startswith(
+            "rectifier."
+        ):
+            decision.append(
+                (name, parameter)
+            )
+        else:
+            core.append(
+                (name, parameter)
+            )
+
+    return core, decision
+
+
 def create_optimizer(
     *,
     student: nn.Module,
     config: RRLExperimentConfig,
 ) -> SAM:
+    """Create CORE-ONLY SAM."""
+
+    core, _ = (
+        _partition_trainable_parameters(
+            student
+        )
+    )
+
+    if not core:
+        raise RuntimeError(
+            "No trainable core parameters found."
+        )
+
     return SAM(
-        (
+        [
             parameter
-            for parameter in student.parameters()
-            if parameter.requires_grad
-        ),
+            for _, parameter in core
+        ],
         torch.optim.Adam,
         lr=config.learning_rate,
         weight_decay=config.weight_decay,
@@ -428,28 +475,294 @@ def create_optimizer(
     )
 
 
+def create_decision_optimizer(
+    *,
+    student: nn.Module,
+    config: RRLExperimentConfig,
+) -> Optional[
+    torch.optim.Optimizer
+]:
+    """Create rectifier-only Adam."""
+
+    _, decision = (
+        _partition_trainable_parameters(
+            student
+        )
+    )
+
+    if not decision:
+        if (
+            config
+            .decision_rectifier_enabled
+        ):
+            raise RuntimeError(
+                "Decision rectifier enabled but no "
+                "trainable rectifier parameters exist."
+            )
+
+        return None
+
+    return torch.optim.Adam(
+        [
+            parameter
+            for _, parameter in decision
+        ],
+        lr=config.learning_rate,
+        weight_decay=config.weight_decay,
+    )
+
+
+def _optimizer_parameter_ids(
+    optimizer,
+):
+    if optimizer is None:
+        return set()
+
+    return {
+        id(parameter)
+        for group in optimizer.param_groups
+        for parameter in group["params"]
+    }
+
+
+def assert_optimizer_partition(
+    *,
+    student: nn.Module,
+    optimizer: SAM,
+    decision_optimizer: Optional[
+        torch.optim.Optimizer
+    ],
+    require_decision: bool,
+) -> Dict[str, int]:
+
+    core, decision = (
+        _partition_trainable_parameters(
+            student
+        )
+    )
+
+    expected_core = {
+        id(parameter)
+        for _, parameter in core
+    }
+
+    expected_decision = {
+        id(parameter)
+        for _, parameter in decision
+    }
+
+    actual_core = (
+        _optimizer_parameter_ids(
+            optimizer
+        )
+    )
+
+    actual_decision = (
+        _optimizer_parameter_ids(
+            decision_optimizer
+        )
+    )
+
+    overlap = (
+        actual_core
+        & actual_decision
+    )
+
+    if overlap:
+        raise RuntimeError(
+            "V2.4 optimizer ownership overlap detected."
+        )
+
+    if actual_core != expected_core:
+        raise RuntimeError(
+            "V2.4 SAM ownership mismatch."
+        )
+
+    if actual_decision != expected_decision:
+        raise RuntimeError(
+            "V2.4 decision Adam ownership mismatch."
+        )
+
+    if (
+        require_decision
+        and not actual_decision
+    ):
+        raise RuntimeError(
+            "V2.4 decision optimizer is unexpectedly empty."
+        )
+
+    return {
+        "core_parameter_tensors": (
+            len(actual_core)
+        ),
+        "decision_parameter_tensors": (
+            len(actual_decision)
+        ),
+        "overlap_parameter_tensors": (
+            len(overlap)
+        ),
+    }
+
+
+
+
+
+def update_rectifier_outcome_prior_from_training(
+    *,
+    student: nn.Module,
+    teacher: nn.Module,
+    decision_report: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Update B/N/H prior from training-stream outcomes only."""
+
+    student_rectifier = getattr(
+        student,
+        "rectifier",
+        None,
+    )
+
+    teacher_rectifier = getattr(
+        teacher,
+        "rectifier",
+        None,
+    )
+
+    if student_rectifier is None:
+        raise RuntimeError(
+            "Student rectifier is required for prior update."
+        )
+
+    if teacher_rectifier is None:
+        raise RuntimeError(
+            "Teacher rectifier is required for prior update."
+        )
+
+    counts = torch.tensor(
+        [
+            float(
+                decision_report[
+                    "beneficial_proposals"
+                ]
+            ),
+            float(
+                decision_report[
+                    "neutral_proposals"
+                ]
+            ),
+            float(
+                decision_report[
+                    "harmful_proposals"
+                ]
+            ),
+        ],
+        device=(
+            student_rectifier
+            .outcome_prior
+            .device
+        ),
+        dtype=(
+            student_rectifier
+            .outcome_prior
+            .dtype
+        ),
+    )
+
+    if float(
+        counts.sum().item()
+    ) <= 0.0:
+        raise RuntimeError(
+            "Training outcome counts have zero total mass."
+        )
+
+    prior = (
+        student_rectifier
+        .set_outcome_prior_from_counts(
+            counts
+        )
+    )
+
+    teacher_rectifier.set_outcome_prior(
+        prior
+    )
+
+    return {
+        "counts": {
+            "beneficial": int(
+                counts[0].item()
+            ),
+            "neutral": int(
+                counts[1].item()
+            ),
+            "harmful": int(
+                counts[2].item()
+            ),
+        },
+        "prior": [
+            float(value)
+            for value in (
+                prior
+                .detach()
+                .cpu()
+                .tolist()
+            )
+        ],
+    }
+
+
 def build_checkpoint(
     *,
     student: nn.Module,
     teacher: nn.Module,
     objective: nn.Module,
+
     optimizer: SAM,
+    decision_optimizer: Optional[
+        torch.optim.Optimizer
+    ],
+
     scheduler: torch.optim.lr_scheduler.ExponentialLR,
+    decision_scheduler: Optional[
+        torch.optim.lr_scheduler.ExponentialLR
+    ],
+
     epoch: int,
     best_accuracy: float,
     best_macro_f1: float,
     epochs_without_improvement: int,
+
     config: RRLExperimentConfig,
     recipe: FrozenTrainingRecipe,
     metadata: PosterV2BuildMetadata,
     history: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
+
+    if config.decision_rectifier_enabled:
+        for role, model in (
+            ("student", student),
+            ("teacher", teacher),
+        ):
+            keys = [
+                key
+                for key in model.state_dict()
+                if key.startswith(
+                    "rectifier."
+                )
+            ]
+
+            if len(keys) != 7:
+                raise RuntimeError(
+                    "V2.4 checkpoint contract failure: "
+                    f"{role} has {len(keys)} "
+                    "rectifier state tensors; expected 7."
+                )
+
     return {
         "format_version": (
             CHECKPOINT_FORMAT_VERSION
         ),
-        "architecture": "RRL-P",
+        "architecture": "RRL-P-v2.4",
         "epoch": int(epoch),
+
         "student_state": (
             student.state_dict()
         ),
@@ -459,12 +772,25 @@ def build_checkpoint(
         "objective_state": (
             objective.state_dict()
         ),
-        "optimizer_state": (
+
+        "core_optimizer_state": (
             optimizer.state_dict()
         ),
-        "scheduler_state": (
+        "decision_optimizer_state": (
+            None
+            if decision_optimizer is None
+            else decision_optimizer.state_dict()
+        ),
+
+        "core_scheduler_state": (
             scheduler.state_dict()
         ),
+        "decision_scheduler_state": (
+            None
+            if decision_scheduler is None
+            else decision_scheduler.state_dict()
+        ),
+
         "best_accuracy": float(
             best_accuracy
         ),
@@ -474,6 +800,7 @@ def build_checkpoint(
         "epochs_without_improvement": int(
             epochs_without_improvement
         ),
+
         "config": config_to_dict(
             config
         ),
@@ -490,17 +817,29 @@ def build_checkpoint(
     }
 
 
+
+
 def load_training_checkpoint(
     *,
     path: Path,
     student: nn.Module,
     teacher: nn.Module,
     objective: nn.Module,
+
     optimizer: SAM,
+    decision_optimizer: Optional[
+        torch.optim.Optimizer
+    ],
+
     scheduler: torch.optim.lr_scheduler.ExponentialLR,
+    decision_scheduler: Optional[
+        torch.optim.lr_scheduler.ExponentialLR
+    ],
+
     device: torch.device,
     expected_dataset: str,
 ) -> Dict[str, Any]:
+
     checkpoint = torch.load(
         path,
         map_location=device,
@@ -513,7 +852,8 @@ def load_training_checkpoint(
         )
     ) != CHECKPOINT_FORMAT_VERSION:
         raise RuntimeError(
-            "Unsupported checkpoint format."
+            "Unsupported checkpoint format. "
+            "RRL-P v2.4 requires format version 3."
         )
 
     checkpoint_dataset = str(
@@ -546,7 +886,9 @@ def load_training_checkpoint(
     )
 
     optimizer.load_state_dict(
-        checkpoint["optimizer_state"]
+        checkpoint[
+            "core_optimizer_state"
+        ]
     )
 
     _move_optimizer_state(
@@ -554,19 +896,84 @@ def load_training_checkpoint(
         device,
     )
 
-    scheduler.load_state_dict(
-        checkpoint["scheduler_state"]
+    _move_optimizer_state(
+        optimizer.base_optimizer,
+        device,
     )
+
+    saved_decision = (
+        checkpoint[
+            "decision_optimizer_state"
+        ]
+    )
+
+    if decision_optimizer is None:
+        if saved_decision is not None:
+            raise RuntimeError(
+                "Checkpoint contains decision optimizer "
+                "but current run has none."
+            )
+    else:
+        if saved_decision is None:
+            raise RuntimeError(
+                "Current run requires decision optimizer "
+                "but checkpoint contains none."
+            )
+
+        decision_optimizer.load_state_dict(
+            saved_decision
+        )
+
+        _move_optimizer_state(
+            decision_optimizer,
+            device,
+        )
+
+    scheduler.load_state_dict(
+        checkpoint[
+            "core_scheduler_state"
+        ]
+    )
+
+    saved_decision_scheduler = (
+        checkpoint[
+            "decision_scheduler_state"
+        ]
+    )
+
+    if decision_scheduler is None:
+        if saved_decision_scheduler is not None:
+            raise RuntimeError(
+                "Checkpoint contains decision scheduler "
+                "but current run has none."
+            )
+    else:
+        if saved_decision_scheduler is None:
+            raise RuntimeError(
+                "Current run requires decision scheduler "
+                "but checkpoint contains none."
+            )
+
+        decision_scheduler.load_state_dict(
+            saved_decision_scheduler
+        )
 
     teacher.eval()
 
     for parameter in teacher.parameters():
         parameter.requires_grad_(False)
 
-    _force_landmark_eval(student)
-    _force_landmark_eval(teacher)
+    _force_landmark_eval(
+        student
+    )
+
+    _force_landmark_eval(
+        teacher
+    )
 
     return checkpoint
+
+
 
 
 def train_one_epoch(
@@ -574,25 +981,69 @@ def train_one_epoch(
     student: nn.Module,
     teacher: nn.Module,
     objective: nn.Module,
+
     optimizer: SAM,
+    decision_optimizer: Optional[
+        torch.optim.Optimizer
+    ],
+
     loader,
     device: torch.device,
     epoch: int,
     ema_decay: float,
+    regional_weight: float,
+
     max_batches: Optional[int],
     log_interval: int,
 ) -> Dict[str, Any]:
+
     student.train()
     teacher.eval()
 
-    _force_landmark_eval(student)
-    _force_landmark_eval(teacher)
+    _force_landmark_eval(
+        student
+    )
 
-    first_totals = _empty_loss_totals()
-    second_totals = _empty_loss_totals()
+    _force_landmark_eval(
+        teacher
+    )
+
+    first_totals = (
+        _empty_loss_totals()
+    )
+
+    second_totals = (
+        _empty_loss_totals()
+    )
+
+    decision_totals = {
+        "total": 0.0,
+        "regional": 0.0,
+        "proposal": 0.0,
+        "verifier": 0.0,
+    }
+
+    decision_counts = {
+        "beneficial_proposals": 0,
+        "neutral_proposals": 0,
+        "harmful_proposals": 0,
+
+        "accepted": 0,
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0,
+        "wrong_to_wrong": 0,
+        "net_corrections": 0,
+
+        "verifier_predicted_beneficial": 0,
+        "verifier_predicted_neutral": 0,
+        "verifier_predicted_harmful": 0,
+    }
 
     first_gradient_total = 0.0
     second_gradient_total = 0.0
+    decision_gradient_total = 0.0
+
+    predicted_utility_total = 0.0
 
     sample_count = 0
     batch_count = 0
@@ -619,9 +1070,17 @@ def train_one_epoch(
             student=student,
             teacher=teacher,
             objective=objective,
+
             optimizer=optimizer,
+            decision_optimizer=(
+                decision_optimizer
+            ),
+
             batch=batch,
             ema_decay=ema_decay,
+            regional_weight=(
+                regional_weight
+            ),
             gradient_clip_norm=None,
         )
 
@@ -629,12 +1088,16 @@ def train_one_epoch(
             batch.labels.shape[0]
         )
 
-        first_values = _loss_record(
-            result.first_pass
+        first_values = (
+            _loss_record(
+                result.first_pass
+            )
         )
 
-        second_values = _loss_record(
-            result.second_pass
+        second_values = (
+            _loss_record(
+                result.second_pass
+            )
         )
 
         _add_weighted_losses(
@@ -649,12 +1112,49 @@ def train_one_epoch(
             batch_size,
         )
 
+        decision = (
+            result.decision
+        )
+
+        for key in (
+            "total",
+            "regional",
+            "proposal",
+            "verifier",
+        ):
+            decision_totals[key] += (
+                float(
+                    getattr(
+                        decision,
+                        key,
+                    )
+                )
+                * batch_size
+            )
+
+        for key in decision_counts:
+            decision_counts[key] += int(
+                getattr(
+                    decision,
+                    key,
+                )
+            )
+
+        predicted_utility_total += (
+            decision.mean_predicted_utility
+            * batch_size
+        )
+
         first_gradient_total += float(
             result.first_gradient_norm
         )
 
         second_gradient_total += float(
             result.second_gradient_norm
+        )
+
+        decision_gradient_total += float(
+            decision.gradient_norm
         )
 
         sample_count += batch_size
@@ -667,10 +1167,15 @@ def train_one_epoch(
             print(
                 f"[TRAIN] epoch={epoch:03d} "
                 f"batch={batch_index:05d} "
-                f"loss1={first_values['total']:.6f} "
-                f"loss2={second_values['total']:.6f} "
+                f"core1={first_values['total']:.6f} "
+                f"core2={second_values['total']:.6f} "
+                f"decision={decision.total:.6f} "
                 f"grad1={float(result.first_gradient_norm):.4f} "
-                f"grad2={float(result.second_gradient_norm):.4f}",
+                f"grad2={float(result.second_gradient_norm):.4f} "
+                f"dgrad={decision.gradient_norm:.4f} "
+                f"accept={decision.accepted} "
+                f"W2C={decision.wrong_to_correct} "
+                f"C2W={decision.correct_to_wrong}",
                 flush=True,
             )
 
@@ -679,33 +1184,79 @@ def train_one_epoch(
             "Training epoch processed no samples."
         )
 
-    elapsed = time.time() - started
+    elapsed = (
+        time.time()
+        - started
+    )
+
+    decision_report = {
+        key: (
+            value / sample_count
+        )
+        for key, value
+        in decision_totals.items()
+    }
+
+    decision_report.update(
+        decision_counts
+    )
+
+    decision_report[
+        "mean_predicted_utility"
+    ] = (
+        predicted_utility_total
+        / sample_count
+    )
+
+    decision_report[
+        "mean_gradient_norm"
+    ] = (
+        decision_gradient_total
+        / batch_count
+    )
 
     return {
         "sample_count": sample_count,
         "batch_count": batch_count,
+
         "seconds": elapsed,
         "samples_per_second": (
-            sample_count / elapsed
+            sample_count
+            / elapsed
         ),
-        "first_pass": _average_losses(
-            first_totals,
-            sample_count,
+
+        "first_pass": (
+            _average_losses(
+                first_totals,
+                sample_count,
+            )
         ),
-        "second_pass": _average_losses(
-            second_totals,
-            sample_count,
+
+        "second_pass": (
+            _average_losses(
+                second_totals,
+                sample_count,
+            )
         ),
+
+        "decision": (
+            decision_report
+        ),
+
         "mean_first_gradient_norm": (
             first_gradient_total
             / batch_count
         ),
+
         "mean_second_gradient_norm": (
             second_gradient_total
             / batch_count
         ),
     }
 
+
+
+@torch.inference_mode()
 
 @torch.inference_mode()
 def evaluate_student(
@@ -716,8 +1267,12 @@ def evaluate_student(
     num_classes: int,
     max_batches: Optional[int] = None,
 ) -> Dict[str, Any]:
+
     student.eval()
-    _force_landmark_eval(student)
+
+    _force_landmark_eval(
+        student
+    )
 
     classification = (
         ClassificationMetricAccumulator(
@@ -729,6 +1284,27 @@ def evaluate_student(
     reliability = (
         ReliabilityMetricAccumulator()
     )
+
+    intervention = {
+        "sample_count": 0,
+        "global_error_count": 0,
+
+        "beneficial_proposals": 0,
+        "neutral_proposals": 0,
+        "harmful_proposals": 0,
+
+        "accepted": 0,
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0,
+        "wrong_to_wrong": 0,
+
+        "verifier_predicted_beneficial": 0,
+        "verifier_predicted_neutral": 0,
+        "verifier_predicted_harmful": 0,
+
+        "predicted_utility_sum": 0.0,
+        "balanced_predicted_utility_sum": 0.0,
+    }
 
     batch_count = 0
     started = time.time()
@@ -765,6 +1341,7 @@ def evaluate_student(
 
         labels = collated.label.to(
             device=device,
+            dtype=torch.long,
             non_blocking=True,
         )
 
@@ -788,29 +1365,369 @@ def evaluate_student(
                 ),
             )
 
+        if output.rectifier is not None:
+
+            rectifier = (
+                output.rectifier
+            )
+
+            baseline_prediction = (
+                output
+                .baseline_logits
+                .argmax(
+                    dim=1
+                )
+            )
+
+            final_prediction = (
+                output
+                .logits
+                .argmax(
+                    dim=1
+                )
+            )
+
+            baseline_correct = (
+                baseline_prediction
+                == labels
+            )
+
+            final_correct = (
+                final_prediction
+                == labels
+            )
+
+            global_wrong = (
+                ~baseline_correct
+            )
+
+            challenger = (
+                rectifier
+                .challenger_class
+            )
+
+            accepted = (
+                rectifier
+                .accept_mask
+            )
+
+            beneficial = (
+                global_wrong
+                & (
+                    challenger
+                    == labels
+                )
+            )
+
+            neutral = (
+                global_wrong
+                & (
+                    challenger
+                    != labels
+                )
+            )
+
+            harmful = (
+                baseline_correct
+            )
+
+            wrong_to_correct = (
+                accepted
+                & global_wrong
+                & final_correct
+            )
+
+            correct_to_wrong = (
+                accepted
+                & baseline_correct
+                & (~final_correct)
+            )
+
+            wrong_to_wrong = (
+                accepted
+                & global_wrong
+                & (~final_correct)
+            )
+
+            verifier_prediction = (
+                rectifier
+                .verifier_probabilities
+                .argmax(
+                    dim=1
+                )
+            )
+
+            balanced_verifier_probabilities = (
+                torch.softmax(
+                    rectifier.verifier_logits,
+                    dim=-1,
+                )
+            )
+
+            balanced_predicted_utility = (
+                balanced_verifier_probabilities[
+                    :,
+                    0
+                ]
+                - balanced_verifier_probabilities[
+                    :,
+                    2
+                ]
+            )
+
+            batch_size = int(
+                labels.shape[0]
+            )
+
+            intervention[
+                "sample_count"
+            ] += batch_size
+
+            intervention[
+                "global_error_count"
+            ] += int(
+                global_wrong
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "beneficial_proposals"
+            ] += int(
+                beneficial
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "neutral_proposals"
+            ] += int(
+                neutral
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "harmful_proposals"
+            ] += int(
+                harmful
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "accepted"
+            ] += int(
+                accepted
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "wrong_to_correct"
+            ] += int(
+                wrong_to_correct
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "correct_to_wrong"
+            ] += int(
+                correct_to_wrong
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "wrong_to_wrong"
+            ] += int(
+                wrong_to_wrong
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "verifier_predicted_beneficial"
+            ] += int(
+                (
+                    verifier_prediction
+                    == 0
+                )
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "verifier_predicted_neutral"
+            ] += int(
+                (
+                    verifier_prediction
+                    == 1
+                )
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "verifier_predicted_harmful"
+            ] += int(
+                (
+                    verifier_prediction
+                    == 2
+                )
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "predicted_utility_sum"
+            ] += float(
+                rectifier
+                .predicted_utility
+                .sum()
+                .item()
+            )
+
+            intervention[
+                "balanced_predicted_utility_sum"
+            ] += float(
+                balanced_predicted_utility
+                .sum()
+                .item()
+            )
+
         batch_count += 1
 
-    elapsed = time.time() - started
+    elapsed = (
+        time.time()
+        - started
+    )
 
-    metrics = classification.compute()
+    metrics = (
+        classification.compute()
+    )
+
+    n = intervention[
+        "sample_count"
+    ]
+
+    errors = intervention[
+        "global_error_count"
+    ]
+
+    intervention_report = {
+        key: value
+        for key, value
+        in intervention.items()
+        if key
+        not in {
+            "predicted_utility_sum",
+            "balanced_predicted_utility_sum",
+        }
+    }
+
+    intervention_report[
+        "net_corrections"
+    ] = (
+        intervention[
+            "wrong_to_correct"
+        ]
+        - intervention[
+            "correct_to_wrong"
+        ]
+    )
+
+    intervention_report[
+        "acceptance_rate"
+    ] = (
+        intervention["accepted"]
+        / n
+        if n
+        else 0.0
+    )
+
+    intervention_report[
+        "proposal_hit_rate_over_global_errors"
+    ] = (
+        intervention[
+            "beneficial_proposals"
+        ]
+        / errors
+        if errors
+        else 0.0
+    )
+
+    intervention_report[
+        "mean_predicted_utility"
+    ] = (
+        intervention[
+            "predicted_utility_sum"
+        ]
+        / n
+        if n
+        else 0.0
+    )
+
+    intervention_report[
+        "mean_balanced_predicted_utility"
+    ] = (
+        intervention[
+            "balanced_predicted_utility_sum"
+        ]
+        / n
+        if n
+        else 0.0
+    )
+
+    if (
+        getattr(
+            student,
+            "rectifier",
+            None,
+        )
+        is not None
+    ):
+        intervention_report[
+            "outcome_prior"
+        ] = [
+            float(value)
+            for value in (
+                student
+                .rectifier
+                .outcome_prior
+                .detach()
+                .cpu()
+                .tolist()
+            )
+        ]
 
     return {
         "classification": metrics,
+
         "reliability": (
             reliability.compute()
         ),
+
+        "intervention": (
+            intervention_report
+        ),
+
         "scalar_model_parameters": (
             _scalar_model_parameters(
                 student
             )
         ),
+
         "batch_count": batch_count,
         "seconds": elapsed,
+
         "samples_per_second": (
             metrics["sample_count"]
             / elapsed
         ),
     }
+
 
 
 def run_training(
@@ -952,6 +1869,9 @@ def run_training(
             classification_fusion_enabled=(
                 config.classification_fusion_enabled
             ),
+            decision_rectifier_enabled=(
+                config.decision_rectifier_enabled
+            ),
         )
     )
 
@@ -964,12 +1884,57 @@ def run_training(
             classification_fusion_enabled=(
                 config.classification_fusion_enabled
             ),
+            decision_rectifier_enabled=(
+                config.decision_rectifier_enabled
+            ),
         )
     )
 
     if metadata != teacher_metadata:
         raise AssertionError(
             "Student and teacher build metadata differ."
+        )
+
+    # RRL-P v2.4 runtime contract.
+    if config.decision_rectifier_enabled:
+        for role, model in (
+            ("student", student),
+            ("teacher", teacher),
+        ):
+            rectifier = getattr(
+                model,
+                "rectifier",
+                None,
+            )
+
+            rectifier_keys = [
+                key
+                for key in model.state_dict()
+                if key.startswith(
+                    "rectifier."
+                )
+            ]
+
+            if rectifier is None:
+                raise RuntimeError(
+                    f"V2.4 contract failure: {role} "
+                    "has no rectifier instance."
+                )
+
+            if len(rectifier_keys) != 7:
+                raise RuntimeError(
+                    f"V2.4 contract failure: {role} "
+                    f"has {len(rectifier_keys)} "
+                    "rectifier state tensors; expected 7."
+                )
+
+        print(
+            "[V24 CONTRACT] "
+            "student_rectifier_tensors="
+            f"{len([k for k in student.state_dict() if k.startswith('rectifier.')])} "
+            "teacher_rectifier_tensors="
+            f"{len([k for k in teacher.state_dict() if k.startswith('rectifier.')])}",
+            flush=True,
         )
 
     prepare_ema_teacher(
@@ -988,11 +1953,52 @@ def run_training(
         config=config,
     )
 
+    decision_optimizer = (
+        create_decision_optimizer(
+            student=student,
+            config=config,
+        )
+    )
+
+    ownership = (
+        assert_optimizer_partition(
+            student=student,
+            optimizer=optimizer,
+            decision_optimizer=(
+                decision_optimizer
+            ),
+            require_decision=(
+                config
+                .decision_rectifier_enabled
+            ),
+        )
+    )
+
+    print(
+        "[V24 OPTIMIZER CONTRACT] "
+        f"core={ownership['core_parameter_tensors']} "
+        f"decision={ownership['decision_parameter_tensors']} "
+        f"overlap={ownership['overlap_parameter_tensors']}",
+        flush=True,
+    )
+
     scheduler = (
         torch.optim.lr_scheduler
         .ExponentialLR(
             optimizer.base_optimizer,
             gamma=config.scheduler_gamma,
+        )
+    )
+
+    decision_scheduler = (
+        None
+        if decision_optimizer is None
+        else (
+            torch.optim.lr_scheduler
+            .ExponentialLR(
+                decision_optimizer,
+                gamma=config.scheduler_gamma,
+            )
         )
     )
 
@@ -1009,7 +2015,13 @@ def run_training(
             teacher=teacher,
             objective=objective,
             optimizer=optimizer,
+            decision_optimizer=(
+                decision_optimizer
+            ),
             scheduler=scheduler,
+            decision_scheduler=(
+                decision_scheduler
+            ),
             device=device,
             expected_dataset=(
                 recipe.protocol_key
@@ -1077,6 +2089,23 @@ def run_training(
             .param_groups[0]["lr"]
         )
 
+        decision_learning_rate_before = (
+            None
+            if decision_optimizer is None
+            else float(
+                decision_optimizer
+                .param_groups[0]["lr"]
+            )
+        )
+
+        decision_lr_text = (
+            "OFF"
+            if decision_learning_rate_before is None
+            else (
+                f"{decision_learning_rate_before:.10g}"
+            )
+        )
+
         print(
             "",
             flush=True,
@@ -1087,7 +2116,8 @@ def run_training(
         )
         print(
             f"EPOCH {epoch + 1}/{config.epochs} "
-            f"lr={learning_rate_before:.10g}",
+            f"core_lr={learning_rate_before:.10g} "
+            f"decision_lr={decision_lr_text}",
             flush=True,
         )
         print(
@@ -1100,10 +2130,16 @@ def run_training(
             teacher=teacher,
             objective=objective,
             optimizer=optimizer,
+            decision_optimizer=(
+                decision_optimizer
+            ),
             loader=loaders.train_loader,
             device=device,
             epoch=epoch + 1,
             ema_decay=config.ema_decay,
+            regional_weight=(
+                config.lambda_regional
+            ),
             max_batches=(
                 config.max_train_batches
             ),
@@ -1111,6 +2147,48 @@ def run_training(
                 config.log_interval
             ),
         )
+
+        if config.decision_rectifier_enabled:
+            prior_update = (
+                update_rectifier_outcome_prior_from_training(
+                    student=student,
+                    teacher=teacher,
+                    decision_report=(
+                        training_report[
+                            "decision"
+                        ]
+                    ),
+                )
+            )
+
+            training_report[
+                "decision"
+            ][
+                "outcome_prior_counts"
+            ] = (
+                prior_update[
+                    "counts"
+                ]
+            )
+
+            training_report[
+                "decision"
+            ][
+                "outcome_prior_after_epoch"
+            ] = (
+                prior_update[
+                    "prior"
+                ]
+            )
+
+            print(
+                "[V24 PRIOR] "
+                f"B={prior_update['counts']['beneficial']} "
+                f"N={prior_update['counts']['neutral']} "
+                f"H={prior_update['counts']['harmful']} "
+                f"prior={prior_update['prior']}",
+                flush=True,
+            )
 
         evaluation_report = evaluate_student(
             student=student,
@@ -1143,10 +2221,22 @@ def run_training(
 
         scheduler.step()
 
+        if decision_scheduler is not None:
+            decision_scheduler.step()
+
         learning_rate_after = float(
             optimizer
             .base_optimizer
             .param_groups[0]["lr"]
+        )
+
+        decision_learning_rate_after = (
+            None
+            if decision_optimizer is None
+            else float(
+                decision_optimizer
+                .param_groups[0]["lr"]
+            )
         )
 
         improved_accuracy = (
@@ -1185,6 +2275,12 @@ def run_training(
             ),
             "learning_rate_after": (
                 learning_rate_after
+            ),
+            "decision_learning_rate_before": (
+                decision_learning_rate_before
+            ),
+            "decision_learning_rate_after": (
+                decision_learning_rate_after
             ),
             "training": training_report,
             "evaluation_split": (
@@ -1235,7 +2331,13 @@ def run_training(
             teacher=teacher,
             objective=objective,
             optimizer=optimizer,
+            decision_optimizer=(
+                decision_optimizer
+            ),
             scheduler=scheduler,
+            decision_scheduler=(
+                decision_scheduler
+            ),
             epoch=epoch,
             best_accuracy=best_accuracy,
             best_macro_f1=best_macro_f1,
@@ -1278,6 +2380,26 @@ def run_training(
             flush=True,
         )
 
+        intervention = (
+            evaluation_report[
+                "intervention"
+            ]
+        )
+
+        print(
+            "[INTERVENTION] "
+            f"proposal_hits={intervention['beneficial_proposals']} "
+            f"accepted={intervention['accepted']} "
+            f"W2C={intervention['wrong_to_correct']} "
+            f"C2W={intervention['correct_to_wrong']} "
+            f"W2W={intervention['wrong_to_wrong']} "
+            f"net={intervention['net_corrections']} "
+            f"accept_rate={intervention['acceptance_rate']:.6f} "
+            f"U={intervention['mean_predicted_utility']:+.6f} "
+            f"Ubal={intervention['mean_balanced_predicted_utility']:+.6f}",
+            flush=True,
+        )
+
         print(
             "[BEST] "
             f"accuracy={best_accuracy:.6f} "
@@ -1314,7 +2436,7 @@ def run_training(
 
     summary = {
         "status": "PASS",
-        "architecture": "RRL-P",
+        "architecture": "RRL-P-v2.4",
         "dataset": recipe.protocol_key,
         "seed": config.seed,
         "evaluation_split": (

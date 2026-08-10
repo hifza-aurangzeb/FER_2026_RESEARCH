@@ -16,6 +16,10 @@ from .crrf import (
     ResidualFusionOutput,
     ResidualReliabilityFusion,
 )
+from .crrf.regional_rectifier import (
+    RegionalDecisionRectifier,
+    RegionalDecisionRectifierOutput,
+)
 from .landmark_decoder import (
     MobileFaceNetLandmarkDecoder,
 )
@@ -39,6 +43,9 @@ class RRLPosterOutput:
     landmarks_used: Optional[Tensor]
     landmark_source: str
     crrf_enabled: bool
+    rectifier: Optional[
+        RegionalDecisionRectifierOutput
+    ] = None
 
 
 class RRLPoster(nn.Module):
@@ -65,6 +72,7 @@ class RRLPoster(nn.Module):
         initial_residual_scale: float = 0.128,
         crrf_enabled: bool = True,
         classification_fusion_enabled: bool = True,
+        decision_rectifier_enabled: bool = False,
     ) -> None:
         super().__init__()
 
@@ -75,6 +83,9 @@ class RRLPoster(nn.Module):
         self.crrf_enabled = bool(crrf_enabled)
         self.classification_fusion_enabled = bool(
             classification_fusion_enabled
+        )
+        self.decision_rectifier_enabled = bool(
+            decision_rectifier_enabled
         )
 
         self.landmark_decoder = (
@@ -118,6 +129,24 @@ class RRLPoster(nn.Module):
             initial_scale=initial_residual_scale,
             enabled=True,
         )
+
+        if self.decision_rectifier_enabled:
+            self.rectifier = RegionalDecisionRectifier(
+                embed_dim=embed_dim,
+                num_classes=num_classes,
+                num_regions=num_regions,
+                compatibility_hidden_dim=16,
+                initial_mass_temperature=0.05,
+                initial_class_scale=0.5,
+                maximum_class_scale=2.0,
+            )
+
+            self.rectifier.initialize_regional_classifier(
+                weight=classifier.weight,
+                bias=classifier.bias,
+            )
+        else:
+            self.rectifier = None
 
         self.diagnostics = ReliabilityDiagnostics(
             detach_inputs=True,
@@ -164,6 +193,7 @@ class RRLPoster(nn.Module):
         face_support: Optional[Tensor] = None,
         enable_crrf: Optional[bool] = None,
         enable_classification_fusion: Optional[bool] = None,
+        enable_decision_rectifier: Optional[bool] = None,
         reliability_override: Optional[Tensor] = None,
         fusion_multiplier: float = 1.0,
         detach_reliability_for_fusion: bool = True,
@@ -183,6 +213,18 @@ class RRLPoster(nn.Module):
             if enable_classification_fusion is None
             else bool(enable_classification_fusion)
         )
+
+        rectifier_active = (
+            self.decision_rectifier_enabled
+            if enable_decision_rectifier is None
+            else bool(enable_decision_rectifier)
+        )
+
+        if rectifier_active and self.rectifier is None:
+            raise RuntimeError(
+                "Decision rectifier requested but this model "
+                "was constructed without it."
+            )
 
         if not active:
             baseline_probabilities = torch.softmax(
@@ -252,11 +294,46 @@ class RRLPoster(nn.Module):
             multiplier=fusion_multiplier,
         )
 
-        # Use the complete original POSTER++ head, not an assumed
-        # linear-only approximation.
-        logits = self.bridge.classifier_head(
-            fusion_output.fused_embedding
-        )
+        rectifier_output = None
+
+        if rectifier_active:
+            rectifier_output = self.rectifier(
+                global_logits=(
+                    baseline_features.baseline_logits
+                ),
+                refined_tokens=(
+                    crrf_output.diffusion.refined_tokens
+                ),
+                reliability=(
+                    crrf_output.effective_reliability
+                ),
+                availability=(
+                    crrf_output
+                    .reliability_factors
+                    .availability
+                ),
+                stability=(
+                    crrf_output
+                    .reliability_factors
+                    .stability
+                ),
+                usefulness=(
+                    crrf_output
+                    .reliability_factors
+                    .usefulness
+                ),
+                enabled=True,
+                detach_reliability=(
+                    detach_reliability_for_fusion
+                ),
+            )
+
+            logits = rectifier_output.logits
+        else:
+            # Exact CRRF-v1 classification pathway.
+            logits = self.bridge.classifier_head(
+                fusion_output.fused_embedding
+            )
 
         probabilities = torch.softmax(
             logits,
@@ -286,4 +363,5 @@ class RRLPoster(nn.Module):
             landmarks_used=landmarks,
             landmark_source=landmark_source,
             crrf_enabled=True,
+            rectifier=rectifier_output,
         )
