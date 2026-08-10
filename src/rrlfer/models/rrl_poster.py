@@ -20,6 +20,10 @@ from .crrf.regional_rectifier import (
     RegionalDecisionRectifier,
     RegionalDecisionRectifierOutput,
 )
+from .hccdc import (
+    HCCDC,
+    HCCDCOutput,
+)
 from .landmark_decoder import (
     MobileFaceNetLandmarkDecoder,
 )
@@ -45,6 +49,9 @@ class RRLPosterOutput:
     crrf_enabled: bool
     rectifier: Optional[
         RegionalDecisionRectifierOutput
+    ] = None
+    hccdc: Optional[
+        HCCDCOutput
     ] = None
 
 
@@ -73,6 +80,7 @@ class RRLPoster(nn.Module):
         crrf_enabled: bool = True,
         classification_fusion_enabled: bool = True,
         decision_rectifier_enabled: bool = False,
+        hccdc_enabled: bool = False,
     ) -> None:
         super().__init__()
 
@@ -87,6 +95,29 @@ class RRLPoster(nn.Module):
         self.decision_rectifier_enabled = bool(
             decision_rectifier_enabled
         )
+
+        self.hccdc_enabled = bool(
+            hccdc_enabled
+        )
+
+        # H-CCDC replaces the retired classification decision mechanisms.
+        # Mixing them would create an undeclared architecture.
+        if (
+            self.hccdc_enabled
+            and self.classification_fusion_enabled
+        ):
+            raise ValueError(
+                "H-CCDC requires classification_fusion_enabled=False."
+            )
+
+        if (
+            self.hccdc_enabled
+            and self.decision_rectifier_enabled
+        ):
+            raise ValueError(
+                "H-CCDC and the legacy decision rectifier are mutually "
+                "exclusive."
+            )
 
         self.landmark_decoder = (
             MobileFaceNetLandmarkDecoder(
@@ -124,6 +155,17 @@ class RRLPoster(nn.Module):
                 agreement_temperature
             ),
         )
+
+        if self.hccdc_enabled:
+            self.hccdc = HCCDC(
+                embed_dim=embed_dim,
+                internal_dim=256,
+                num_classes=num_classes,
+                num_regions=num_regions,
+                descriptor_dim=4,
+            )
+        else:
+            self.hccdc = None
 
         self.fusion = ResidualReliabilityFusion(
             initial_scale=initial_residual_scale,
@@ -194,6 +236,7 @@ class RRLPoster(nn.Module):
         enable_crrf: Optional[bool] = None,
         enable_classification_fusion: Optional[bool] = None,
         enable_decision_rectifier: Optional[bool] = None,
+        enable_hccdc: Optional[bool] = None,
         reliability_override: Optional[Tensor] = None,
         fusion_multiplier: float = 1.0,
         detach_reliability_for_fusion: bool = True,
@@ -219,6 +262,35 @@ class RRLPoster(nn.Module):
             if enable_decision_rectifier is None
             else bool(enable_decision_rectifier)
         )
+
+        hccdc_active = (
+            self.hccdc_enabled
+            if enable_hccdc is None
+            else bool(enable_hccdc)
+        )
+
+        if hccdc_active and self.hccdc is None:
+            raise RuntimeError(
+                "H-CCDC requested but this model was constructed "
+                "without H-CCDC."
+            )
+
+        if hccdc_active and not active:
+            raise RuntimeError(
+                "H-CCDC requires active CRRF regional evidence."
+            )
+
+        if hccdc_active and fusion_active:
+            raise RuntimeError(
+                "H-CCDC cannot be combined with late residual "
+                "classification fusion."
+            )
+
+        if hccdc_active and rectifier_active:
+            raise RuntimeError(
+                "H-CCDC cannot be combined with the legacy "
+                "decision rectifier."
+            )
 
         if rectifier_active and self.rectifier is None:
             raise RuntimeError(
@@ -295,8 +367,52 @@ class RRLPoster(nn.Module):
         )
 
         rectifier_output = None
+        hccdc_output = None
 
-        if rectifier_active:
+        if hccdc_active:
+            factors = (
+                crrf_output
+                .reliability_factors
+            )
+
+            hccdc_output = self.hccdc(
+                global_embedding=(
+                    baseline_features
+                    .global_embedding
+                ),
+                refined_tokens=(
+                    crrf_output
+                    .diffusion
+                    .refined_tokens
+                ),
+                availability=(
+                    factors.availability
+                ),
+                stability=(
+                    factors.stability
+                ),
+                usefulness=(
+                    factors.usefulness
+                ),
+                reliability=(
+                    crrf_output
+                    .effective_reliability
+                ),
+                classifier_weight=(
+                    baseline_features
+                    .classifier_weight
+                ),
+                classifier_bias=(
+                    baseline_features
+                    .classifier_bias
+                ),
+            )
+
+            logits = (
+                hccdc_output.logits
+            )
+
+        elif rectifier_active:
             rectifier_output = self.rectifier(
                 global_logits=(
                     baseline_features.baseline_logits
@@ -364,4 +480,5 @@ class RRLPoster(nn.Module):
             landmark_source=landmark_source,
             crrf_enabled=True,
             rectifier=rectifier_output,
+            hccdc=hccdc_output,
         )

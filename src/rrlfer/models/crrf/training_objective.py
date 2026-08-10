@@ -40,6 +40,16 @@ if TYPE_CHECKING:
     from ..rrl_poster import RRLPosterOutput
 
 
+HCCDC_LAMBDA_SUFF = 1.0
+HCCDC_LAMBDA_DELTA = 0.01
+
+HCCDC_MODES = {
+    "off",
+    "c1",
+    "c2",
+}
+
+
 @dataclass(frozen=True)
 class CRRFLossWeights:
     """Weights for the four primary CRRF objectives."""
@@ -76,6 +86,10 @@ class CRRFTrainingLossOutput:
     classification_loss: Tensor
     rectifier_classification_loss: Tensor
     regional_classification_loss: Tensor
+
+    hccdc_sufficiency_loss: Tensor
+    hccdc_dynamic_penalty: Tensor
+
     availability_loss: Tensor
     stability_loss: Tensor
     usefulness_loss: Tensor
@@ -150,6 +164,7 @@ class CRRFTrainingObjective(nn.Module):
         usefulness_temperature: float = 0.001,
         smooth_l1_beta: float = 1.0,
         loss_weights: Optional[CRRFLossWeights] = None,
+        hccdc_mode: str = "off",
         eps: float = 1e-8,
     ) -> None:
         super().__init__()
@@ -163,6 +178,23 @@ class CRRFTrainingObjective(nn.Module):
             raise ValueError(
                 "smooth_l1_beta must be positive."
             )
+
+        normalized_hccdc_mode = str(
+            hccdc_mode
+        ).strip().lower()
+
+        if (
+            normalized_hccdc_mode
+            not in HCCDC_MODES
+        ):
+            raise ValueError(
+                "hccdc_mode must be one of "
+                "{'off', 'c1', 'c2'}."
+            )
+
+        self.hccdc_mode = (
+            normalized_hccdc_mode
+        )
 
         self.num_regions = int(num_regions)
         self.smooth_l1_beta = float(smooth_l1_beta)
@@ -284,10 +316,71 @@ class CRRFTrainingObjective(nn.Module):
         # regional evidence.  Therefore L_rect / L_reg cannot sacrifice
         # the global representation to improve the correction branch.
         # --------------------------------------------------------------
-        classification_loss = F.cross_entropy(
-            student_output.baseline_logits,
-            labels.long(),
-        )
+        if self.hccdc_mode == "off":
+            classification_loss = (
+                F.cross_entropy(
+                    student_output
+                    .baseline_logits,
+                    labels.long(),
+                )
+            )
+
+            hccdc_sufficiency_loss = (
+                classification_loss
+                .new_zeros(())
+            )
+
+            hccdc_dynamic_penalty = (
+                classification_loss
+                .new_zeros(())
+            )
+
+        else:
+            if (
+                student_output.hccdc
+                is None
+            ):
+                raise ValueError(
+                    "H-CCDC objective mode requires "
+                    "student_output.hccdc."
+                )
+
+            if (
+                student_output.rectifier
+                is not None
+            ):
+                raise ValueError(
+                    "H-CCDC objective cannot be combined "
+                    "with the legacy decision rectifier."
+                )
+
+            classification_loss = (
+                F.cross_entropy(
+                    student_output.logits,
+                    labels.long(),
+                )
+            )
+
+            hccdc_dynamic_penalty = (
+                student_output
+                .hccdc
+                .dynamic_weight_penalty
+            )
+
+            if self.hccdc_mode == "c2":
+                hccdc_sufficiency_loss = (
+                    F.cross_entropy(
+                        student_output
+                        .hccdc
+                        .regional_sufficiency_logits,
+                        labels.long(),
+                    )
+                )
+            else:
+                hccdc_sufficiency_loss = (
+                    classification_loss
+                    .new_zeros(())
+                )
 
         if student_output.rectifier is None:
             rectifier_classification_loss = (
@@ -453,10 +546,21 @@ class CRRFTrainingObjective(nn.Module):
 
         weights = self.loss_weights
 
-        # RRL-P v2.3 protected CORE objective.
+        # --------------------------------------------------------------
+        # Protected CORE objective.
         #
-        # Rectifier/regional losses may still be computed above for
-        # diagnostics, but they are deliberately excluded from the SAM loss.
+        # Legacy mode remains the original CRRF-v2.3/v2.4 SAM objective.
+        #
+        # H-CCDC C1/C2 preserve the grounded CRRF factor supervision while
+        # replacing global classification CE with CE on the dynamic class
+        # scores. Frozen Stage-II penalties are then added exactly:
+        #
+        #   C1: + 0.01 L_delta
+        #   C2: + 0.01 L_delta + 1.00 L_suff
+        #
+        # Rectifier/regional losses remain excluded from CORE SAM.
+        # --------------------------------------------------------------
+
         total_loss = (
             self.loss_weights.classification
             * classification_loss
@@ -468,6 +572,23 @@ class CRRFTrainingObjective(nn.Module):
             * usefulness_loss
         )
 
+        if self.hccdc_mode in {
+            "c1",
+            "c2",
+        }:
+            total_loss = (
+                total_loss
+                + HCCDC_LAMBDA_DELTA
+                * hccdc_dynamic_penalty
+            )
+
+        if self.hccdc_mode == "c2":
+            total_loss = (
+                total_loss
+                + HCCDC_LAMBDA_SUFF
+                * hccdc_sufficiency_loss
+            )
+
         return CRRFTrainingLossOutput(
             total_loss=total_loss,
             classification_loss=classification_loss,
@@ -476,6 +597,12 @@ class CRRFTrainingObjective(nn.Module):
             ),
             regional_classification_loss=(
                 regional_classification_loss
+            ),
+            hccdc_sufficiency_loss=(
+                hccdc_sufficiency_loss
+            ),
+            hccdc_dynamic_penalty=(
+                hccdc_dynamic_penalty
             ),
             availability_loss=availability_loss,
             stability_loss=stability_loss,
