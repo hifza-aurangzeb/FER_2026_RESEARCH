@@ -30,6 +30,10 @@ class LossSnapshot:
     classification: float
     rectifier: float
     regional: float
+
+    hccdc_sufficiency: float
+    hccdc_dynamic_penalty: float
+
     availability: float
     stability: float
     usefulness: float
@@ -68,6 +72,9 @@ class SAMTrainingStepResult:
 
     first_gradient_norm: float
     second_gradient_norm: float
+
+    first_hccdc_generator_gradient_norm: float
+    second_hccdc_generator_gradient_norm: float
 
     ema_update: EMAUpdateSummary
 
@@ -186,6 +193,24 @@ def _loss_snapshot(
             .detach()
             .item()
         ),
+        hccdc_sufficiency=float(
+            getattr(
+                loss_output,
+                "hccdc_sufficiency_loss",
+                loss_output.total_loss.new_zeros(()),
+            )
+            .detach()
+            .item()
+        ),
+        hccdc_dynamic_penalty=float(
+            getattr(
+                loss_output,
+                "hccdc_dynamic_penalty",
+                loss_output.total_loss.new_zeros(()),
+            )
+            .detach()
+            .item()
+        ),
         availability=float(
             loss_output
             .availability_loss
@@ -215,6 +240,45 @@ def _optimizer_parameters(
         parameter
         for group in optimizer.param_groups
         for parameter in group["params"]
+    ]
+
+
+def _hccdc_generator_parameters(
+    student: nn.Module,
+) -> list[nn.Parameter]:
+    """Return only trainable H-CCDC dynamic-generator parameters.
+
+    This helper is telemetry-only. It does not modify optimizer ownership.
+
+    Legacy/non-H-CCDC models return an empty list, which maps to an exact
+    zero gradient norm through _gradient_norm().
+    """
+
+    hccdc = getattr(
+        student,
+        "hccdc",
+        None,
+    )
+
+    if hccdc is None:
+        return []
+
+    generator = getattr(
+        hccdc,
+        "dynamic_generator",
+        None,
+    )
+
+    if generator is None:
+        raise RuntimeError(
+            "H-CCDC module exists but dynamic_generator is absent."
+        )
+
+    return [
+        parameter
+        for parameter
+        in generator.parameters()
+        if parameter.requires_grad
     ]
 
 
@@ -761,6 +825,14 @@ def run_crrf_sam_step(
         )
     )
 
+    first_hccdc_generator_gradient_norm = (
+        _gradient_norm(
+            _hccdc_generator_parameters(
+                student
+            )
+        )
+    )
+
     if not bool(
         torch.isfinite(
             first_gradient_norm
@@ -768,6 +840,15 @@ def run_crrf_sam_step(
     ):
         raise FloatingPointError(
             "First SAM gradient norm is non-finite."
+        )
+
+    if not bool(
+        torch.isfinite(
+            first_hccdc_generator_gradient_norm
+        )
+    ):
+        raise FloatingPointError(
+            "First H-CCDC generator gradient norm is non-finite."
         )
 
     if gradient_clip_norm is not None:
@@ -830,6 +911,14 @@ def run_crrf_sam_step(
         )
     )
 
+    second_hccdc_generator_gradient_norm = (
+        _gradient_norm(
+            _hccdc_generator_parameters(
+                student
+            )
+        )
+    )
+
     if not bool(
         torch.isfinite(
             second_gradient_norm
@@ -837,6 +926,15 @@ def run_crrf_sam_step(
     ):
         raise FloatingPointError(
             "Second SAM gradient norm is non-finite."
+        )
+
+    if not bool(
+        torch.isfinite(
+            second_hccdc_generator_gradient_norm
+        )
+    ):
+        raise FloatingPointError(
+            "Second H-CCDC generator gradient norm is non-finite."
         )
 
     if gradient_clip_norm is not None:
@@ -990,6 +1088,12 @@ def run_crrf_sam_step(
         ),
         second_gradient_norm=float(
             second_gradient_norm.item()
+        ),
+        first_hccdc_generator_gradient_norm=float(
+            first_hccdc_generator_gradient_norm.item()
+        ),
+        second_hccdc_generator_gradient_norm=float(
+            second_hccdc_generator_gradient_norm.item()
         ),
         ema_update=ema_summary,
     )
