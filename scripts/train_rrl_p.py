@@ -188,6 +188,21 @@ def parse_arguments() -> argparse.Namespace:
 
 
     parser.add_argument(
+        "--hccdc-mode",
+        choices=(
+            "off",
+            "c1",
+            "c2",
+        ),
+        default="off",
+        help=(
+            "Frozen Stage-II mode. "
+            "c1/c2 automatically disable legacy "
+            "classification fusion."
+        ),
+    )
+
+    parser.add_argument(
         "--disable-classification-fusion",
         action="store_true",
         help=(
@@ -385,10 +400,17 @@ def main() -> None:
         ),
         initial_residual_scale=arguments.initial_residual_scale,
         classification_fusion_enabled=(
-            not arguments.disable_classification_fusion
+            False
+            if arguments.hccdc_mode != "off"
+            else (
+                not arguments.disable_classification_fusion
+            )
         ),
         decision_rectifier_enabled=(
             arguments.decision_rectifier
+        ),
+        hccdc_mode=(
+            arguments.hccdc_mode
         ),
         train_indices=_load_indices_file(arguments.train_indices_file),
         evaluation_indices=_load_indices_file(arguments.evaluation_indices_file),

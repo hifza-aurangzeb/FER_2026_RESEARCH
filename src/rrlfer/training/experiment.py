@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -80,6 +81,12 @@ class RRLExperimentConfig:
     classification_fusion_enabled: bool = True
     decision_rectifier_enabled: bool = False
 
+    # Frozen Stage-II mode:
+    #   off = legacy RRL-P
+    #   c1  = H-CCDC dynamic classifier
+    #   c2  = H-CCDC dynamic classifier + regional sufficiency
+    hccdc_mode: str = "off"
+
     max_train_batches: Optional[int] = None
     max_evaluation_batches: Optional[int] = None
     log_interval: int = 50
@@ -98,6 +105,33 @@ class RRLExperimentConfig:
     deterministic: bool = True
 
     def validate(self) -> None:
+        self.hccdc_mode = str(
+            self.hccdc_mode
+        ).strip().lower()
+
+        if self.hccdc_mode not in {
+            "off",
+            "c1",
+            "c2",
+        }:
+            raise ValueError(
+                "hccdc_mode must be one of "
+                "{'off','c1','c2'}."
+            )
+
+        if self.hccdc_mode != "off":
+            if self.classification_fusion_enabled:
+                raise ValueError(
+                    "H-CCDC requires "
+                    "classification_fusion_enabled=False."
+                )
+
+            if self.decision_rectifier_enabled:
+                raise ValueError(
+                    "H-CCDC cannot use the legacy "
+                    "decision rectifier."
+                )
+
         if self.lambda_regional < 0.0:
             raise ValueError(
                 "lambda_regional must be non-negative."
@@ -199,6 +233,19 @@ def config_to_dict(
     return _jsonable(
         asdict(config)
     )
+
+
+def _architecture_name(
+    config: RRLExperimentConfig,
+) -> str:
+    if config.hccdc_mode == "c1":
+        return "RRL-P-HCCDC-C1"
+
+    if config.hccdc_mode == "c2":
+        return "RRL-P-HCCDC-C2"
+
+    # Preserve historical checkpoint naming when Stage-II is off.
+    return "RRL-P-v2.4"
 
 
 def seed_everything(
@@ -313,6 +360,12 @@ def _loss_record(
         "classification": float(
             loss_output.classification
         ),
+        "hccdc_sufficiency": float(
+            loss_output.hccdc_sufficiency
+        ),
+        "hccdc_dynamic_penalty": float(
+            loss_output.hccdc_dynamic_penalty
+        ),
         "availability": float(
             loss_output.availability
         ),
@@ -329,6 +382,8 @@ def _empty_loss_totals() -> Dict[str, float]:
     return {
         "total": 0.0,
         "classification": 0.0,
+        "hccdc_sufficiency": 0.0,
+        "hccdc_dynamic_penalty": 0.0,
         "availability": 0.0,
         "stability": 0.0,
         "usefulness": 0.0,
@@ -399,6 +454,7 @@ def create_objective(
         stability_probability_temperature=1.0,
         usefulness_temperature=0.001,
         smooth_l1_beta=1.0,
+        hccdc_mode=config.hccdc_mode,
         loss_weights=CRRFLossWeights(
             classification=1.0,
             regional=config.lambda_regional,
@@ -760,7 +816,7 @@ def build_checkpoint(
         "format_version": (
             CHECKPOINT_FORMAT_VERSION
         ),
-        "architecture": "RRL-P-v2.4",
+        "architecture": _architecture_name(config),
         "epoch": int(epoch),
 
         "student_state": (
@@ -1043,6 +1099,11 @@ def train_one_epoch(
     second_gradient_total = 0.0
     decision_gradient_total = 0.0
 
+    first_hccdc_generator_gradient_total = 0.0
+    second_hccdc_generator_gradient_total = 0.0
+
+    order_digest = hashlib.sha256()
+
     predicted_utility_total = 0.0
 
     sample_count = 0
@@ -1059,6 +1120,12 @@ def train_one_epoch(
             and batch_index > max_batches
         ):
             break
+
+        for sample_id in collated.sample_id:
+            order_digest.update(
+                str(sample_id).encode("utf-8")
+                + b"\0"
+            )
 
         batch = prepare_crrf_batch(
             collated.views,
@@ -1153,6 +1220,14 @@ def train_one_epoch(
             result.second_gradient_norm
         )
 
+        first_hccdc_generator_gradient_total += float(
+            result.first_hccdc_generator_gradient_norm
+        )
+
+        second_hccdc_generator_gradient_total += float(
+            result.second_hccdc_generator_gradient_norm
+        )
+
         decision_gradient_total += float(
             decision.gradient_norm
         )
@@ -1172,6 +1247,8 @@ def train_one_epoch(
                 f"decision={decision.total:.6f} "
                 f"grad1={float(result.first_gradient_norm):.4f} "
                 f"grad2={float(result.second_gradient_norm):.4f} "
+                f"hgrad1={float(result.first_hccdc_generator_gradient_norm):.4f} "
+                f"hgrad2={float(result.second_hccdc_generator_gradient_norm):.4f} "
                 f"dgrad={decision.gradient_norm:.4f} "
                 f"accept={decision.accepted} "
                 f"W2C={decision.wrong_to_correct} "
@@ -1251,6 +1328,20 @@ def train_one_epoch(
         "mean_second_gradient_norm": (
             second_gradient_total
             / batch_count
+        ),
+
+        "mean_first_hccdc_generator_gradient_norm": (
+            first_hccdc_generator_gradient_total
+            / batch_count
+        ),
+
+        "mean_second_hccdc_generator_gradient_norm": (
+            second_hccdc_generator_gradient_total
+            / batch_count
+        ),
+
+        "sample_order_sha256": (
+            order_digest.hexdigest()
         ),
     }
 
@@ -1872,6 +1963,9 @@ def run_training(
             decision_rectifier_enabled=(
                 config.decision_rectifier_enabled
             ),
+            hccdc_enabled=(
+                config.hccdc_mode != "off"
+            ),
         )
     )
 
@@ -1886,6 +1980,9 @@ def run_training(
             ),
             decision_rectifier_enabled=(
                 config.decision_rectifier_enabled
+            ),
+            hccdc_enabled=(
+                config.hccdc_mode != "off"
             ),
         )
     )
@@ -2356,6 +2453,16 @@ def run_training(
             / "last_checkpoint.pth",
         )
 
+        if (epoch + 1) in {
+            40,
+            200,
+        }:
+            _atomic_torch_save(
+                checkpoint_state,
+                checkpoint_dir
+                / f"epoch_{epoch + 1:03d}.pth",
+            )
+
         if improved_accuracy:
             _atomic_torch_save(
                 checkpoint_state,
@@ -2436,7 +2543,7 @@ def run_training(
 
     summary = {
         "status": "PASS",
-        "architecture": "RRL-P-v2.4",
+        "architecture": _architecture_name(config),
         "dataset": recipe.protocol_key,
         "seed": config.seed,
         "evaluation_split": (
