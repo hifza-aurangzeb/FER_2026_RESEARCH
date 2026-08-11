@@ -1,0 +1,40 @@
+{
+  "manifest_root": "/home/hifza/Datasets/FER_locked/AffectNet",
+  "image_root": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images",
+  "splits": {
+    "train": {
+      "rows": 275866,
+      "labels": {
+        "0": 73405,
+        "1": 131194,
+        "2": 24103,
+        "3": 13654,
+        "4": 6048,
+        "5": 3657,
+        "6": 23805
+      },
+      "missing_files": 0,
+      "duplicate_manifest_paths": 0,
+      "missing_examples": [],
+      "sampled_decode_errors": []
+    },
+    "val": {
+      "rows": 3493,
+      "labels": {
+        "0": 500,
+        "1": 500,
+        "2": 498,
+        "3": 498,
+        "4": 500,
+        "5": 498,
+        "6": 499
+      },
+      "missing_files": 0,
+      "duplicate_manifest_paths": 0,
+      "missing_examples": [],
+      "sampled_decode_errors": []
+    }
+  },
+  "train_val_overlap": 0,
+  "train_val_overlap_examples": []
+}

@@ -1,0 +1,14 @@
+Creating corrected POSTER V2 model...
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+
+Forward-pass result:
+Output shape: (1, 7)
+Finite output: True
+
+CORRECTED IR50 LOADING TEST PASSED

@@ -1,0 +1,107 @@
+{
+  "experiment": "POSTER V2 AffectNet-7 locked baseline",
+  "baseline_id": "posterv2_affectnet7_locked_ir50fix_seed42",
+  "seed": 42,
+  "primary_selection_metric": "macro_f1",
+  "selected_epoch": 26,
+  "train_samples": 275866,
+  "validation_samples": 3493,
+  "class_order": [
+    "neutral",
+    "happy",
+    "sad",
+    "surprise",
+    "fear",
+    "disgust",
+    "angry"
+  ],
+  "metrics": {
+    "accuracy": 0.6693386773547094,
+    "macro_f1": 0.6681617909442593,
+    "weighted_f1": 0.6682151127500567,
+    "balanced_accuracy": 0.6692606969532869,
+    "nll": 0.9051901571859448,
+    "brier_score": 0.45368310018322844,
+    "ece": 0.0267750166738115,
+    "adaptive_ece": 0.02087984485312227,
+    "mean_confidence": 0.6774466258189178,
+    "mean_entropy": 0.8781327830654274
+  },
+  "per_class": [
+    {
+      "class_index": 0,
+      "class_name": "neutral",
+      "precision": 0.5802469135802469,
+      "recall": 0.658,
+      "f1": 0.6166822867853796,
+      "support": 500
+    },
+    {
+      "class_index": 1,
+      "class_name": "happy",
+      "precision": 0.8025594149908593,
+      "recall": 0.878,
+      "f1": 0.8385864374403057,
+      "support": 500
+    },
+    {
+      "class_index": 2,
+      "class_name": "sad",
+      "precision": 0.6461538461538462,
+      "recall": 0.6746987951807228,
+      "f1": 0.6601178781925344,
+      "support": 498
+    },
+    {
+      "class_index": 3,
+      "class_name": "surprise",
+      "precision": 0.626984126984127,
+      "recall": 0.6345381526104418,
+      "f1": 0.6307385229540918,
+      "support": 498
+    },
+    {
+      "class_index": 4,
+      "class_name": "fear",
+      "precision": 0.6852248394004282,
+      "recall": 0.64,
+      "f1": 0.6618407445708376,
+      "support": 500
+    },
+    {
+      "class_index": 5,
+      "class_name": "disgust",
+      "precision": 0.6932084309133489,
+      "recall": 0.5943775100401606,
+      "f1": 0.64,
+      "support": 498
+    },
+    {
+      "class_index": 6,
+      "class_name": "angry",
+      "precision": 0.6550976138828634,
+      "recall": 0.6052104208416834,
+      "f1": 0.6291666666666667,
+      "support": 499
+    }
+  ],
+  "paths": {
+    "run_directory": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42",
+    "primary_checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_macro_f1.pth",
+    "accuracy_checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_accuracy.pth",
+    "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/epoch_metrics.csv",
+    "training_log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet7_locked_ir50fix_seed42.log"
+  },
+  "sha256": {
+    "primary_checkpoint": "155aa2261ea541329a4dafa36f8aee8c911f3536b666eaa1bacdf3222fd58543",
+    "metrics_json": "e5c436e673a4b867faca44fe766caec03ebc4bf1eb7dccbee669891036637cc8",
+    "epoch_metrics": "ba43f97ceb8205eb2b5c8c3223fcca300a1bfc01aabf4d550ed30af7c0c935dd",
+    "run_config": "f7a8a1177fc56a687762ed9ceb23215e66a483fe50d1217d3447a54428318768"
+  },
+  "notes": [
+    "IR50 active pretrained parameter coverage was 100%.",
+    "Best accuracy and best Macro F1 selected epoch 26.",
+    "Result uses the locked project AffectNet-7 protocol.",
+    "This is not claimed as an exact official-split reproduction."
+  ]
+}

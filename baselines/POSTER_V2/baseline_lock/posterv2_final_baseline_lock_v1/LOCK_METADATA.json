@@ -1,0 +1,532 @@
+{
+  "lock_name": "posterv2_final_baseline_lock_v1",
+  "created_utc": "2026-08-06T20:22:55.973815+00:00",
+  "repository": "/home/hifza/POSTER_V2",
+  "checkpoint_policy": {
+    "primary": "best validation/protocol accuracy",
+    "FER2013": "selected on PublicTest; reported on PrivateTest",
+    "ExpW": "selected on leakage-clean validation; reported on held-out test",
+    "secondary": "best Macro-F1 checkpoints remain diagnostic and are not used in the primary table"
+  },
+  "runs": [
+    {
+      "dataset": "AffectNet-7",
+      "seed": 42,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "27fcfbffac8878ec4c434aba2e8479fc54be2e245f6c1db6731ea7b1edbc5817",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "bb206ae34212999e53a21a0d20528f2432bc3bd1f9da83406046520d0d514b60",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/epoch_metrics.csv",
+      "epoch_metrics_sha256": "ba43f97ceb8205eb2b5c8c3223fcca300a1bfc01aabf4d550ed30af7c0c935dd",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet7_locked_ir50fix_seed42.log",
+      "log_sha256": "25c370882443790854404bfd1d97a64431c9cae8d483463582224577f058570f",
+      "accuracy_pct": 66.93386773547094,
+      "macro_f1_pct": 66.81617909442593,
+      "balanced_accuracy_pct": 66.92606969532869,
+      "ece": 0.0267750166738115,
+      "selected_epoch": 26
+    },
+    {
+      "dataset": "AffectNet-7",
+      "seed": 43,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "9c4245ead3b144e5777fe1a56642a25ad7e0f99a4c7a2c9b34faf4e588147227",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "87ca99e50ab492073b5d735fd367ed195f5b20d2ebe1a343aa5680b3f9a1758b",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/epoch_metrics.csv",
+      "epoch_metrics_sha256": "8e01f5118ac4f5755ea7903ca4fb60514bb32eaa8634f7ff7f53ebe45ea9047c",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet7_locked_ir50fix_seed43.log",
+      "log_sha256": "68b1d2b7f6b11089aaa768f1994ba44450c056a726ced92a983949c66823b87e",
+      "accuracy_pct": 67.01975379330088,
+      "macro_f1_pct": 66.85758933207315,
+      "balanced_accuracy_pct": 67.01121140732413,
+      "ece": 0.0190835629322452,
+      "selected_epoch": 17
+    },
+    {
+      "dataset": "AffectNet-7",
+      "seed": 44,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "ae20bc530338332c007e310db524e900945a5851075f232ec34583448b154664",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "ca29a2455898bbe5326f20ab5a532862e0535bc162cbcf76d8d33a308837aa79",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/epoch_metrics.csv",
+      "epoch_metrics_sha256": "ac27ed3789fd9e00ad16d1995c2c8d7f5c260e0b91e4f2f1dd7c4b094f90b9a0",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet7_locked_ir50fix_seed44.log",
+      "log_sha256": "c382bbbdc7d497fba1f171fbde4fe90132e3e39db663cb97a364543b9fe993f1",
+      "accuracy_pct": 66.99112510735758,
+      "macro_f1_pct": 66.86494257022055,
+      "balanced_accuracy_pct": 66.9824086497723,
+      "ece": 0.0181338171318933,
+      "selected_epoch": 24
+    },
+    {
+      "dataset": "AffectNet-8",
+      "seed": 42,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed42",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed42/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "19ac80e7ff091cff3440599dd34dc697fb5e1baa3a4393e362cb22a30ba8b206",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed42/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "a8749b2286389652723dee55a9a30e49a10783cd0a1bc2af786e4d4c2a1c238a",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed42/epoch_metrics.csv",
+      "epoch_metrics_sha256": "fa5504c288923707b19d2e3ba8b63cf8d08f4f88924aaa114af23ff90ebcf213",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet8_locked_ir50fix_seed42.log",
+      "log_sha256": "7d58c769aa098929551bedd141263889a6affa3b16bf192e2e13f1e266ba8cac",
+      "accuracy_pct": 62.83496118206862,
+      "macro_f1_pct": 62.774193533817545,
+      "balanced_accuracy_pct": 62.83395727197368,
+      "ece": 0.0182902448017166,
+      "selected_epoch": 20
+    },
+    {
+      "dataset": "AffectNet-8",
+      "seed": 43,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed43",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed43/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "91b281999f06fe2d75acd65fe9bbee17f2feb2e7dd4e5a8d3eb4878a6b221618",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed43/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "7679c4bb40b14f6ea9ca27b29f0059903d8d4d22067ecac1a34773e10e03e3ed",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed43/epoch_metrics.csv",
+      "epoch_metrics_sha256": "20a892b50d18d51bb918eba9e02c8865030f6c7e95a22cd72d42e4cd398af40e",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet8_locked_ir50fix_seed43.log",
+      "log_sha256": "825dbe4dd6808116b59dc29853cde69c268f06c1062cb1980cf363b15e2afd6e",
+      "accuracy_pct": 62.88504883546205,
+      "macro_f1_pct": 62.86362280475111,
+      "balanced_accuracy_pct": 62.88239933682627,
+      "ece": 0.0305359481727246,
+      "selected_epoch": 30
+    },
+    {
+      "dataset": "AffectNet-8",
+      "seed": 44,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed44",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed44/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "79a1fa22054edc6d6d23628906aaa02187bca9c01a2e1498ecde47413b01f41a",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed44/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "d6f0e8476269e9369059a47fef686d857b721271304dcd3e276f6d74c0f1e0f4",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed44/epoch_metrics.csv",
+      "epoch_metrics_sha256": "91e95bd177a774c093339243f15bec34285a70b2141d2c216d382638e44a0b66",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_affectnet8_locked_ir50fix_seed44.log",
+      "log_sha256": "e4955a5a3e58f8c405b969923a9e10a33ec7d239e875bb1f8bd680a1f1ecd2af",
+      "accuracy_pct": 62.98522414224894,
+      "macro_f1_pct": 63.01654917948842,
+      "balanced_accuracy_pct": 62.98465867477927,
+      "ece": 0.0114222191331267,
+      "selected_epoch": 20
+    },
+    {
+      "dataset": "RAF-DB",
+      "seed": 42,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42",
+      "training_status": "legacy_completed_evidence",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "4d0d75a8e28b530cbd20fdd0cb01244953e31767a21315059af7267fcd5ec7fd",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "385ed31286b182f60bf07218d676f38f05bec3221d3470e96a033556c272ea2a",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/epoch_metrics.csv",
+      "epoch_metrics_sha256": "54dab39acd01b6ef029202137dec27ff82f9f8a3db3d8590caeb5ef958aab9f7",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_rafdb_code_sam_seed42.log",
+      "log_sha256": "c106ad61eb40ec34cb47f1eab2c5f98657b09cb411859fb927287b937c93d34e",
+      "accuracy_pct": 91.55801825293352,
+      "macro_f1_pct": 86.25549135093894,
+      "balanced_accuracy_pct": 85.38038867317785,
+      "ece": 0.0515410918027762,
+      "selected_epoch": 75
+    },
+    {
+      "dataset": "RAF-DB",
+      "seed": 43,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "eb7976fb230b6006be667449cc1bd5586e9cca79dc8ce8428201042e53c58b2c",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "09832b899f1cee4d937074a4f5f0a11ab3c6773ba6513e929352ab1c273c49a7",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/epoch_metrics.csv",
+      "epoch_metrics_sha256": "6ae9cb881a91a7cf2a99600089aa258f0361e27a68f443a2aa1c5406aaae5343",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_rafdb_code_sam_seed43.log",
+      "log_sha256": "f5413738654a5aabe812a9d4a20d59858298ec53a5c213443b632f0d2902c799",
+      "accuracy_pct": 91.68839634941332,
+      "macro_f1_pct": 86.772149466738,
+      "balanced_accuracy_pct": 85.4816339148602,
+      "ece": 0.056588191798267,
+      "selected_epoch": 174
+    },
+    {
+      "dataset": "RAF-DB",
+      "seed": 44,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/evaluation/best_accuracy/metrics.json",
+      "metric_sha256": "af692020b794379551fe5bbc4885af4f873712dbae1e883e387746f40c8970ee",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "319e5bae67951078176faf304507fb7aa6446dbc961fee7aca6586505ef953c8",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/epoch_metrics.csv",
+      "epoch_metrics_sha256": "30f03fef8a74d48e751de0b60ef2f4855ec2d3a9e78b8da573cf59617a71a1f2",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_rafdb_code_sam_seed44.log",
+      "log_sha256": "d63a80959f99bea41a83b415083f53e7dd24e88d99e968dc6b623fad7cd7bb98",
+      "accuracy_pct": 91.88396349413298,
+      "macro_f1_pct": 86.89554021812114,
+      "balanced_accuracy_pct": 85.54581516308659,
+      "ece": 0.0491506040068573,
+      "selected_epoch": 200
+    },
+    {
+      "dataset": "FER2013",
+      "seed": 42,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed42",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed42/private_test/best_accuracy/metrics.json",
+      "metric_sha256": "38bada52d5b119b189e46d3b85f837a578fc2b5d60c4fc88de66cd19156b8dc6",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed42/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "d044da6bd454f940779b5a72e326d87954d73060302c5de277e8fc9dcf6b936c",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed42/epoch_metrics.csv",
+      "epoch_metrics_sha256": "d7bcbcf501e70670dd9ee4398043154f7aabf9f2265806b7193c164118ac957a",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_fer2013_code_sam_seed42.log",
+      "log_sha256": "cb06843926a0b7ff172c9ba209b31fdc6d9ea66a568dfe84dc7d47dd71710318",
+      "accuracy_pct": 75.06269155753692,
+      "macro_f1_pct": 73.84524393269338,
+      "balanced_accuracy_pct": 73.34791063044251,
+      "ece": 0.1781974318184272,
+      "selected_epoch": 45
+    },
+    {
+      "dataset": "FER2013",
+      "seed": 43,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed43",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed43/private_test/best_accuracy/metrics.json",
+      "metric_sha256": "9516ba8d0667a594a1caa21e5584991115b7a1d5f60fe5cd6822cb335d00fb79",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed43/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "aec268f19c9782bc51bb75f5cfd890965592288be0bc5e64c18a84f0e2b1a9f1",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed43/epoch_metrics.csv",
+      "epoch_metrics_sha256": "3c198dc8f9e3d4dd6a274ffe57bed1ddd6a456668ffe6def08f5c0dc46a7c893",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_fer2013_code_sam_seed43.log",
+      "log_sha256": "62bb5ca7861f781957d444a1993dae516fa50c3f5307aff37ee2bcbc33253cff",
+      "accuracy_pct": 75.06269155753692,
+      "macro_f1_pct": 73.94772744943046,
+      "balanced_accuracy_pct": 73.27712585767247,
+      "ece": 0.1815193017301668,
+      "selected_epoch": 119
+    },
+    {
+      "dataset": "FER2013",
+      "seed": 44,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed44",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed44/private_test/best_accuracy/metrics.json",
+      "metric_sha256": "6388396189cffd12ff94722a51545889b75b7db129a3956f6f92f8c97e5bd0ab",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed44/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "30c261d22108f99225085affc4e0400d68c7a22ae489965e1915325d307019b2",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed44/epoch_metrics.csv",
+      "epoch_metrics_sha256": "6cf86461fb798ff34168803f943a56b895b52f745e0fed11c141b77086ee44c3",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_fer2013_code_sam_seed44.log",
+      "log_sha256": "7c2eb439cf91f394b40e284083a014d782a2d6fa9595ab2fcfe67fd9a36973f9",
+      "accuracy_pct": 75.70353859013653,
+      "macro_f1_pct": 74.92943220289384,
+      "balanced_accuracy_pct": 74.04232315776243,
+      "ece": 0.1740973682648028,
+      "selected_epoch": 66
+    },
+    {
+      "dataset": "ExpW",
+      "seed": 42,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed42",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed42/heldout_test/best_accuracy/metrics.json",
+      "metric_sha256": "ea7bf8b8e1d60035756f3e032df1448fd3d86b51d45783e120436632e5fd96f7",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed42/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "3a25c84556a717e049df42180d66bdf8dd375db3b229d97f36f4eacb52e2a568",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed42/epoch_metrics.csv",
+      "epoch_metrics_sha256": "9f6b710c642264d134f6703715e8a4d14f44773774116b812a8020ef940d626e",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_expw_code_sam_v2_seed42.log",
+      "log_sha256": "44a9a82f8d11015814e62cdc5f3dcf4c220ce05f575b35c129b7fa3fac934c26",
+      "accuracy_pct": 73.38026619733803,
+      "macro_f1_pct": 50.05873036454916,
+      "balanced_accuracy_pct": 48.28042253369643,
+      "ece": 0.0250867300203512,
+      "selected_epoch": 8
+    },
+    {
+      "dataset": "ExpW",
+      "seed": 43,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed43",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed43/heldout_test/best_accuracy/metrics.json",
+      "metric_sha256": "1635e6951eadc9852e4f67805762bb0123a22f136e69b9de216ea1a5d1af22f8",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed43/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "ae2161530d4c9c28f1fad7a76cf53d0533539fcc1b2282d1f43f71b8958301f3",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed43/epoch_metrics.csv",
+      "epoch_metrics_sha256": "6fe92aea7c7a7dfad9d5fde7ccf12e0e99d265aceeaa0ed564dba3fc31869215",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_expw_code_sam_v2_seed43.log",
+      "log_sha256": "dbd98b5aa8c1fde59433534277754f177398021ff3dff276965aa3c68fef8433",
+      "accuracy_pct": 73.73226267737323,
+      "macro_f1_pct": 47.704109247822544,
+      "balanced_accuracy_pct": 46.24556315164543,
+      "ece": 0.0305993827675556,
+      "selected_epoch": 5
+    },
+    {
+      "dataset": "ExpW",
+      "seed": 44,
+      "run_dir": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed44",
+      "training_status": "completed_marker",
+      "train_exit_code": 0,
+      "metric_source": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed44/heldout_test/best_accuracy/metrics.json",
+      "metric_sha256": "c2a445ba389f8642afbb6bf4030bc28502f60c577665bfc18b52abbe8cba47bb",
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed44/checkpoints/best_accuracy.pth",
+      "checkpoint_sha256": "12b07523dd9bcc31ea7f3cc973d3ac5778139c835d84a12b10df357be6d0bf82",
+      "epoch_metrics": "/home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed44/epoch_metrics.csv",
+      "epoch_metrics_sha256": "db440d47f66db81a1d1c087efcc4a7dfe8d171233ad8fe8efa70bf8d4bf0fe23",
+      "log": "/home/hifza/POSTER_V2/logs/posterv2_expw_code_sam_v2_seed44.log",
+      "log_sha256": "f332f5b5c5c98dffe130e1a4fce8777ae6e347c965a74325521d38ae9f7ff93f",
+      "accuracy_pct": 73.49026509734902,
+      "macro_f1_pct": 46.97845586164911,
+      "balanced_accuracy_pct": 45.7997819196865,
+      "ece": 0.0155478917376172,
+      "selected_epoch": 4
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/hifza/POSTER_V2/aggregate_posterv2_final_results.py",
+      "snapshot": "source_snapshot/aggregate_posterv2_final_results.py",
+      "status": "included",
+      "sha256": "a9ee6a5a1aa5137d0c07817a62a989a5836fc1b2f6a7e41a1689f2f3201f9640"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/main_affectnet7_locked_full_eval.py",
+      "snapshot": "source_snapshot/main_affectnet7_locked_full_eval.py",
+      "status": "included",
+      "sha256": "9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/main_affectnet8_locked_full_eval.py",
+      "snapshot": "source_snapshot/main_affectnet8_locked_full_eval.py",
+      "status": "included",
+      "sha256": "1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/main_rafdb_official_code_full_eval.py",
+      "snapshot": "source_snapshot/main_rafdb_official_code_full_eval.py",
+      "status": "included",
+      "sha256": "78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/main_fer2013_locked_full_eval.py",
+      "snapshot": "source_snapshot/main_fer2013_locked_full_eval.py",
+      "status": "included",
+      "sha256": "f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/main_expw_locked_full_eval.py",
+      "snapshot": "source_snapshot/main_expw_locked_full_eval.py",
+      "status": "included",
+      "sha256": "e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/datasets/affectnet_manifest.py",
+      "snapshot": "source_snapshot/datasets__affectnet_manifest.py",
+      "status": "included",
+      "sha256": "5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/datasets/affectnet8_manifest.py",
+      "snapshot": "source_snapshot/datasets__affectnet8_manifest.py",
+      "status": "included",
+      "sha256": "3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/datasets/rafdb_manifest.py",
+      "snapshot": "source_snapshot/datasets__rafdb_manifest.py",
+      "status": "included",
+      "sha256": "d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/datasets/fer2013_manifest.py",
+      "snapshot": "source_snapshot/datasets__fer2013_manifest.py",
+      "status": "included",
+      "sha256": "cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/datasets/expw_manifest.py",
+      "snapshot": "source_snapshot/datasets__expw_manifest.py",
+      "status": "included",
+      "sha256": "e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/evaluation/fer_metrics.py",
+      "snapshot": "source_snapshot/evaluation__fer_metrics.py",
+      "status": "included",
+      "sha256": "448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/PosterV2_7cls.py",
+      "snapshot": "source_snapshot/models__PosterV2_7cls.py",
+      "status": "included",
+      "sha256": "68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/PosterV2_8cls.py",
+      "snapshot": "source_snapshot/models__PosterV2_8cls.py",
+      "status": "included",
+      "sha256": "0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/pretrained_loader.py",
+      "snapshot": "source_snapshot/models__pretrained_loader.py",
+      "status": "included",
+      "sha256": "83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/ir50.py",
+      "snapshot": "source_snapshot/models__ir50.py",
+      "status": "included",
+      "sha256": "fc259ee95dc1a2fc999f000fbcf522d87f14905b40acf4bc487b7785b5dcee00"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/mobilefacenet.py",
+      "snapshot": "source_snapshot/models__mobilefacenet.py",
+      "status": "included",
+      "sha256": "747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/data_preprocessing/sam.py",
+      "snapshot": "source_snapshot/data_preprocessing__sam.py",
+      "status": "included",
+      "sha256": "cf849c7073558bab305f48eb19a39f92be812e17be78fc2658294121a54f3d3e"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/pretrain/ir50.pth",
+      "snapshot": "source_snapshot/models__pretrain__ir50.pth",
+      "status": "included",
+      "sha256": "f696a1d2216439c05dec042b42249a1c835f4a2106b91e14fbf09ed0fbd8acfa"
+    },
+    {
+      "path": "/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar",
+      "snapshot": "source_snapshot/models__pretrain__mobilefacenet_model_best.pth.tar",
+      "status": "included",
+      "sha256": "b994af026bfddbafc507a6f1c8737a9896bab20ed2b0cfb6ae90b81736970313"
+    }
+  ],
+  "protocols": [
+    {
+      "path": "/home/hifza/Datasets/FER_locked/AffectNet/train_7class.csv",
+      "sha256": "7a5d288b9f3e2ca9ba0fd9616dd0c389ca7422cbdfce560865b18e67c8b8336d",
+      "size_bytes": 18819538
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/AffectNet/train_8class.csv",
+      "sha256": "e2c13f7b6c4ac128566dcab1889302437091144a624210268772a56bd82e9a17",
+      "size_bytes": 19065434
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/AffectNet/val_7class.csv",
+      "sha256": "b6df81f59d2e163ef378fc2a922d7725874068b7d78282223ce0b1e3408ce75b",
+      "size_bytes": 237920
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/AffectNet/val_8class.csv",
+      "sha256": "b5c1ae48b99d7682214ed4a2e63808885a6e3e95414bd6c74767b4d0908ac2cf",
+      "size_bytes": 271997
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/SHA256SUMS.txt",
+      "sha256": "de09420ddd14ca23914c307c73f7387d2bdf7a89e7a419bf67915cd6c93526c9",
+      "size_bytes": 410
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/protocol_metadata.json",
+      "sha256": "13ac46d6e0ddb34b0d889a350c4fbf22995a91b410914af6ebfac8001807b2ff",
+      "size_bytes": 2224
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/removed_test_overlap_rows.csv",
+      "sha256": "d039420cec9017d7df36125b4e7b807e2e2c16bcb8bca5faac634949e437c406",
+      "size_bytes": 2874
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/test.csv",
+      "sha256": "84ea69b61776454fbb7466bed9caae3313f71ae52c6c22dfb036d9bccc890f97",
+      "size_bytes": 2281146
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/train.csv",
+      "sha256": "1cf292854cb7084befabcf2324c1019709425ba8e36c0eedb27b879a34efebaf",
+      "size_bytes": 14790940
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/val.csv",
+      "sha256": "dc3c6c2a447fc14242638cf3d7d7e51f24f3b11ce638b6340844bcf1a9a330fa",
+      "size_bytes": 1624944
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/cross_label_pixel_conflicts.json",
+      "sha256": "19519904070848293753b88749eb90cc5140c575ec7f26bd7cdbabedb23da255",
+      "size_bytes": 5153
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/protocol_metadata.json",
+      "sha256": "e914ce29fb8d32af21c44e1fe92aea09584ecf34026a910455ba88b8865d481e",
+      "size_bytes": 2809
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/repeated_pixel_identities.json",
+      "sha256": "e50d4360f62dcfea14907c689af6294cfb5a23ff0613b28b241d150cf518f54c",
+      "size_bytes": 110671
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/test.csv",
+      "sha256": "5a376ee63bf4778a6fa48c0a298e33cc34d238e10ec76a85896c76d9a58cc523",
+      "size_bytes": 1256691
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/train.csv",
+      "sha256": "31c4f0db5558e713b74845250d41913c4d5c862ae3966ab5659190ebd1e1709a",
+      "size_bytes": 10477995
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/val.csv",
+      "sha256": "b59044652faf5e7a313ef8a53d82a6f18dbe4147b7dd86b7f9dbca5c84bb2f0a",
+      "size_bytes": 1238332
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/test.csv",
+      "sha256": "6ea6a515b7b055ce641c14f8533137e40b3eb799d21f97e2beffd716ee0f0b72",
+      "size_bytes": 232324
+    },
+    {
+      "path": "/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/train.csv",
+      "sha256": "703d16cfabbb8ffafef9eb6613ed2e240d1b14239e4356af0e4171bdd2ef3764",
+      "size_bytes": 1007386
+    }
+  ],
+  "notes": [
+    "RAF-DB seed 42 is a legacy completed run: exit code 0, epoch 200 completion, checkpoint and frozen evaluation are present, but the newer completion marker was not created.",
+    "The RAF-DB seed 42 log contains a cosmetic AffectNet-7 completion banner inherited from an older launcher.",
+    "Primary table Macro-F1 and balanced accuracy are computed from each seed's best-accuracy checkpoint, not from the separate best-Macro-F1 checkpoint."
+  ]
+}

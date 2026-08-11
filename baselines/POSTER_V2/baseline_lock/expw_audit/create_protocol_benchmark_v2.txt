@@ -1,0 +1,35 @@
+============================================================================================
+EXPW LEAKAGE-CLEAN BENCHMARK PROTOCOL V2
+============================================================================================
+Original training rows: 64253
+Rows removed due to test SHA overlap: 21
+Unique overlapping SHA256 identities: 21
+Leakage-clean development pool: 64232
+Held-out test rows: 9091
+
+============================================================================================
+PROTOCOL COUNTS
+============================================================================================
+train: 57,810
+val  :  6,422
+test :  9,091
+Train + val: 64232
+
+============================================================================================
+FINAL CROSS-SPLIT OVERLAP
+============================================================================================
+train_vs_val    path=0 sha256=0
+train_vs_test   path=0 sha256=0
+val_vs_test     path=0 sha256=0
+
+============================================================================================
+EXPW PROTOCOL V2 CREATED
+============================================================================================
+Path: /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2
+Removed overlapping rows: 21
+Train: 57810
+Val:   6422
+Test:  9091
+Selected validation fold: 3
+
+EXPW LEAKAGE-CLEAN PROTOCOL LOCK PASSED

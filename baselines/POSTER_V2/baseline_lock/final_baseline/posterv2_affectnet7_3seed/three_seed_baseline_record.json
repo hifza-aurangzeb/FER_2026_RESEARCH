@@ -1,0 +1,193 @@
+{
+  "baseline": "POSTER V2 AffectNet-7 locked three-seed baseline",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_checkpoint_selection": "best_macro_f1",
+  "secondary_checkpoint_selection": "best_accuracy",
+  "train_samples": 275866,
+  "validation_samples": 3493,
+  "class_order": [
+    "neutral",
+    "happy",
+    "sad",
+    "surprise",
+    "fear",
+    "disgust",
+    "angry"
+  ],
+  "primary_summary": {
+    "accuracy": {
+      "mean": 0.6698158221204312,
+      "sample_std": 0.0004373104012745222,
+      "minimum": 0.6693386773547094,
+      "maximum": 0.6701975379330088
+    },
+    "macro_f1": {
+      "mean": 0.6684623699890654,
+      "sample_std": 0.0002628927051360317,
+      "minimum": 0.6681617909442593,
+      "maximum": 0.6686494257022055
+    },
+    "weighted_f1": {
+      "mean": 0.6685169253050781,
+      "sample_std": 0.0002645801970126113,
+      "minimum": 0.6682151127500567,
+      "maximum": 0.6687088750580127
+    },
+    "balanced_accuracy": {
+      "mean": 0.6697322991747504,
+      "sample_std": 0.0004330663488793253,
+      "minimum": 0.6692606969532869,
+      "maximum": 0.6701121140732412
+    },
+    "nll": {
+      "mean": 0.8997790059204714,
+      "sample_std": 0.004766597350128364,
+      "minimum": 0.8962016322693406,
+      "maximum": 0.9051901571859448
+    },
+    "brier_score": {
+      "mean": 0.45297129481739823,
+      "sample_std": 0.0006499086777048645,
+      "minimum": 0.4524095253565961,
+      "maximum": 0.45368310018322844
+    },
+    "ece": {
+      "mean": 0.02133079891265002,
+      "sample_std": 0.004738684896100507,
+      "minimum": 0.018133817131893343,
+      "maximum": 0.0267750166738115
+    },
+    "adaptive_ece": {
+      "mean": 0.021014463239162205,
+      "sample_std": 0.004940008449732992,
+      "minimum": 0.016143139837927124,
+      "maximum": 0.026020405026437224
+    },
+    "mean_confidence": {
+      "mean": 0.6711381742476673,
+      "sample_std": 0.008059964593399386,
+      "minimum": 0.6620581060470987,
+      "maximum": 0.6774466258189178
+    },
+    "mean_entropy": {
+      "mean": 0.8983672526017128,
+      "sample_std": 0.02602661638065445,
+      "minimum": 0.8781327830654274,
+      "maximum": 0.9277279133165159
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "selection": "best_macro_f1",
+      "selected_epoch": 26,
+      "num_samples": 3493,
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_macro_f1.pth",
+      "metrics_json": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/evaluation/best_macro_f1/metrics.json",
+      "accuracy": 0.6693386773547094,
+      "macro_f1": 0.6681617909442593,
+      "weighted_f1": 0.6682151127500567,
+      "balanced_accuracy": 0.6692606969532869,
+      "nll": 0.9051901571859448,
+      "brier_score": 0.45368310018322844,
+      "ece": 0.0267750166738115,
+      "adaptive_ece": 0.02087984485312227,
+      "mean_confidence": 0.6774466258189178,
+      "mean_entropy": 0.8781327830654274
+    },
+    {
+      "seed": 42,
+      "selection": "best_accuracy",
+      "selected_epoch": 26,
+      "num_samples": 3493,
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_accuracy.pth",
+      "metrics_json": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/evaluation/best_accuracy/metrics.json",
+      "accuracy": 0.6693386773547094,
+      "macro_f1": 0.6681617909442593,
+      "weighted_f1": 0.6682151127500567,
+      "balanced_accuracy": 0.6692606969532869,
+      "nll": 0.9051901571859448,
+      "brier_score": 0.45368310018322844,
+      "ece": 0.0267750166738115,
+      "adaptive_ece": 0.02087984485312227,
+      "mean_confidence": 0.6774466258189178,
+      "mean_entropy": 0.8781327830654274
+    },
+    {
+      "seed": 43,
+      "selection": "best_macro_f1",
+      "selected_epoch": 17,
+      "num_samples": 3493,
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/checkpoints/best_macro_f1.pth",
+      "metrics_json": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/evaluation/best_macro_f1/metrics.json",
+      "accuracy": 0.6701975379330088,
+      "macro_f1": 0.6685758933207315,
+      "weighted_f1": 0.6686267881071646,
+      "balanced_accuracy": 0.6701121140732412,
+      "nll": 0.8962016322693406,
+      "brier_score": 0.45282125891237013,
+      "ece": 0.01908356293224522,
+      "adaptive_ece": 0.026020405026437224,
+      "mean_confidence": 0.6620581060470987,
+      "mean_entropy": 0.9277279133165159
+    },
+    {
+      "seed": 43,
+      "selection": "best_accuracy",
+      "selected_epoch": 17,
+      "num_samples": 3493,
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/checkpoints/best_accuracy.pth",
+      "metrics_json": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/evaluation/best_accuracy/metrics.json",
+      "accuracy": 0.6701975379330088,
+      "macro_f1": 0.6685758933207315,
+      "weighted_f1": 0.6686267881071646,
+      "balanced_accuracy": 0.6701121140732412,
+      "nll": 0.8962016322693406,
+      "brier_score": 0.45282125891237013,
+      "ece": 0.01908356293224522,
+      "adaptive_ece": 0.026020405026437224,
+      "mean_confidence": 0.6620581060470987,
+      "mean_entropy": 0.9277279133165159
+    },
+    {
+      "seed": 44,
+      "selection": "best_macro_f1",
+      "selected_epoch": 24,
+      "num_samples": 3493,
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/checkpoints/best_macro_f1.pth",
+      "metrics_json": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/evaluation/best_macro_f1/metrics.json",
+      "accuracy": 0.6699112510735757,
+      "macro_f1": 0.6686494257022055,
+      "weighted_f1": 0.6687088750580127,
+      "balanced_accuracy": 0.669824086497723,
+      "nll": 0.8979452283061292,
+      "brier_score": 0.4524095253565961,
+      "ece": 0.018133817131893343,
+      "adaptive_ece": 0.016143139837927124,
+      "mean_confidence": 0.6739097908769855,
+      "mean_entropy": 0.889241061423195
+    },
+    {
+      "seed": 44,
+      "selection": "best_accuracy",
+      "selected_epoch": 24,
+      "num_samples": 3493,
+      "checkpoint": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/checkpoints/best_accuracy.pth",
+      "metrics_json": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/evaluation/best_accuracy/metrics.json",
+      "accuracy": 0.6699112510735757,
+      "macro_f1": 0.6686494257022055,
+      "weighted_f1": 0.6687088750580127,
+      "balanced_accuracy": 0.669824086497723,
+      "nll": 0.8979452283061292,
+      "brier_score": 0.4524095253565961,
+      "ece": 0.018133817131893343,
+      "adaptive_ece": 0.016143139837927124,
+      "mean_confidence": 0.6739097908769855,
+      "mean_entropy": 0.889241061423195
+    }
+  ]
+}

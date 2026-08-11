@@ -1,0 +1,86 @@
+================================================================================
+RAF-DB LOCKED PROTOCOL CREATION
+================================================================================
+Locked root: /home/hifza/Datasets/FER_locked/RAFDB
+Image root: /home/hifza/Datasets/FER_locked/RAFDB/DATASET
+Validation split seed: 2026
+Validation fraction: 0.1
+
+Image folders:
+  train/angry       : 705
+  train/disgust     : 717
+  train/fear        : 281
+  train/happy       : 4,772
+  train/neutral     : 2,524
+  train/sad         : 1,982
+  train/surprise    : 1,290
+  test/angry       : 162
+  test/disgust     : 160
+  test/fear        : 74
+  test/happy       : 1,185
+  test/neutral     : 680
+  test/sad         : 478
+  test/surprise    : 329
+
+================================================================================
+SPLIT SUMMARY
+================================================================================
+
+TRAIN
+Samples: 11043
+ label class_name  count
+     0    neutral   2271
+     1      happy   4295
+     2        sad   1784
+     3   surprise   1161
+     4       fear    253
+     5    disgust    645
+     6      angry    634
+
+VAL
+Samples: 1228
+ label class_name  count
+     0    neutral    253
+     1      happy    477
+     2        sad    198
+     3   surprise    129
+     4       fear     28
+     5    disgust     72
+     6      angry     71
+
+TEST
+Samples: 3068
+ label class_name  count
+     0    neutral    680
+     1      happy   1185
+     2        sad    478
+     3   surprise    329
+     4       fear     74
+     5    disgust    160
+     6      angry    162
+
+================================================================================
+FULL IMAGE DECODE AUDIT
+================================================================================
+Checking train: 11,043 images
+Checking val: 1,228 images
+Checking test: 3,068 images
+Decode errors: 0
+
+================================================================================
+PROTOCOL FILES
+================================================================================
+/home/hifza/Datasets/FER_locked/RAFDB/protocol_v1/train.csv
+/home/hifza/Datasets/FER_locked/RAFDB/protocol_v1/val.csv
+/home/hifza/Datasets/FER_locked/RAFDB/protocol_v1/test.csv
+/home/hifza/Datasets/FER_locked/RAFDB/protocol_v1/protocol_metadata.json
+/home/hifza/Datasets/FER_locked/RAFDB/protocol_v1/PROTOCOL.md
+
+Protocol hashes:
+ train: 401966fef1af31e3e69cae34766457783a19b34c12aa11ca6b77b1f252b5e5a3
+ val:   79e2719454da64ce2d573ce768bbf83d3d8c378a9f0e9f74766b1e167f04d581
+ test:  6ea6a515b7b055ce641c14f8533137e40b3eb799d21f97e2beffd716ee0f0b72
+
+================================================================================
+RAF-DB LOCKED PROTOCOL CREATION PASSED
+================================================================================

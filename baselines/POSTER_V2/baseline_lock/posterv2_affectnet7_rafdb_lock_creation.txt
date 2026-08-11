@@ -1,0 +1,39 @@
+========================================================================================
+AffectNet-7
+========================================================================================
+Seed 42 | best_accuracy   | epoch  26 | accuracy 66.933868% | Macro F1 66.816179%
+Seed 42 | best_macro_f1   | epoch  26 | accuracy 66.933868% | Macro F1 66.816179%
+Seed 43 | best_accuracy   | epoch  17 | accuracy 67.019754% | Macro F1 66.857589%
+Seed 43 | best_macro_f1   | epoch  17 | accuracy 67.019754% | Macro F1 66.857589%
+Seed 44 | best_accuracy   | epoch  24 | accuracy 66.991125% | Macro F1 66.864943%
+Seed 44 | best_macro_f1   | epoch  24 | accuracy 66.991125% | Macro F1 66.864943%
+========================================================================================
+RAF-DB
+========================================================================================
+Seed 42 | best_accuracy   | epoch  75 | accuracy 91.558018% | Macro F1 86.255491%
+Seed 42 | best_macro_f1   | epoch  65 | accuracy 91.427640% | Macro F1 86.927178%
+Seed 43 | best_accuracy   | epoch 174 | accuracy 91.688396% | Macro F1 86.772149%
+Seed 43 | best_macro_f1   | epoch 163 | accuracy 91.492829% | Macro F1 86.996254%
+Seed 44 | best_accuracy   | epoch 200 | accuracy 91.883963% | Macro F1 86.895540%
+Seed 44 | best_macro_f1   | epoch 193 | accuracy 91.786180% | Macro F1 87.060818%
+
+========================================================================================
+CANONICAL LOCKED RESULTS
+========================================================================================
+AffectNet-7  | primary          | best_macro_f1   | Accuracy 66.981582% ± 0.043731% | Macro F1 66.846237% ± 0.026289%
+AffectNet-7  | paper_comparison | best_accuracy   | Accuracy 66.981582% ± 0.043731% | Macro F1 66.846237% ± 0.026289%
+RAF-DB       | primary          | best_accuracy   | Accuracy 91.710126% ± 0.164056% | Macro F1 86.641060% ± 0.339564%
+RAF-DB       | paper_comparison | best_accuracy   | Accuracy 91.710126% ± 0.164056% | Macro F1 86.641060% ± 0.339564%
+
+========================================================================================
+FILES CREATED
+========================================================================================
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/README.md
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/lock_record.json
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/all_per_seed_metrics.csv
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/all_per_class_metrics.csv
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/summary_metrics.csv
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/SHA256SUMS.txt
+/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/LOCK_COMPLETE
+
+POSTER V2 TWO-DATASET BASELINE LOCK PASSED

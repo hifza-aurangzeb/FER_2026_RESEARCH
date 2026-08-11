@@ -1,0 +1,51 @@
+==================================================================================
+POSTER V2 AFFECTNET-7 THREE-SEED AUDIT
+==================================================================================
+
+==================================================================================
+Selection: best_macro_f1
+==================================================================================
+ seed  selected_epoch  accuracy  macro_f1  weighted_f1  balanced_accuracy      ece      nll
+   42              26 66.933868 66.816179    66.821511          66.926070 0.026775 0.905190
+   43              17 67.019754 66.857589    66.862679          67.011211 0.019084 0.896202
+   44              24 66.991125 66.864943    66.870888          66.982409 0.018134 0.897945
+
+Aggregate:
+  accuracy              : 66.981582 ± 0.043731%
+  macro_f1              : 66.846237 ± 0.026289%
+  weighted_f1           : 66.851693 ± 0.026458%
+  balanced_accuracy     : 66.973230 ± 0.043307%
+  nll                   : 0.899779 ± 0.004767
+  brier_score           : 0.452971 ± 0.000650
+  ece                   : 0.021331 ± 0.004739
+  adaptive_ece          : 0.021014 ± 0.004940
+  mean_confidence       : 0.671138 ± 0.008060
+  mean_entropy          : 0.898367 ± 0.026027
+
+==================================================================================
+Selection: best_accuracy
+==================================================================================
+ seed  selected_epoch  accuracy  macro_f1  weighted_f1  balanced_accuracy      ece      nll
+   42              26 66.933868 66.816179    66.821511          66.926070 0.026775 0.905190
+   43              17 67.019754 66.857589    66.862679          67.011211 0.019084 0.896202
+   44              24 66.991125 66.864943    66.870888          66.982409 0.018134 0.897945
+
+Aggregate:
+  accuracy              : 66.981582 ± 0.043731%
+  macro_f1              : 66.846237 ± 0.026289%
+  weighted_f1           : 66.851693 ± 0.026458%
+  balanced_accuracy     : 66.973230 ± 0.043307%
+  nll                   : 0.899779 ± 0.004767
+  brier_score           : 0.452971 ± 0.000650
+  ece                   : 0.021331 ± 0.004739
+  adaptive_ece          : 0.021014 ± 0.004940
+  mean_confidence       : 0.671138 ± 0.008060
+  mean_entropy          : 0.898367 ± 0.026027
+
+==================================================================================
+THREE-SEED BASELINE AGGREGATION COMPLETED
+==================================================================================
+baseline_lock/final_baseline/posterv2_affectnet7_3seed/three_seed_checkpoint_metrics.csv
+baseline_lock/final_baseline/posterv2_affectnet7_3seed/three_seed_aggregate_metrics.csv
+baseline_lock/final_baseline/posterv2_affectnet7_3seed/three_seed_baseline_record.json
+baseline_lock/final_baseline/posterv2_affectnet7_3seed/THREE_SEED_BASELINE_SUMMARY.md

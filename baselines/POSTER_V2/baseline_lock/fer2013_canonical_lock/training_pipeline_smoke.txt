@@ -1,0 +1,53 @@
+========================================================================
+POSTER V2 FER2013 CANONICAL BENCHMARK
+========================================================================
+Device: cuda
+GPU: NVIDIA GeForce RTX 4090
+Seed: 42
+Output: /home/hifza/POSTER_V2/results/smoke_posterv2_fer2013
+Train samples: 28709
+Validation samples (PublicTest): 3589
+Class order: ('neutral', 'happy', 'sad', 'surprise', 'fear', 'disgust', 'angry')
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Total parameters: 58,316,594
+Trainable parameters: 57,309,346
+
+========================================================================
+Epoch 1/1
+Learning rate: 3.5e-05
+Epoch 001 Batch 00000/07178 Loss 1.95131 Accuracy 25.000%
+Epoch 001 Batch 00001/07178 Loss 1.88308 Accuracy 25.000%
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/sklearn/metrics/_classification.py:2006: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+Train loss: 1.88308
+Train accuracy: 25.000%
+Validation loss: 2.70711
+Validation accuracy: 0.000%
+Validation Macro F1: 0.000%
+Validation balanced accuracy: 0.000%
+Validation ECE: 0.30180
+Best accuracy: 0.000%
+Best Macro F1: 0.000%
+No accuracy improvement: 0/200
+
+Running final full evaluations...
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/sklearn/metrics/_classification.py:2006: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/sklearn/metrics/_classification.py:2006: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+Best-accuracy checkpoint: 0.000%
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/sklearn/metrics/_classification.py:2006: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/sklearn/metrics/_classification.py:2006: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+Best-Macro-F1 checkpoint: 0.000%
+
+POSTER V2 AFFECTNET-7 RUN COMPLETED

@@ -1,0 +1,13 @@
+============================================================
+AFFECTNET-8 EXISTING ASSETS
+============================================================
+
+Training scripts:
+
+Result directories:
+
+Logs:
+
+Completion markers:
+
+Reported best results:

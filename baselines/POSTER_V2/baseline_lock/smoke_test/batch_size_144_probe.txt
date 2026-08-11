@@ -1,0 +1,28 @@
+========================================================================
+POSTER V2 SAM BATCH-SIZE PROBE
+========================================================================
+GPU: NVIDIA GeForce RTX 4090
+Batch size: 144
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Image tensor: (144, 3, 224, 224)
+Target tensor: (144,)
+
+========================================================================
+RESULT
+========================================================================
+First loss: 1.9546685218811035
+Second loss: 2.157749891281128
+Elapsed seconds: 0.7425379753112793
+Peak allocated GPU memory: 13.960 GB
+Peak reserved GPU memory: 17.951 GB
+Remaining approximate capacity: 6.049 GB
+
+BATCH SIZE 144 SAM PROBE PASSED

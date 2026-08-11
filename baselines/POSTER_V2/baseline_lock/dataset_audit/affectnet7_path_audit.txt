@@ -1,0 +1,19 @@
+======================================================================
+Split: train
+Rows: 275866
+Labels: [0, 1, 2, 3, 4, 5, 6]
+Missing files: 0
+Duplicate paths: 0
+Sampled decode errors: 0
+======================================================================
+Split: val
+Rows: 3493
+Labels: [0, 1, 2, 3, 4, 5, 6]
+Missing files: 0
+Duplicate paths: 0
+Sampled decode errors: 0
+======================================================================
+Train/validation overlap: 0
+======================================================================
+AFFECTNET-7 MANIFEST PATH AUDIT PASSED
+Saved: baseline_lock/dataset_audit/affectnet7_path_audit.json

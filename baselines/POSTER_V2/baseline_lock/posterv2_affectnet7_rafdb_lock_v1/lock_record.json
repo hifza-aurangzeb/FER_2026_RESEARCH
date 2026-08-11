@@ -1,0 +1,330 @@
+{
+  "lock_name": "POSTER V2 AffectNet-7 and RAF-DB baseline lock v1",
+  "model": "POSTER V2 / POSTER++",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "datasets": {
+    "affectnet7": {
+      "display_name": "AffectNet-7",
+      "class_order": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprise",
+        "fear",
+        "disgust",
+        "angry"
+      ],
+      "train_manifest": {
+        "path": "/home/hifza/Datasets/FER_locked/AffectNet/train_7class.csv",
+        "samples": 275866,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sha256": "7a5d288b9f3e2ca9ba0fd9616dd0c389ca7422cbdfce560865b18e67c8b8336d"
+      },
+      "evaluation_manifest": {
+        "path": "/home/hifza/Datasets/FER_locked/AffectNet/val_7class.csv",
+        "samples": 3493,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sha256": "b6df81f59d2e163ef378fc2a922d7725874068b7d78282223ce0b1e3408ce75b"
+      },
+      "evaluation_split": "validation",
+      "primary_selection": "best_macro_f1",
+      "paper_comparison_selection": "best_accuracy",
+      "published_accuracy": 0.6749,
+      "training_configuration": {
+        "implementation": "released-code-compatible",
+        "optimizer": "SAM with Adam base optimizer",
+        "learning_rate": 1e-06,
+        "effective_weight_decay": 0.0,
+        "batch_size": 144,
+        "scheduler": "ExponentialLR",
+        "scheduler_gamma": 0.98,
+        "augmentation": "RandomHorizontalFlip; RandomErasing(p=1, scale=(0.05,0.05))"
+      }
+    },
+    "rafdb": {
+      "display_name": "RAF-DB",
+      "class_order": [
+        "neutral",
+        "happy",
+        "sad",
+        "surprise",
+        "fear",
+        "disgust",
+        "angry"
+      ],
+      "train_manifest": {
+        "path": "/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/train.csv",
+        "samples": 12271,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sha256": "703d16cfabbb8ffafef9eb6613ed2e240d1b14239e4356af0e4171bdd2ef3764"
+      },
+      "evaluation_manifest": {
+        "path": "/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/test.csv",
+        "samples": 3068,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sha256": "6ea6a515b7b055ce641c14f8533137e40b3eb799d21f97e2beffd716ee0f0b72"
+      },
+      "evaluation_split": "official_test",
+      "primary_selection": "best_accuracy",
+      "paper_comparison_selection": "best_accuracy",
+      "published_accuracy": 0.9221,
+      "training_configuration": {
+        "implementation": "released-code-compatible",
+        "optimizer": "SAM with Adam base optimizer",
+        "learning_rate": 3.5e-05,
+        "effective_weight_decay": 0.0,
+        "batch_size": 144,
+        "training_epochs": 200,
+        "scheduler": "ExponentialLR",
+        "scheduler_gamma": 0.98,
+        "augmentation": "RandomHorizontalFlip; RandomErasing(scale=(0.02,0.10))"
+      }
+    }
+  },
+  "canonical_results": {
+    "affectnet7": {
+      "primary": {
+        "selection": "best_macro_f1",
+        "accuracy_mean": 0.6698158221204312,
+        "accuracy_sample_std": 0.0004373104012745222,
+        "macro_f1_mean": 0.6684623699890654,
+        "macro_f1_sample_std": 0.0002628927051360317,
+        "balanced_accuracy_mean": 0.6697322991747504,
+        "balanced_accuracy_sample_std": 0.0004330663488793253,
+        "published_accuracy": 0.6749,
+        "accuracy_gap_percentage_points": -0.508417787956883
+      },
+      "paper_comparison": {
+        "selection": "best_accuracy",
+        "accuracy_mean": 0.6698158221204312,
+        "accuracy_sample_std": 0.0004373104012745222,
+        "macro_f1_mean": 0.6684623699890654,
+        "macro_f1_sample_std": 0.0002628927051360317,
+        "balanced_accuracy_mean": 0.6697322991747504,
+        "balanced_accuracy_sample_std": 0.0004330663488793253,
+        "published_accuracy": 0.6749,
+        "accuracy_gap_percentage_points": -0.508417787956883
+      }
+    },
+    "rafdb": {
+      "primary": {
+        "selection": "best_accuracy",
+        "accuracy_mean": 0.9171012603215992,
+        "accuracy_sample_std": 0.0016405550706802873,
+        "macro_f1_mean": 0.8664106034526603,
+        "macro_f1_sample_std": 0.003395642890845918,
+        "balanced_accuracy_mean": 0.8546927925037487,
+        "balanced_accuracy_sample_std": 0.0008340239320180901,
+        "published_accuracy": 0.9221,
+        "accuracy_gap_percentage_points": -0.499873967840081
+      },
+      "paper_comparison": {
+        "selection": "best_accuracy",
+        "accuracy_mean": 0.9171012603215992,
+        "accuracy_sample_std": 0.0016405550706802873,
+        "macro_f1_mean": 0.8664106034526603,
+        "macro_f1_sample_std": 0.003395642890845918,
+        "balanced_accuracy_mean": 0.8546927925037487,
+        "balanced_accuracy_sample_std": 0.0008340239320180901,
+        "published_accuracy": 0.9221,
+        "accuracy_gap_percentage_points": -0.499873967840081
+      }
+    }
+  },
+  "checkpoint_records": {
+    "affectnet7": {
+      "42": {
+        "best_accuracy": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_accuracy.pth",
+          "checkpoint_sha256": "bb206ae34212999e53a21a0d20528f2432bc3bd1f9da83406046520d0d514b60",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/evaluation/best_accuracy/metrics.json",
+          "metrics_sha256": "27fcfbffac8878ec4c434aba2e8479fc54be2e245f6c1db6731ea7b1edbc5817",
+          "selected_epoch": 26
+        },
+        "best_macro_f1": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_macro_f1.pth",
+          "checkpoint_sha256": "155aa2261ea541329a4dafa36f8aee8c911f3536b666eaa1bacdf3222fd58543",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/evaluation/best_macro_f1/metrics.json",
+          "metrics_sha256": "e5c436e673a4b867faca44fe766caec03ebc4bf1eb7dccbee669891036637cc8",
+          "selected_epoch": 26
+        }
+      },
+      "43": {
+        "best_accuracy": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/checkpoints/best_accuracy.pth",
+          "checkpoint_sha256": "87ca99e50ab492073b5d735fd367ed195f5b20d2ebe1a343aa5680b3f9a1758b",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/evaluation/best_accuracy/metrics.json",
+          "metrics_sha256": "9c4245ead3b144e5777fe1a56642a25ad7e0f99a4c7a2c9b34faf4e588147227",
+          "selected_epoch": 17
+        },
+        "best_macro_f1": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/checkpoints/best_macro_f1.pth",
+          "checkpoint_sha256": "df43df8af9aaa8cb2ab5d63f678a39005042a32b9607ebdb4b075b548795f590",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/evaluation/best_macro_f1/metrics.json",
+          "metrics_sha256": "06956d983c9d563ef52eeccc6fffbfeffbdbe9891f7ada08178288493ddc05d9",
+          "selected_epoch": 17
+        }
+      },
+      "44": {
+        "best_accuracy": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/checkpoints/best_accuracy.pth",
+          "checkpoint_sha256": "ca29a2455898bbe5326f20ab5a532862e0535bc162cbcf76d8d33a308837aa79",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/evaluation/best_accuracy/metrics.json",
+          "metrics_sha256": "ae20bc530338332c007e310db524e900945a5851075f232ec34583448b154664",
+          "selected_epoch": 24
+        },
+        "best_macro_f1": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/checkpoints/best_macro_f1.pth",
+          "checkpoint_sha256": "41da710f5a02fa318f0c3087209ebf48a2f0c9fa975371fd7e90bb4fd87ef1f7",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/evaluation/best_macro_f1/metrics.json",
+          "metrics_sha256": "68a5fec3f4c1b61656b2466b94babe7f04b973790d119fbf8c398647ee097ce5",
+          "selected_epoch": 24
+        }
+      }
+    },
+    "rafdb": {
+      "42": {
+        "best_accuracy": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/checkpoints/best_accuracy.pth",
+          "checkpoint_sha256": "385ed31286b182f60bf07218d676f38f05bec3221d3470e96a033556c272ea2a",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/evaluation/best_accuracy/metrics.json",
+          "metrics_sha256": "4d0d75a8e28b530cbd20fdd0cb01244953e31767a21315059af7267fcd5ec7fd",
+          "selected_epoch": 75
+        },
+        "best_macro_f1": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/checkpoints/best_macro_f1.pth",
+          "checkpoint_sha256": "a01da26c1dbac96c6763e704defd667b0c110b9d1df6670c8ff643b4025ccbbe",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/evaluation/best_macro_f1/metrics.json",
+          "metrics_sha256": "0b29f3a3806ed9cc57b510e44d75cd0bba40a97b410e479c6685f072ec07e12c",
+          "selected_epoch": 65
+        }
+      },
+      "43": {
+        "best_accuracy": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/checkpoints/best_accuracy.pth",
+          "checkpoint_sha256": "09832b899f1cee4d937074a4f5f0a11ab3c6773ba6513e929352ab1c273c49a7",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/evaluation/best_accuracy/metrics.json",
+          "metrics_sha256": "eb7976fb230b6006be667449cc1bd5586e9cca79dc8ce8428201042e53c58b2c",
+          "selected_epoch": 174
+        },
+        "best_macro_f1": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/checkpoints/best_macro_f1.pth",
+          "checkpoint_sha256": "244418190a541a5cf4b4d3da5491f37c10fdf6518fc3929cbbc3c74ab4c55dd7",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/evaluation/best_macro_f1/metrics.json",
+          "metrics_sha256": "f15e0cc5d480ae32e100a622e5da5bd286c071b12426a94bdffe071532f92a13",
+          "selected_epoch": 163
+        }
+      },
+      "44": {
+        "best_accuracy": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/checkpoints/best_accuracy.pth",
+          "checkpoint_sha256": "319e5bae67951078176faf304507fb7aa6446dbc961fee7aca6586505ef953c8",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/evaluation/best_accuracy/metrics.json",
+          "metrics_sha256": "af692020b794379551fe5bbc4885af4f873712dbae1e883e387746f40c8970ee",
+          "selected_epoch": 200
+        },
+        "best_macro_f1": {
+          "checkpoint_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/checkpoints/best_macro_f1.pth",
+          "checkpoint_sha256": "749cef224e2b085f39c2c3b59f21c5ae47ca21cdb729e082db4499d080885f16",
+          "metrics_path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/evaluation/best_macro_f1/metrics.json",
+          "metrics_sha256": "9241cbc2a8d0c34457bb172753bc024ee8282cf2cff30bf1330f82d1a0f868b9",
+          "selected_epoch": 193
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "main_affectnet7_locked_full_eval.py": {
+      "original_path": "/home/hifza/POSTER_V2/main_affectnet7_locked_full_eval.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_affectnet7_locked_full_eval.py",
+      "sha256": "9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f"
+    },
+    "main_rafdb_official_code_full_eval.py": {
+      "original_path": "/home/hifza/POSTER_V2/main_rafdb_official_code_full_eval.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_rafdb_official_code_full_eval.py",
+      "sha256": "78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa"
+    },
+    "datasets/affectnet_manifest.py": {
+      "original_path": "/home/hifza/POSTER_V2/datasets/affectnet_manifest.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/datasets/affectnet_manifest.py",
+      "sha256": "5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1"
+    },
+    "datasets/rafdb_manifest.py": {
+      "original_path": "/home/hifza/POSTER_V2/datasets/rafdb_manifest.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/datasets/rafdb_manifest.py",
+      "sha256": "d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e"
+    },
+    "evaluation/fer_metrics.py": {
+      "original_path": "/home/hifza/POSTER_V2/evaluation/fer_metrics.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/evaluation/fer_metrics.py",
+      "sha256": "448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb"
+    },
+    "models/PosterV2_7cls.py": {
+      "original_path": "/home/hifza/POSTER_V2/models/PosterV2_7cls.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/models/PosterV2_7cls.py",
+      "sha256": "68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f"
+    },
+    "models/pretrained_loader.py": {
+      "original_path": "/home/hifza/POSTER_V2/models/pretrained_loader.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/models/pretrained_loader.py",
+      "sha256": "83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7"
+    },
+    "data_preprocessing/sam.py": {
+      "original_path": "/home/hifza/POSTER_V2/data_preprocessing/sam.py",
+      "snapshot_path": "/home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/data_preprocessing/sam.py",
+      "sha256": "cf849c7073558bab305f48eb19a39f92be812e17be78fc2658294121a54f3d3e"
+    }
+  },
+  "pretrained_hashes": {
+    "models/pretrain/ir50.pth": {
+      "path": "/home/hifza/POSTER_V2/models/pretrain/ir50.pth",
+      "sha256": "f696a1d2216439c05dec042b42249a1c835f4a2106b91e14fbf09ed0fbd8acfa"
+    },
+    "models/pretrain/mobilefacenet_model_best.pth.tar": {
+      "path": "/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar",
+      "sha256": "b994af026bfddbafc507a6f1c8737a9896bab20ed2b0cfb6ae90b81736970313"
+    }
+  },
+  "notes": [
+    "AffectNet-7 uses the locked project split of 275,866 training and 3,493 validation images.",
+    "RAF-DB uses the official benchmark split of 12,271 training and 3,068 test images.",
+    "Both baselines use the released-code-compatible SAM with Adam-base optimization path.",
+    "Paper-text Adam-only RAF-DB diagnostics are retained separately and are not the canonical controlled baseline."
+  ]
+}

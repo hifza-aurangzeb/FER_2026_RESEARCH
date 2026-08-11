@@ -1,0 +1,50 @@
+============================================================================================
+LOCAL POSTER V2 CHECKPOINT INVENTORY
+============================================================================================
+Checkpoint files: 6
+
+--------------------------------------------------------------------------------------------
+Path: /home/hifza/POSTER_V2/checkpoint/[06-17]-[19-39]-model.pth
+Size: 227.92 MB
+Load error: AttributeError("Can't get attribute 'RecorderMeter1' on <module '__main__' (built-in)>")
+
+--------------------------------------------------------------------------------------------
+Path: /home/hifza/POSTER_V2/checkpoint/[06-17]-[19-39]-model_best.pth
+Size: 163.51 MB
+Top-level keys: ['state', 'param_groups']
+Epoch: None
+Recorded best accuracy: None
+State tensors: 2
+Key prefixes: ['param_groups', 'state']
+
+--------------------------------------------------------------------------------------------
+Path: /home/hifza/POSTER_V2/checkpoint/[06-21]-[18-01]-model.pth
+Size: 227.92 MB
+Load error: AttributeError("Can't get attribute 'RecorderMeter1' on <module '__main__' (built-in)>")
+
+--------------------------------------------------------------------------------------------
+Path: /home/hifza/POSTER_V2/checkpoint/[06-21]-[18-01]-model_best.pth
+Size: 163.51 MB
+Top-level keys: ['state', 'param_groups']
+Epoch: None
+Recorded best accuracy: None
+State tensors: 2
+Key prefixes: ['param_groups', 'state']
+
+--------------------------------------------------------------------------------------------
+Path: /home/hifza/POSTER_V2/checkpoint/[06-25]-[02-19]-model.pth
+Size: 227.92 MB
+Load error: AttributeError("Can't get attribute 'RecorderMeter1' on <module '__main__' (built-in)>")
+
+--------------------------------------------------------------------------------------------
+Path: /home/hifza/POSTER_V2/checkpoint/[06-25]-[02-19]-model_best.pth
+Size: 163.51 MB
+Top-level keys: ['state', 'param_groups']
+Epoch: None
+Recorded best accuracy: None
+State tensors: 2
+Key prefixes: ['param_groups', 'state']
+
+============================================================================================
+INVENTORY COMPLETED
+============================================================================================
