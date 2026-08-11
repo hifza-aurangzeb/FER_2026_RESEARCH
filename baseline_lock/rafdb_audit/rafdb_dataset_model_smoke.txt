@@ -1,0 +1,34 @@
+========================================================================
+RAF-DB DATASET SUMMARY
+========================================================================
+Class order: ('neutral', 'happy', 'sad', 'surprise', 'fear', 'disgust', 'angry')
+Train samples: 12271
+Test samples: 3068
+Train distribution: {0: 2524, 1: 4772, 2: 1982, 3: 1290, 4: 281, 5: 717, 6: 705}
+Test distribution: {0: 680, 1: 1185, 2: 478, 3: 329, 4: 74, 5: 160, 6: 162}
+
+========================================================================
+BATCH SUMMARY
+========================================================================
+Train image shape: (4, 3, 224, 224)
+Train labels: [1, 1, 1, 1]
+Test image shape: (2, 3, 224, 224)
+Test labels: [2, 3]
+First test path: /home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/sad/test_0001_aligned.jpg
+
+========================================================================
+REAL-IMAGE MODEL FORWARD PASS
+========================================================================
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+Logit shape: (2, 7)
+Finite logits: True
+Predictions: [2, 2]
+Confidence: [0.16797935962677002, 0.16552035510540009]
+
+RAF-DB DATASET AND MODEL SMOKE TEST PASSED

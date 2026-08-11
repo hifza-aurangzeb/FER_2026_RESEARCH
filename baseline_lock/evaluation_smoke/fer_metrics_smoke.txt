@@ -1,0 +1,32 @@
+======================================================================
+RANDOM-PREDICTION METRICS
+======================================================================
+num_samples                 : 100
+accuracy                    : 0.1
+macro_f1                    : 0.09889289048952914
+weighted_f1                 : 0.09875816993464052
+balanced_accuracy           : 0.09999999999999999
+nll                         : 2.4641748996939894
+brier_score                 : 1.0014357313868314
+ece                         : 0.2955413310922081
+adaptive_ece                : 0.29072979718029784
+mean_confidence             : 0.39072979718029793
+mean_entropy                : 1.6014642040777296
+metrics.json                          : FOUND
+predictions.csv                       : FOUND
+per_class_metrics.csv                 : FOUND
+confusion_matrix_raw.csv              : FOUND
+confusion_matrix_normalized.csv       : FOUND
+confusion_matrix_raw.png              : FOUND
+confusion_matrix_normalized.png       : FOUND
+risk_coverage.csv                     : FOUND
+
+======================================================================
+PERFECT-PREDICTION CHECK
+======================================================================
+Accuracy: 1.0
+Macro F1: 1.0
+Balanced accuracy: 1.0
+ECE: 0.0
+
+FER COMPLETE EVALUATION MODULE PASSED

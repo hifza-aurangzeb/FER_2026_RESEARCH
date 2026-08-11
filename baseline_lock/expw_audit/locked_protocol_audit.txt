@@ -1,0 +1,440 @@
+============================================================================================
+EXPW LOCKED PROTOCOL AUDIT
+============================================================================================
+Locked root: /home/hifza/Datasets/FER_locked/ExpW
+Audit root:  /home/hifza/Datasets/DATASET_AUDITS/expw
+
+============================================================================================
+MANIFEST SUMMARY
+============================================================================================
+{
+  "dataset": "ExpW",
+  "protocol_name": "ExpW_LOCKED_v1.0",
+  "created_at": "2026-07-30T01:05:04.653778",
+  "base_path": "/home/hifza/Datasets",
+  "current_locked_path": "FER_locked/ExpW_7class",
+  "current_cleaned_image_store": "ExpwCleaned",
+  "future_formal_locked_path": "FER_locked/ExpW",
+  "note": "The locked ExpW protocol uses symlinks from FER_locked/ExpW_7class to ExpwCleaned. Metadata clean_path values still contain the old project path, so the final manifest records both the original metadata clean_path and the corrected current clean path.",
+  "metadata_join_key": "basename(metadata clean_path) == locked symlink basename",
+  "project_name_to_label": {
+    "neutral": 0,
+    "happy": 1,
+    "sad": 2,
+    "surprise": 3,
+    "fear": 4,
+    "disgust": 5,
+    "angry": 6
+  },
+  "imagefolder_alpha_order_warning": {
+    "angry": 0,
+    "disgust": 1,
+    "fear": 2,
+    "happy": 3,
+    "neutral": 4,
+    "sad": 5,
+    "surprise": 6
+  },
+  "metadata_duplicate_clean_basename_count": 0,
+  "splits": {
+    "train": {
+      "manifest_csv": "DATASET_AUDITS/expw/expw_locked_v1_train_manifest.csv",
+      "sample_count": 64253,
+      "folder_class_counts": {
+        "angry": 2569,
+        "disgust": 2796,
+        "fear": 761,
+        "happy": 21375,
+        "neutral": 24418,
+        "sad": 7391,
+        "surprise": 4943
+      },
+      "project_unified_label_counts": {
+        "0": 24418,
+        "1": 21375,
+        "2": 7391,
+        "3": 4943,
+        "4": 761,
+        "5": 2796,
+        "6": 2569
+      },
+      "validity_counts": {
+        "valid": 64253
+      },
+      "extension_counts": {
+        "png": 64253
+      },
+      "symlink_counts": {
+        "symlink": 64253,
+        "valid_symlink": 64253
+      },
+      "metadata_counts": {
+        "found": 64253
+      },
+      "metadata_original_clean_path_prefix_counts": {
+        "old_cleaned_prefix": 64253
+      },
+      "metadata_current_clean_path_counts": {
+        "exists": 64253
+      },
+      "missing_metadata_count": 0,
+      "label_mismatch_count": 0,
+      "path_mismatch_count": 0,
+      "invalid_count": 0
+    },
+    "test": {
+      "manifest_csv": "DATASET_AUDITS/expw/expw_locked_v1_test_manifest.csv",
+      "sample_count": 9091,
+      "folder_class_counts": {
+        "angry": 364,
+        "disgust": 396,
+        "fear": 108,
+        "happy": 3024,
+        "neutral": 3454,
+        "sad": 1046,
+        "surprise": 699
+      },
+      "project_unified_label_counts": {
+        "0": 3454,
+        "1": 3024,
+        "2": 1046,
+        "3": 699,
+        "4": 108,
+        "5": 396,
+        "6": 364
+      },
+      "validity_counts": {
+        "valid": 9091
+      },
+      "extension_counts": {
+        "png": 9091
+      },
+      "symlink_counts": {
+        "symlink": 9091,
+        "valid_symlink": 9091
+      },
+      "metadata_counts": {
+        "found": 9091
+      },
+      "metadata_original_clean_path_prefix_counts": {
+        "old_cleaned_prefix": 9091
+      },
+      "metadata_current_clean_path_counts": {
+        "exists": 9091
+      },
+      "missing_metadata_count": 0,
+      "label_mismatch_count": 0,
+      "path_mismatch_count": 0,
+      "invalid_count": 0
+    }
+  }
+}
+
+============================================================================================
+locked_train_metadata
+============================================================================================
+Path: /home/hifza/Datasets/FER_locked/ExpW/metadata/expw_train.csv
+Rows: 64253
+Columns:
+  image_name
+  stem
+  face_id
+  key
+  top
+  left
+  right
+  bottom
+  confidence
+  label_id
+  label_name
+  clean_path
+  split
+
+First two rows:
+               image_name                  stem  face_id                     key  top  left  right  bottom  confidence  label_id label_name                                                                    clean_path split
+ shocked_expression_4.jpg  shocked_expression_4        0  shocked_expression_4_0   78   111    245     212     70.8193         0      angry  /home/hifza/datasets_project/Datasets/ExpwCleaned/shocked_expression_4_0.png train
+angry_grandmother_283.jpg angry_grandmother_283        0 angry_grandmother_283_0   34   149    287     172     52.5672         0      angry /home/hifza/datasets_project/Datasets/ExpwCleaned/angry_grandmother_283_0.png train
+
+Detected label column: None
+Detected path column:  None
+
+============================================================================================
+locked_test_metadata
+============================================================================================
+Path: /home/hifza/Datasets/FER_locked/ExpW/metadata/expw_test.csv
+Rows: 9091
+Columns:
+  image_name
+  stem
+  face_id
+  key
+  top
+  left
+  right
+  bottom
+  confidence
+  label_id
+  label_name
+  clean_path
+  split
+
+First two rows:
+         image_name            stem  face_id               key  top  left  right  bottom  confidence  label_id label_name                                                              clean_path split
+   mad_black_90.jpg    mad_black_90        0    mad_black_90_0    0    38    153     115     60.3236         0      angry    /home/hifza/datasets_project/Datasets/ExpwCleaned/mad_black_90_0.png  test
+awe_chinese_400.jpg awe_chinese_400        0 awe_chinese_400_0   56   141    254     169     64.1771         0      angry /home/hifza/datasets_project/Datasets/ExpwCleaned/awe_chinese_400_0.png  test
+
+Detected label column: None
+Detected path column:  None
+
+============================================================================================
+audit_train_manifest
+============================================================================================
+Path: /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_manifest.csv
+Rows: 64253
+Columns:
+  split_id
+  dataset
+  protocol
+  split
+  row_index
+  image_name
+  relative_path
+  absolute_path
+  folder_class_name
+  project_unified_label
+  project_unified_label_name
+  imagefolder_alpha_label
+  is_symlink
+  symlink_target
+  resolved_target_path
+  target_exists
+  metadata_found
+  metadata_file
+  metadata_row_index
+  metadata_image_name
+  metadata_stem
+  metadata_face_id
+  metadata_key
+  metadata_top
+  metadata_left
+  metadata_right
+  metadata_bottom
+  metadata_confidence
+  metadata_label_id
+  metadata_label_name
+  metadata_clean_path_original
+  metadata_clean_path_original_prefix_status
+  metadata_clean_path_current
+  metadata_clean_path_current_exists
+  metadata_split
+  label_consistent_folder_vs_metadata
+  symlink_target_matches_metadata_current_path
+  image_exists
+  image_valid
+  width
+  height
+  mode
+  format
+  file_size
+  extension
+  sha256
+  md5
+  image_error
+
+First two rows:
+           split_id dataset         protocol split  row_index               image_name                        relative_path                                                                    absolute_path folder_class_name  project_unified_label project_unified_label_name  imagefolder_alpha_label  is_symlink                                            symlink_target                                      resolved_target_path  target_exists  metadata_found                                  metadata_file  metadata_row_index    metadata_image_name      metadata_stem  metadata_face_id         metadata_key  metadata_top  metadata_left  metadata_right  metadata_bottom  metadata_confidence  metadata_label_id metadata_label_name                                               metadata_clean_path_original metadata_clean_path_original_prefix_status                               metadata_clean_path_current  metadata_clean_path_current_exists metadata_split  label_consistent_folder_vs_metadata  symlink_target_matches_metadata_current_path  image_exists  image_valid  width  height mode format  file_size extension                                                           sha256                              md5  image_error
+EXPW_TRAIN_00000001    ExpW ExpW_LOCKED_v1.0 train          1    afraid_black_76_0.png    train/angry/afraid_black_76_0.png    /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_black_76_0.png             angry                      6                      angry                        0           1    /home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png    /home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png              1               1 FER_locked/ExpW_7class/metadata/expw_train.csv                1799    afraid_black_76.jpg    afraid_black_76                 0    afraid_black_76_0            55            244             377              188              75.3854                  0               angry    /home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_black_76_0.png                         old_cleaned_prefix    /home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png                                   1          train                                    1                                             1             1            1     48      48  RGB    PNG       5510       png e2f64014d7cf20403d8778342e0063b437fe3d8805b943ee2be2fd13280bcbae 00debca65828fe3a78e9d32cd2151776          NaN
+EXPW_TRAIN_00000002    ExpW ExpW_LOCKED_v1.0 train          2 afraid_manager_398_0.png train/angry/afraid_manager_398_0.png /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_manager_398_0.png             angry                      6                      angry                        0           1 /home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png /home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png              1               1 FER_locked/ExpW_7class/metadata/expw_train.csv                 612 afraid_manager_398.jpg afraid_manager_398                 0 afraid_manager_398_0            18            311             424              131              85.8589                  0               angry /home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_manager_398_0.png                         old_cleaned_prefix /home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png                                   1          train                                    1                                             1             1            1     48      48  RGB    PNG       5461       png a4e67d975a716b64866d22feebcd73822c940ba68f76fe193baf4306b80fbee7 9e540625724ded826bb4279a0883072a          NaN
+
+Detected label column: project_unified_label
+Detected path column:  absolute_path
+
+Label distribution:
+0    24418
+1    21375
+2     7391
+3     4943
+4      761
+5     2796
+6     2569
+Unique labels: [0, 1, 2, 3, 4, 5, 6]
+
+Unified label-name distribution:
+neutral     24418
+happy       21375
+sad          7391
+surprise     4943
+disgust      2796
+angry        2569
+fear          761
+
+Folder-class distribution:
+neutral     24418
+happy       21375
+sad          7391
+surprise     4943
+disgust      2796
+angry        2569
+fear          761
+
+Duplicate path entries: 0
+Existing resolved paths: 0/64253
+Missing examples:
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_black_76_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_manager_398_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_woman_295_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_142_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_144_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_179_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_245_1.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_507_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_531_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_actor_797_2.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_212_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_27_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_281_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_72_2.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_77_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_79_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_82_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_american_936_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_asian_87_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/amazed_black_125_0.png
+
+============================================================================================
+audit_test_manifest
+============================================================================================
+Path: /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_test_manifest.csv
+Rows: 9091
+Columns:
+  split_id
+  dataset
+  protocol
+  split
+  row_index
+  image_name
+  relative_path
+  absolute_path
+  folder_class_name
+  project_unified_label
+  project_unified_label_name
+  imagefolder_alpha_label
+  is_symlink
+  symlink_target
+  resolved_target_path
+  target_exists
+  metadata_found
+  metadata_file
+  metadata_row_index
+  metadata_image_name
+  metadata_stem
+  metadata_face_id
+  metadata_key
+  metadata_top
+  metadata_left
+  metadata_right
+  metadata_bottom
+  metadata_confidence
+  metadata_label_id
+  metadata_label_name
+  metadata_clean_path_original
+  metadata_clean_path_original_prefix_status
+  metadata_clean_path_current
+  metadata_clean_path_current_exists
+  metadata_split
+  label_consistent_folder_vs_metadata
+  symlink_target_matches_metadata_current_path
+  image_exists
+  image_valid
+  width
+  height
+  mode
+  format
+  file_size
+  extension
+  sha256
+  md5
+  image_error
+
+First two rows:
+          split_id dataset         protocol split  row_index             image_name                     relative_path                                                                 absolute_path folder_class_name  project_unified_label project_unified_label_name  imagefolder_alpha_label  is_symlink                                          symlink_target                                    resolved_target_path  target_exists  metadata_found                                 metadata_file  metadata_row_index  metadata_image_name    metadata_stem  metadata_face_id       metadata_key  metadata_top  metadata_left  metadata_right  metadata_bottom  metadata_confidence  metadata_label_id metadata_label_name                                             metadata_clean_path_original metadata_clean_path_original_prefix_status                             metadata_clean_path_current  metadata_clean_path_current_exists metadata_split  label_consistent_folder_vs_metadata  symlink_target_matches_metadata_current_path  image_exists  image_valid  width  height mode format  file_size extension                                                           sha256                              md5  image_error
+EXPW_TEST_00000001    ExpW ExpW_LOCKED_v1.0  test          1   afraid_yang_88_0.png   test/angry/afraid_yang_88_0.png   /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/afraid_yang_88_0.png             angry                      6                      angry                        0           1   /home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png   /home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png              1               1 FER_locked/ExpW_7class/metadata/expw_test.csv                 247   afraid_yang_88.jpg   afraid_yang_88                 0   afraid_yang_88_0            47             79             174              142              85.9480                  0               angry   /home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_yang_88_0.png                         old_cleaned_prefix   /home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png                                   1           test                                    1                                             1             1            1     48      48  RGB    PNG       5379       png 759f766c81d6aef4bc8f211836b8183c665ffe538d9bf81bd69e6b2fcf10a437 75d0c7be121c80e69b6ca78adc6ef78d          NaN
+EXPW_TEST_00000002    ExpW ExpW_LOCKED_v1.0  test          2 amazed_asian_278_0.png test/angry/amazed_asian_278_0.png /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_asian_278_0.png             angry                      6                      angry                        0           1 /home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png /home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png              1               1 FER_locked/ExpW_7class/metadata/expw_test.csv                 235 amazed_asian_278.jpg amazed_asian_278                 0 amazed_asian_278_0            24             72             120               72              59.3789                  0               angry /home/hifza/datasets_project/Datasets/ExpwCleaned/amazed_asian_278_0.png                         old_cleaned_prefix /home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png                                   1           test                                    1                                             1             1            1     48      48  RGB    PNG       5858       png b0c556a5253fb780d3512dac84a5b27bcd65d4fdf5fa3d1b6e60bce37d82ab76 9021733bcbc169835ddc2700f1b498ad          NaN
+
+Detected label column: project_unified_label
+Detected path column:  absolute_path
+
+Label distribution:
+0    3454
+1    3024
+2    1046
+3     699
+4     108
+5     396
+6     364
+Unique labels: [0, 1, 2, 3, 4, 5, 6]
+
+Unified label-name distribution:
+neutral     3454
+happy       3024
+sad         1046
+surprise     699
+disgust      396
+angry        364
+fear         108
+
+Folder-class distribution:
+neutral     3454
+happy       3024
+sad         1046
+surprise     699
+disgust      396
+angry        364
+fear         108
+
+Duplicate path entries: 0
+Existing resolved paths: 0/9091
+Missing examples:
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/afraid_yang_88_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_asian_278_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_chinese_253_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_couple_170_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_european_473_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_european_835_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_father_354_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_father_463_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_father_839_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_girl_332_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_grandmother_55_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_grandmother_920_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_infant_616_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_manager_247_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_manager_252_1.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_president_765_3.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_programmer_779_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_soldier_53_2.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_soldier_885_0.png
+  /home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_student_595_8.png
+
+============================================================================================
+LOCKED DIRECTORY STRUCTURE
+============================================================================================
+directory  metadata
+directory  test
+directory  train
+
+============================================================================================
+IMAGE AND SYMLINK COUNTS
+============================================================================================
+Readable image files: 73344
+Symlinks:             73344
+Broken symlinks:      0
+
+============================================================================================
+EXPECTED PROTOCOL
+============================================================================================
+Train expected: 64253
+Test expected:  9091
+Total expected: 73344
+
+EXPW LOCKED PROTOCOL AUDIT COMPLETED

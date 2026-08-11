@@ -1,0 +1,59 @@
+==============================================================================
+POSTER V2 AFFECTNET-7 LOCKED SEED-42 RESULT AUDIT
+==============================================================================
+
+==============================================================================
+Checkpoint: best_accuracy
+==============================================================================
+Checkpoint path: results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_accuracy.pth
+Selected epoch: 26
+Samples: 3493
+Accuracy:              66.9339%
+Macro F1:              66.8162%
+Weighted F1:           66.8215%
+Balanced accuracy:     66.9261%
+NLL:                   0.905190
+Brier score:           0.453683
+ECE:                   0.026775
+Adaptive ECE:          0.020880
+Mean confidence:       0.677447
+Mean entropy:          0.878133
+
+Per-class results:
+  0 neutral    P= 58.025% R= 65.800% F1= 61.668% N=500
+  1 happy      P= 80.256% R= 87.800% F1= 83.859% N=500
+  2 sad        P= 64.615% R= 67.470% F1= 66.012% N=498
+  3 surprise   P= 62.698% R= 63.454% F1= 63.074% N=498
+  4 fear       P= 68.522% R= 64.000% F1= 66.184% N=500
+  5 disgust    P= 69.321% R= 59.438% F1= 64.000% N=498
+  6 angry      P= 65.510% R= 60.521% F1= 62.917% N=499
+
+==============================================================================
+Checkpoint: best_macro_f1
+==============================================================================
+Checkpoint path: results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_macro_f1.pth
+Selected epoch: 26
+Samples: 3493
+Accuracy:              66.9339%
+Macro F1:              66.8162%
+Weighted F1:           66.8215%
+Balanced accuracy:     66.9261%
+NLL:                   0.905190
+Brier score:           0.453683
+ECE:                   0.026775
+Adaptive ECE:          0.020880
+Mean confidence:       0.677447
+Mean entropy:          0.878133
+
+Per-class results:
+  0 neutral    P= 58.025% R= 65.800% F1= 61.668% N=500
+  1 happy      P= 80.256% R= 87.800% F1= 83.859% N=500
+  2 sad        P= 64.615% R= 67.470% F1= 66.012% N=498
+  3 surprise   P= 62.698% R= 63.454% F1= 63.074% N=498
+  4 fear       P= 68.522% R= 64.000% F1= 66.184% N=500
+  5 disgust    P= 69.321% R= 59.438% F1= 64.000% N=498
+  6 angry      P= 65.510% R= 60.521% F1= 62.917% N=499
+
+==============================================================================
+RESULT AUDIT COMPLETED
+==============================================================================

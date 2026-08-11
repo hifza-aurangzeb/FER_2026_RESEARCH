@@ -1,0 +1,69 @@
+========================================================================================
+FER2013 CANONICAL SOURCE SEARCH
+========================================================================================
+Search root: /home/hifza/Datasets
+
+Candidate metadata files: 8
+  1. /home/hifza/Datasets/DATASET_AUDITS/_logs/duplicate_checksum_verification_rafdb_fer2013.txt (0.00 MB)
+  2. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_duplicate_image_names.json (0.00 MB)
+  3. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_label_maps.json (0.00 MB)
+  4. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_manifest_summary.json (0.00 MB)
+  5. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_test_manifest.csv (1.15 MB)
+  6. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_train_manifest.csv (12.60 MB)
+  7. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_val_manifest.csv (1.15 MB)
+  8. /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_pre_audit_report.json (0.00 MB)
+
+========================================================================================
+CSV HEADER AND SPLIT INSPECTION
+========================================================================================
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_test_manifest.csv
+Columns: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+Preview rows: 5
+Detected split column: split
+Detected label column: None
+Detected pixel column: None
+Rows: 3589
+
+Split distribution:
+test    3589
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_train_manifest.csv
+Columns: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+Preview rows: 5
+Detected split column: split
+Detected label column: None
+Detected pixel column: None
+Rows: 39126
+
+Split distribution:
+train    39126
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_val_manifest.csv
+Columns: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+Preview rows: 5
+Detected split column: split
+Detected label column: None
+Detected pixel column: None
+Rows: 3589
+
+Split distribution:
+val    3589
+
+========================================================================================
+DIRECTORY SEARCH
+========================================================================================
+Candidate directories: 3
+/home/hifza/Datasets/DATASET_AUDITS/fer2013
+/home/hifza/Datasets/FER_RAW/xFER2013
+/home/hifza/Datasets/FER_locked/FER2013
+
+========================================================================================
+FINAL RESULT
+========================================================================================
+No confirmed 35,887-row canonical FER2013 metadata file was found under /home/hifza/Datasets.
+
+FER2013 SOURCE SEARCH COMPLETED

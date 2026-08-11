@@ -1,0 +1,42 @@
+========================================================================================
+FER2013 CANONICAL TEST-SET IDENTITY AUDIT
+========================================================================================
+Downloaded merged test: 7178
+Existing Public+Private: 7178
+
+Hashing downloaded merged test...
+  1,000/7,178
+  2,000/7,178
+  3,000/7,178
+  4,000/7,178
+  5,000/7,178
+  6,000/7,178
+  7,000/7,178
+
+Hashing existing PublicTest + PrivateTest...
+  1,000/7,178
+  2,000/7,178
+  3,000/7,178
+  4,000/7,178
+  5,000/7,178
+  6,000/7,178
+  7,000/7,178
+
+========================================================================================
+IDENTITY RESULTS
+========================================================================================
+Existing PublicTest: 3589
+Existing PrivateTest: 3589
+Downloaded unique class/pixel identities: 7096
+Existing unique class/pixel identities: 7096
+Downloaded-only multiset entries: 0
+Existing-only multiset entries: 0
+Downloaded cross-label pixel conflicts: 4
+Existing cross-label pixel conflicts: 4
+
+========================================================================================
+FINAL DETERMINATION
+========================================================================================
+The downloaded 7,178-image test set is an exact pixel-level multiset match to the existing PublicTest + PrivateTest splits.
+
+FER2013 CANONICAL TEST IDENTITY AUDIT PASSED

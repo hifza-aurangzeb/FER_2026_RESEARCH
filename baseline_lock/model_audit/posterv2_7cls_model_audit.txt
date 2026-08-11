@@ -1,0 +1,165 @@
+======================================================================
+FULL MODEL PARAMETER AUDIT
+======================================================================
+load_weight 19
+Total parameters:     58,316,594 (58.317M)
+Trainable parameters: 57,309,346 (57.309M)
+Frozen parameters:    1,007,248 (1.007M)
+
+Direct component parameter counts:
+face_landback        total=   1,007,248 trainable=           0
+VIT                  total=  17,097,300 trainable=  17,097,300
+ir_back              total=  30,459,584 trainable=  30,459,584
+attn1                total=      18,530 trainable=      18,530
+attn2                total=      52,452 trainable=      52,452
+attn3                total=     198,728 trainable=     198,728
+window1              total=         128 trainable=         128
+window2              total=         256 trainable=         256
+window3              total=         512 trainable=         512
+conv1                total=      36,928 trainable=      36,928
+conv2                total=     147,584 trainable=     147,584
+conv3                total=     590,080 trainable=     590,080
+ffn1                 total=      33,344 trainable=      33,344
+ffn2                 total=     132,224 trainable=     132,224
+ffn3                 total=     526,592 trainable=     526,592
+last_face_conv       total=   1,179,904 trainable=   1,179,904
+embed_q              total=   5,752,320 trainable=   5,752,320
+embed_k              total=     885,504 trainable=     885,504
+embed_v              total=     197,376 trainable=     197,376
+
+======================================================================
+IR50 CHECKPOINT AUDIT
+======================================================================
+Checkpoint type: <class 'collections.OrderedDict'>
+Top-level keys: ['input_layer.0.weight', 'input_layer.1.weight', 'input_layer.1.bias', 'input_layer.1.running_mean', 'input_layer.1.running_var', 'input_layer.1.num_batches_tracked', 'input_layer.2.weight', 'output_layer.0.weight', 'output_layer.0.bias', 'output_layer.0.running_mean', 'output_layer.0.running_var', 'output_layer.0.num_batches_tracked', 'output_layer.3.weight', 'output_layer.3.bias', 'output_layer.4.weight', 'output_layer.4.bias', 'output_layer.4.running_mean', 'output_layer.4.running_var', 'output_layer.4.num_batches_tracked', 'body.0.res_layer.0.weight']
+Checkpoint tensors:       349
+IR50 model tensors:       304
+Matched tensors:          19
+Shape mismatches:         0
+Checkpoint-only tensors:  330
+Missing model tensors:    285
+Matched parameter coverage: 12,851,715/30,479,343 (42.17%)
+
+First 30 checkpoint keys:
+  input_layer.0.weight (64, 3, 3, 3)
+  input_layer.1.weight (64,)
+  input_layer.1.bias (64,)
+  input_layer.1.running_mean (64,)
+  input_layer.1.running_var (64,)
+  input_layer.1.num_batches_tracked ()
+  input_layer.2.weight (64,)
+  output_layer.0.weight (512,)
+  output_layer.0.bias (512,)
+  output_layer.0.running_mean (512,)
+  output_layer.0.running_var (512,)
+  output_layer.0.num_batches_tracked ()
+  output_layer.3.weight (512, 25088)
+  output_layer.3.bias (512,)
+  output_layer.4.weight (512,)
+  output_layer.4.bias (512,)
+  output_layer.4.running_mean (512,)
+  output_layer.4.running_var (512,)
+  output_layer.4.num_batches_tracked ()
+  body.0.res_layer.0.weight (64,)
+  body.0.res_layer.0.bias (64,)
+  body.0.res_layer.0.running_mean (64,)
+  body.0.res_layer.0.running_var (64,)
+  body.0.res_layer.0.num_batches_tracked ()
+  body.0.res_layer.1.weight (64, 64, 3, 3)
+  body.0.res_layer.2.weight (64,)
+  body.0.res_layer.3.weight (64, 64, 3, 3)
+  body.0.res_layer.4.weight (64,)
+  body.0.res_layer.4.bias (64,)
+  body.0.res_layer.4.running_mean (64,)
+
+Matched keys:
+  input_layer.0.weight (64, 3, 3, 3)
+  input_layer.1.weight (64,)
+  input_layer.1.bias (64,)
+  input_layer.1.running_mean (64,)
+  input_layer.1.running_var (64,)
+  input_layer.1.num_batches_tracked ()
+  input_layer.2.weight (64,)
+  output_layer.0.weight (512,)
+  output_layer.0.bias (512,)
+  output_layer.0.running_mean (512,)
+  output_layer.0.running_var (512,)
+  output_layer.0.num_batches_tracked ()
+  output_layer.3.weight (512, 25088)
+  output_layer.3.bias (512,)
+  output_layer.4.weight (512,)
+  output_layer.4.bias (512,)
+  output_layer.4.running_mean (512,)
+  output_layer.4.running_var (512,)
+  output_layer.4.num_batches_tracked ()
+
+First 30 missing model keys:
+  body1.0.res_layer.0.weight (64,)
+  body1.0.res_layer.0.bias (64,)
+  body1.0.res_layer.0.running_mean (64,)
+  body1.0.res_layer.0.running_var (64,)
+  body1.0.res_layer.0.num_batches_tracked ()
+  body1.0.res_layer.1.weight (64, 64, 3, 3)
+  body1.0.res_layer.2.weight (64,)
+  body1.0.res_layer.3.weight (64, 64, 3, 3)
+  body1.0.res_layer.4.weight (64,)
+  body1.0.res_layer.4.bias (64,)
+  body1.0.res_layer.4.running_mean (64,)
+  body1.0.res_layer.4.running_var (64,)
+  body1.0.res_layer.4.num_batches_tracked ()
+  body1.1.res_layer.0.weight (64,)
+  body1.1.res_layer.0.bias (64,)
+  body1.1.res_layer.0.running_mean (64,)
+  body1.1.res_layer.0.running_var (64,)
+  body1.1.res_layer.0.num_batches_tracked ()
+  body1.1.res_layer.1.weight (64, 64, 3, 3)
+  body1.1.res_layer.2.weight (64,)
+  body1.1.res_layer.3.weight (64, 64, 3, 3)
+  body1.1.res_layer.4.weight (64,)
+  body1.1.res_layer.4.bias (64,)
+  body1.1.res_layer.4.running_mean (64,)
+  body1.1.res_layer.4.running_var (64,)
+  body1.1.res_layer.4.num_batches_tracked ()
+  body1.2.res_layer.0.weight (64,)
+  body1.2.res_layer.0.bias (64,)
+  body1.2.res_layer.0.running_mean (64,)
+  body1.2.res_layer.0.running_var (64,)
+
+First 30 checkpoint-only keys:
+  body.0.res_layer.0.weight (64,)
+  body.0.res_layer.0.bias (64,)
+  body.0.res_layer.0.running_mean (64,)
+  body.0.res_layer.0.running_var (64,)
+  body.0.res_layer.0.num_batches_tracked ()
+  body.0.res_layer.1.weight (64, 64, 3, 3)
+  body.0.res_layer.2.weight (64,)
+  body.0.res_layer.3.weight (64, 64, 3, 3)
+  body.0.res_layer.4.weight (64,)
+  body.0.res_layer.4.bias (64,)
+  body.0.res_layer.4.running_mean (64,)
+  body.0.res_layer.4.running_var (64,)
+  body.0.res_layer.4.num_batches_tracked ()
+  body.1.res_layer.0.weight (64,)
+  body.1.res_layer.0.bias (64,)
+  body.1.res_layer.0.running_mean (64,)
+  body.1.res_layer.0.running_var (64,)
+  body.1.res_layer.0.num_batches_tracked ()
+  body.1.res_layer.1.weight (64, 64, 3, 3)
+  body.1.res_layer.2.weight (64,)
+  body.1.res_layer.3.weight (64, 64, 3, 3)
+  body.1.res_layer.4.weight (64,)
+  body.1.res_layer.4.bias (64,)
+  body.1.res_layer.4.running_mean (64,)
+  body.1.res_layer.4.running_var (64,)
+  body.1.res_layer.4.num_batches_tracked ()
+  body.2.res_layer.0.weight (64,)
+  body.2.res_layer.0.bias (64,)
+  body.2.res_layer.0.running_mean (64,)
+  body.2.res_layer.0.running_var (64,)
+
+Checkpoint key prefixes:
+  input_layer: 7
+  output_layer: 12
+  body: 330
+
+MODEL AUDIT COMPLETED

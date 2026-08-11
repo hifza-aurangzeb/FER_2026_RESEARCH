@@ -1,0 +1,43 @@
+========================================================================
+POSTER V2 RAF-DB LOCKED BENCHMARK
+========================================================================
+Device: cuda
+GPU: NVIDIA GeForce RTX 4090
+Seed: 42
+Output: /home/hifza/POSTER_V2/results/smoke_posterv2_rafdb
+Train samples: 12271
+Test samples: 3068
+Class order: ('neutral', 'happy', 'sad', 'surprise', 'fear', 'disgust', 'angry')
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+/home/hifza/miniconda3/envs/posterv2/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Total parameters: 58,316,594
+Trainable parameters: 57,309,346
+
+========================================================================
+Epoch 1/1
+Learning rate: 3.5e-05
+Epoch 001 Batch 00000/03068 Loss 1.78101 Accuracy 75.000%
+Epoch 001 Batch 00001/03068 Loss 1.78029 Accuracy 50.000%
+Train loss: 1.78029
+Train accuracy: 50.000%
+Test loss: 1.88058
+Test accuracy: 12.500%
+Test Macro F1: 3.175%
+Test balanced accuracy: 25.000%
+Test ECE: 0.25313
+Best accuracy: 12.500%
+Best Macro F1: 3.175%
+No accuracy improvement: 0/1
+
+Running final full evaluations...
+Best-accuracy checkpoint: 12.500%
+Best-Macro-F1 checkpoint: 3.175%
+
+POSTER V2 AFFECTNET-7 RUN COMPLETED

@@ -1,0 +1,42 @@
+============================================================================
+FER2013 CANONICAL DATASET SUMMARY
+============================================================================
+Class order: ('neutral', 'happy', 'sad', 'surprise', 'fear', 'disgust', 'angry')
+Train samples: 28709
+Val samples:   3589
+Test samples:  3589
+Train distribution: {0: 4965, 1: 7215, 2: 4830, 3: 3171, 4: 4097, 5: 436, 6: 3995}
+Val distribution: {0: 607, 1: 895, 2: 653, 3: 415, 4: 496, 5: 56, 6: 467}
+Test distribution: {0: 626, 1: 879, 2: 594, 3: 416, 4: 528, 5: 55, 6: 491}
+
+============================================================================
+BATCH SUMMARY
+============================================================================
+Train image shape: (4, 3, 224, 224)
+Train labels: [6, 4, 0, 0]
+Val image shape: (2, 3, 224, 224)
+Val labels: [0, 0]
+Val original split: ['PublicTest', 'PublicTest']
+Test image shape: (2, 3, 224, 224)
+Test labels: [0, 0]
+Test original split: ['PrivateTest', 'PrivateTest']
+First train path: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/angry/Training_38797120.jpg
+First val path: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/neutral/PublicTest_10014592.jpg
+First test path: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/neutral/PrivateTest_10086748.jpg
+
+============================================================================
+REAL FER2013 MODEL FORWARD PASS
+============================================================================
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+Logit shape: (2, 7)
+Finite logits: True
+Predictions: [5, 5]
+Confidence: [0.18283647298812866, 0.17635104060173035]
+
+FER2013 DATASET AND MODEL SMOKE TEST PASSED

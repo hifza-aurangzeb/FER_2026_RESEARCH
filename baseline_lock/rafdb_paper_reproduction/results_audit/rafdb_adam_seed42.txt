@@ -1,0 +1,37 @@
+============================================================================
+Selection: best_accuracy
+Epoch: 119
+Accuracy:          90.3520%
+Macro F1:          84.0584%
+Balanced accuracy: 83.0321%
+Weighted F1:       90.2723%
+ECE:               0.077960
+NLL:               0.547880
+
+Per-class recall:
+  neutral   : 92.353%
+  happy     : 95.105%
+  sad       : 88.494%
+  surprise  : 92.401%
+  fear      : 60.811%
+  disgust   : 66.875%
+  angry     : 85.185%
+============================================================================
+Selection: best_macro_f1
+Epoch: 177
+Accuracy:          90.1565%
+Macro F1:          84.6040%
+Balanced accuracy: 83.2089%
+Weighted F1:       90.0818%
+ECE:               0.080490
+NLL:               0.538084
+
+Per-class recall:
+  neutral   : 89.853%
+  happy     : 96.034%
+  sad       : 89.331%
+  surprise  : 90.274%
+  fear      : 64.865%
+  disgust   : 70.625%
+  angry     : 81.481%
+============================================================================

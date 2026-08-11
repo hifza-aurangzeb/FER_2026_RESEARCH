@@ -1,0 +1,375 @@
+========================================================================================
+FER2013 / xFER2013 ORIGIN AUDIT
+========================================================================================
+
+========================================================================================
+EXISTING AUDIT METADATA
+========================================================================================
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_pre_audit_report.json
+{
+  "dataset": "FER2013",
+  "current_locked_path": "FER_locked/xFER2013",
+  "future_formal_path": "FER_locked/FER2013",
+  "total_images": 46304,
+  "extension_counts": {
+    "jpg": 7178,
+    "png": 39126
+  },
+  "split_class_counts": {
+    "test/angry": 467,
+    "test/disgust": 56,
+    "test/fear": 496,
+    "test/happy": 895,
+    "test/neutral": 607,
+    "test/sad": 653,
+    "test/surprise": 415,
+    "train/angry": 5364,
+    "train/disgust": 946,
+    "train/fear": 5576,
+    "train/happy": 9621,
+    "train/neutral": 6677,
+    "train/sad": 6575,
+    "train/surprise": 4367,
+    "val/angry": 491,
+    "val/disgust": 55,
+    "val/fear": 528,
+    "val/happy": 879,
+    "val/neutral": 626,
+    "val/sad": 594,
+    "val/surprise": 416
+  },
+  "split_counts": {
+    "test": 3589,
+    "train": 39126,
+    "val": 3589
+  },
+  "class_counts_total": {
+    "angry": 6322,
+    "disgust": 1057,
+    "fear": 6600,
+    "happy": 11395,
+    "neutral": 7910,
+    "sad": 7822,
+    "surprise": 5198
+  },
+  "duplicate_image_names_count": 0
+}
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_manifest_summary.json
+{
+  "dataset": "FER2013",
+  "protocol_name": "FER2013_LOCKED_v1.0",
+  "created_at": "2026-07-30T00:42:46.408211",
+  "base_path": "/home/hifza/Datasets",
+  "current_locked_path": "FER_locked/xFER2013",
+  "future_formal_path": "FER_locked/FER2013",
+  "note": "This project version contains 46,304 images and is treated as a project-specific locked image-folder protocol. It must not be assumed to be the classic 35,887-image FER2013 setup unless its generation source is later verified.",
+  "project_name_to_label": {
+    "neutral": 0,
+    "happy": 1,
+    "sad": 2,
+    "surprise": 3,
+    "fear": 4,
+    "disgust": 5,
+    "angry": 6
+  },
+  "imagefolder_alpha_order_warning": {
+    "angry": 0,
+    "disgust": 1,
+    "fear": 2,
+    "happy": 3,
+    "neutral": 4,
+    "sad": 5,
+    "surprise": 6
+  },
+  "splits": {
+    "train": {
+      "manifest_csv": "DATASET_AUDITS/fer2013/fer2013_locked_v1_train_manifest.csv",
+      "sample_count": 39126,
+      "folder_class_counts": {
+        "angry": 5364,
+        "disgust": 946,
+        "fear": 5576,
+        "happy": 9621,
+        "neutral": 6677,
+        "sad": 6575,
+        "surprise": 4367
+      },
+      "project_unified_label_counts": {
+        "0": 6677,
+        "1": 9621,
+        "2": 6575,
+        "3": 4367,
+        "4": 5576,
+        "5": 946,
+        "6": 5364
+      },
+      "validity_counts": {
+        "valid": 39126
+      },
+      "extension_counts": {
+        "png": 39126
+      },
+      "invalid_count": 0,
+      "invalid_file": "DATASET_AUDITS/fer2013/fer2013_locked_v1_train_invalid_images.tsv"
+    },
+    "val": {
+      "manifest_csv": "DATASET_AUDITS/fer2013/fer2013_locked_v1_val_manifest.csv",
+      "sample_count": 3589,
+      "folder_class_counts": {
+        "angry": 491,
+        "disgust": 55,
+        "fear": 528,
+        "happy": 879,
+        "neutral": 626,
+        "sad": 594,
+        "surprise": 416
+      },
+      "project_unified_label_counts": {
+        "0": 626,
+        "1": 879,
+        "2": 594,
+        "3": 416,
+        "4": 528,
+        "5": 55,
+        "6": 491
+      },
+      "validity_counts": {
+        "valid": 3589
+      },
+      "extension_counts": {
+        "jpg": 3589
+      },
+      "invalid_count": 0,
+      "invalid_file": "DATASET_AUDITS/fer2013/fer2013_locked_v1_val_invalid_images.tsv"
+    },
+    "test": {
+      "manifest_csv": "DATASET_AUDITS/fer2013/fer2013_locked_v1_test_manifest.csv",
+      "sample_count": 3589,
+      "folder_class_counts": {
+        "angry": 467,
+        "disgust": 56,
+        "fear": 496,
+        "happy": 895,
+        "neutral": 607,
+        "sad": 653,
+        "surprise": 415
+      },
+      "project_unified_label_counts": {
+        "0": 607,
+        "1": 895,
+        "2": 653,
+        "3": 415,
+        "4": 496,
+        "5": 56,
+        "6": 467
+      },
+      "validity_counts": {
+        "valid": 3589
+      },
+      "extension_counts": {
+        "jpg": 3589
+      },
+      "invalid_count": 0,
+      "invalid_file": "DATASET_AUDITS/fer2013/fer2013_locked_v1_test_invalid_images.tsv"
+    }
+  }
+}
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_label_maps.json
+{
+  "project_name_to_label_affectnet_order": {
+    "neutral": 0,
+    "happy": 1,
+    "sad": 2,
+    "surprise": 3,
+    "fear": 4,
+    "disgust": 5,
+    "angry": 6
+  },
+  "imagefolder_alpha_order_do_not_use_for_paper": {
+    "angry": 0,
+    "disgust": 1,
+    "fear": 2,
+    "happy": 3,
+    "neutral": 4,
+    "sad": 5,
+    "surprise": 6
+  }
+}
+
+----------------------------------------------------------------------------------------
+File: /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_duplicate_image_names.json
+{}
+
+========================================================================================
+RAW xFER2013 INVENTORY
+========================================================================================
+Root: /home/hifza/Datasets/FER_RAW/xFER2013
+Images: 46304
+
+Top-level distribution:
+  test                :   3,589
+  train               :  39,126
+  val                 :   3,589
+
+Split/class distribution:
+  test            angry          :     467
+  test            disgust        :      56
+  test            fear           :     496
+  test            happy          :     895
+  test            neutral        :     607
+  test            sad            :     653
+  test            surprise       :     415
+  train           angry          :   5,364
+  train           disgust        :     946
+  train           fear           :   5,576
+  train           happy          :   9,621
+  train           neutral        :   6,677
+  train           sad            :   6,575
+  train           surprise       :   4,367
+  val             angry          :     491
+  val             disgust        :      55
+  val             fear           :     528
+  val             happy          :     879
+  val             neutral        :     626
+  val             sad            :     594
+  val             surprise       :     416
+
+Filename examples:
+  test/angry/PublicTest_10116449.jpg
+  test/angry/PublicTest_10813312.jpg
+  test/angry/PublicTest_11521746.jpg
+  test/angry/PublicTest_11832974.jpg
+  test/angry/PublicTest_12296139.jpg
+  test/angry/PublicTest_12326319.jpg
+  test/angry/PublicTest_12693575.jpg
+  test/angry/PublicTest_12700974.jpg
+  test/angry/PublicTest_12751829.jpg
+  test/angry/PublicTest_12871755.jpg
+  test/angry/PublicTest_12919755.jpg
+  test/angry/PublicTest_1355981.jpg
+  test/angry/PublicTest_13591263.jpg
+  test/angry/PublicTest_1373732.jpg
+  test/angry/PublicTest_13953782.jpg
+  test/angry/PublicTest_14075653.jpg
+  test/angry/PublicTest_1419488.jpg
+  test/angry/PublicTest_14387765.jpg
+  test/angry/PublicTest_14388186.jpg
+  test/angry/PublicTest_14561390.jpg
+  test/angry/PublicTest_1460129.jpg
+  test/angry/PublicTest_1463394.jpg
+  test/angry/PublicTest_14798104.jpg
+  test/angry/PublicTest_15140838.jpg
+  test/angry/PublicTest_15411158.jpg
+  test/angry/PublicTest_16131911.jpg
+  test/angry/PublicTest_16745237.jpg
+  test/angry/PublicTest_16770619.jpg
+  test/angry/PublicTest_17017376.jpg
+  test/angry/PublicTest_17026620.jpg
+  test/angry/PublicTest_17116818.jpg
+  test/angry/PublicTest_17320024.jpg
+  test/angry/PublicTest_17410266.jpg
+  test/angry/PublicTest_17487264.jpg
+  test/angry/PublicTest_17560953.jpg
+  test/angry/PublicTest_17598880.jpg
+  test/angry/PublicTest_17614009.jpg
+  test/angry/PublicTest_17954875.jpg
+  test/angry/PublicTest_17986076.jpg
+  test/angry/PublicTest_18058366.jpg
+
+========================================================================================
+LOCKED-FILE STORAGE TYPE
+========================================================================================
+Locked images: 46304
+Symlinks:      0
+Regular files: 46304
+
+Resolved examples:
+  test/angry/PublicTest_10116449.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_10116449.jpg
+  test/angry/PublicTest_10813312.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_10813312.jpg
+  test/angry/PublicTest_11521746.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_11521746.jpg
+  test/angry/PublicTest_11832974.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_11832974.jpg
+  test/angry/PublicTest_12296139.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12296139.jpg
+  test/angry/PublicTest_12326319.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12326319.jpg
+  test/angry/PublicTest_12693575.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12693575.jpg
+  test/angry/PublicTest_12700974.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12700974.jpg
+  test/angry/PublicTest_12751829.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12751829.jpg
+  test/angry/PublicTest_12871755.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12871755.jpg
+  test/angry/PublicTest_12919755.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_12919755.jpg
+  test/angry/PublicTest_1355981.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_1355981.jpg
+  test/angry/PublicTest_13591263.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_13591263.jpg
+  test/angry/PublicTest_1373732.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_1373732.jpg
+  test/angry/PublicTest_13953782.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_13953782.jpg
+  test/angry/PublicTest_14075653.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_14075653.jpg
+  test/angry/PublicTest_1419488.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_1419488.jpg
+  test/angry/PublicTest_14387765.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_14387765.jpg
+  test/angry/PublicTest_14388186.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_14388186.jpg
+  test/angry/PublicTest_14561390.jpg
+    symlink=False
+    resolves_to=/home/hifza/Datasets/FER_locked/FER2013/test/angry/PublicTest_14561390.jpg
+
+========================================================================================
+RAW/LOCKED BASENAME COMPARISON
+========================================================================================
+Raw unique basenames:    46304
+Locked unique basenames: 46304
+Shared basenames:        46304
+Raw only:                0
+Locked only:             0
+
+Raw-only examples:
+
+Locked-only examples:
+
+========================================================================================
+FINAL ORIGIN SUMMARY
+========================================================================================
+Raw xFER2013 images:    46304
+Locked FER2013 images: 46304
+
+The locked FER2013 directory appears to be a locked copy of the 46,304-image xFER2013 dataset.
+
+XFER2013 ORIGIN AUDIT COMPLETED

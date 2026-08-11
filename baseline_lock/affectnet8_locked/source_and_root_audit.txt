@@ -1,0 +1,236 @@
+========================================================================
+AFFECTNET-8 IMAGE ROOT RESOLUTION
+========================================================================
+First training relative path:
+  689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg
+First validation relative path:
+  459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg
+
+Training-image matches:
+/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg
+
+Validation-image matches:
+/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg
+
+========================================================================
+SUCCESSFUL AFFECTNET-7 TRAINING SOURCES
+========================================================================
+./baseline_lock/lock_posterv2_affectnet7_rafdb.py
+./baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_affectnet7_locked_full_eval.py
+./baseline_lock/source_snapshot/final/main_affectnet7_locked_full_eval.py
+./main_affectnet7_locked_full_eval.py
+./msc/clean_locked_csvs.py
+
+Files referencing the completed AffectNet-7 run name:
+./baseline_lock/lock_posterv2_affectnet7_rafdb.py
+./launch_posterv2_affectnet7_seed42.sh
+./launch_posterv2_affectnet7_seed.sh
+
+========================================================================
+AFFECTNET-8 MODEL AUDIT
+========================================================================
+5:from .ir50 import Backbone
+6:from .pretrained_loader import load_ir50_pretrained
+75:                 num_heads,
+85:            num_heads: number of attention head.
+96:        self.num_heads = num_heads
+97:        head_dim = torch.div(dim, num_heads)
+98:        self.scale = qk_scale or head_dim ** -0.5
+100:            torch.zeros((2 * window_size[0] - 1) * (2 * window_size[1] - 1), num_heads))
+112:        self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+114:        self.proj = nn.Linear(dim, dim)
+124:        head_dim = int(torch.div(C, self.num_heads).item())
+126:        kv = self.qkv(x).reshape(B_, N, 2, self.num_heads, head_dim).permute(2, 0, 3, 1, 4)
+129:        q = q_global.reshape(B_, self.num_heads, N, head_dim)
+156:def _to_query(x, N, num_heads, dim_head):
+158:    x = x.reshape(B, 1, N, num_heads, dim_head).permute(0, 1, 3, 2, 4)
+184:        self.fc1 = nn.Linear(in_features, hidden_features)
+186:        self.fc2 = nn.Linear(hidden_features, out_features)
+237:    def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+241:        self.num_heads = num_heads
+242:        self.dim_head = []
+243:        for num_head, dim in zip(num_heads, dims):
+244:            self.dim_head.append(int(torch.div(dim, num_head).item()))
+245:        self.num_classes = num_classes
+256:        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim, num_classes=num_classes)
+259:        ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+261:        self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+263:        self.attn1 = WindowAttentionGlobal(dim=dims[0], num_heads=num_heads[0], window_size=window_size[0])
+264:        self.attn2 = WindowAttentionGlobal(dim=dims[1], num_heads=num_heads[1], window_size=window_size[1])
+265:        self.attn3 = WindowAttentionGlobal(dim=dims[2], num_heads=num_heads[2], window_size=window_size[2])
+291:        q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+292:                     _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+293:                     _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+
+========================================================================
+AFFECTNET-7 MODEL AUDIT
+========================================================================
+5:from .ir50 import Backbone
+6:from .pretrained_loader import load_ir50_pretrained
+76:                 num_heads,
+86:            num_heads: number of attention head.
+97:        self.num_heads = num_heads
+98:        head_dim = torch.div(dim, num_heads)
+99:        self.scale = qk_scale or head_dim ** -0.5
+101:            torch.zeros((2 * window_size[0] - 1) * (2 * window_size[1] - 1), num_heads))
+113:        self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+115:        self.proj = nn.Linear(dim, dim)
+125:        head_dim = int(torch.div(C, self.num_heads).item())
+127:        kv = self.qkv(x).reshape(B_, N, 2, self.num_heads, head_dim).permute(2, 0, 3, 1, 4)
+130:        q = q_global.reshape(B_, self.num_heads, N, head_dim)
+157:def _to_query(x, N, num_heads, dim_head):
+159:    x = x.reshape(B, 1, N, num_heads, dim_head).permute(0, 1, 3, 2, 4)
+185:        self.fc1 = nn.Linear(in_features, hidden_features)
+187:        self.fc2 = nn.Linear(hidden_features, out_features)
+239:    def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+243:        self.num_heads = num_heads
+244:        self.dim_head = []
+245:        for num_head, dim in zip(num_heads, dims):
+246:            self.dim_head.append(int(torch.div(dim, num_head).item()))
+247:        self.num_classes = num_classes
+261:        ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+263:        self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+265:        self.attn1 = WindowAttentionGlobal(dim=dims[0], num_heads=num_heads[0], window_size=window_size[0])
+266:        self.attn2 = WindowAttentionGlobal(dim=dims[1], num_heads=num_heads[1], window_size=window_size[1])
+267:        self.attn3 = WindowAttentionGlobal(dim=dims[2], num_heads=num_heads[2], window_size=window_size[2])
+293:        q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+294:                     _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+295:                     _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+
+========================================================================
+OFFICIAL MAIN_8 SETTINGS
+========================================================================
+10:from data_preprocessing.sam import SAM
+17:import torchvision.datasets as datasets
+23:from models.PosterV2_8cls import *
+35:parser.add_argument('--epochs', default=200, type=int, metavar='N', help='number of total epochs to run')
+36:parser.add_argument('--start-epoch', default=0, type=int, metavar='N', help='manual epoch number (useful on restarts)')
+37:parser.add_argument('-b', '--batch-size', default=144, type=int, metavar='N')
+40:parser.add_argument('--lr', '--learning-rate', default=1e-6, type=float, metavar='LR', dest='lr')
+42:parser.add_argument('--wd', '--weight-decay', default=1e-4, type=float, metavar='W', dest='weight_decay')
+45:parser.add_argument('-e', '--evaluate', default=None, type=str, help='evaluate model on test set')
+57:    model = pyramid_trans_expr2(img_size=224, num_classes=8)
+64:        base_optimizer = torch.optim.AdamW
+66:        base_optimizer = torch.optim.Adam
+72:    optimizer = SAM(model.parameters(), base_optimizer, lr=args.lr, rho=0.05, adaptive=False,)
+73:    scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.98)
+74:    recorder = RecorderMeter(args.epochs)
+75:    recorder1 = RecorderMeter1(args.epochs)
+82:            args.start_epoch = checkpoint['epoch']
+89:            print("=> loaded checkpoint '{}' (epoch {})".format(args.resume, checkpoint['epoch']))
+95:    traindir = os.path.join(args.data, 'train')
+97:    valdir = os.path.join(args.data, 'test')
+99:    if args.evaluate is None:
+101:        train_dataset = datasets.ImageFolder(traindir,
+103:                                                                 transforms.RandomHorizontalFlip(),
+107:                                                                 transforms.RandomErasing(p=1, scale=(0.05, 0.05))]))
+109:        train_loader = torch.utils.data.DataLoader(train_dataset,
+110:                                                   batch_size=args.batch_size,
+115:        train_loader = torch.utils.data.DataLoader(train_dataset,
+116:                                                   sampler=ImbalancedDatasetSampler(train_dataset),
+117:                                                   batch_size=args.batch_size,
+122:    test_dataset = datasets.ImageFolder(valdir,
+129:    val_loader = torch.utils.data.DataLoader(test_dataset,
+130:                                             batch_size=args.batch_size,
+135:    if args.evaluate is not None:
+136:        if os.path.isfile(args.evaluate):
+137:            print("=> loading checkpoint '{}'".format(args.evaluate))
+138:            checkpoint = torch.load(args.evaluate)
+143:            print("=> loaded checkpoint '{}' (epoch {})".format(args.evaluate, checkpoint['epoch']))
+145:            print("=> no checkpoint found at '{}'".format(args.evaluate))
+146:        validate(val_loader, model, criterion, args)
+149:    for epoch in range(args.start_epoch, args.epochs):
+151:        current_learning_rate = optimizer.state_dict()['param_groups'][0]['lr']
+157:        # train for one epoch
+158:        train_acc, train_los = train(train_loader, model, criterion, optimizer, epoch, args)
+160:        # evaluate on validation set
+161:        val_acc, val_los, output, target = validate(val_loader, model, criterion, args)
+165:        recorder.update(epoch, train_los, train_acc, val_los, val_acc)
+171:        is_best = val_acc > best_acc
+172:        best_acc = max(val_acc, best_acc)
+179:        save_checkpoint({'epoch': epoch + 1,
+186:def train(train_loader, model, criterion, optimizer, epoch, args):
+189:    progress = ProgressMeter(len(train_loader),
+191:                             prefix="Epoch: [{}]".format(epoch))
+193:    model.train()
+195:    for i, (images, target) in enumerate(train_loader):
+238:def validate(val_loader, model, criterion, args):
+241:    progress = ProgressMeter(len(val_loader),
+245:    # switch to evaluate mode
+246:    model.eval()
+256:        for i, (images, target) in enumerate(val_loader):
+268:            # """Computes the accuracy over the k top predictions for the specified values of k"""
+307:class AverageMeter(object):
+308:    """Computes and stores the average and current value"""
+316:        self.val = 0
+321:    def update(self, val, n=1):
+322:        self.val = val
+323:        self.sum += val * n
+328:        fmtstr = '{name} {val' + self.fmt + '} ({avg' + self.fmt + '})'
+332:class ProgressMeter(object):
+333:    def __init__(self, num_batches, meters, prefix=""):
+334:        self.batch_fmtstr = self._get_batch_fmtstr(num_batches)
+338:    def display(self, batch):
+339:        entries = [self.prefix + self.batch_fmtstr.format(batch)]
+347:    def _get_batch_fmtstr(self, num_batches):
+348:        num_digits = len(str(num_batches // 1))
+350:        return '[' + fmt + '/' + fmt.format(num_batches) + ']'
+354:    """Computes the accuracy over the k top predictions for the specified values of k"""
+357:        batch_size = target.size(0)
+364:            res.append(correct_k.mul_(100.0 / batch_size))
+371:class RecorderMeter1(object):
+372:    """Computes and stores the minimum loss value and its epoch index"""
+374:    def __init__(self, total_epoch):
+375:        self.reset(total_epoch)
+377:    def reset(self, total_epoch):
+378:        self.total_epoch = total_epoch
+379:        self.current_epoch = 0
+380:        self.epoch_losses = np.zeros((self.total_epoch, 2), dtype=np.float32)  # [epoch, train/val]
+381:        self.epoch_accuracy = np.zeros((self.total_epoch, 2), dtype=np.float32)  # [epoch, train/val]
+407:        for x_val, y_val in zip(x.flatten(), y.flatten()):
+408:            c = cm_normalized[y_val][x_val]
+410:                plt.text(x_val, y_val, "%0.2f" % (c,), color='red', fontsize=7, va='center', ha='center')
+438:class RecorderMeter(object):
+439:    """Computes and stores the minimum loss value and its epoch index"""
+441:    def __init__(self, total_epoch):
+442:        self.reset(total_epoch)
+444:    def reset(self, total_epoch):
+445:        self.total_epoch = total_epoch
+446:        self.current_epoch = 0
+447:        self.epoch_losses = np.zeros((self.total_epoch, 2), dtype=np.float32)  # [epoch, train/val]
+448:        self.epoch_accuracy = np.zeros((self.total_epoch, 2), dtype=np.float32)  # [epoch, train/val]
+450:    def update(self, idx, train_loss, train_acc, val_loss, val_acc):
+451:        self.epoch_losses[idx, 0] = train_loss * 30
+452:        self.epoch_losses[idx, 1] = val_loss * 30
+453:        self.epoch_accuracy[idx, 0] = train_acc
+454:        self.epoch_accuracy[idx, 1] = val_acc
+455:        self.current_epoch = idx + 1
+458:        title = 'the accuracy/loss curve of train/val'
+465:        x_axis = np.array([i for i in range(self.total_epoch)])  # epochs
+466:        y_axis = np.zeros(self.total_epoch)
+468:        plt.xlim(0, self.total_epoch)
+470:        interval_y = 5
+471:        interval_x = 5
+472:        plt.xticks(np.arange(0, self.total_epoch + interval_x, interval_x))
+473:        plt.yticks(np.arange(0, 100 + interval_y, interval_y))
+476:        plt.xlabel('the training epoch', fontsize=16)
+479:        y_axis[:] = self.epoch_accuracy[:, 0]
+480:        plt.plot(x_axis, y_axis, color='g', linestyle='-', label='train-accuracy', lw=2)
+483:        y_axis[:] = self.epoch_accuracy[:, 1]
+484:        plt.plot(x_axis, y_axis, color='y', linestyle='-', label='valid-accuracy', lw=2)
+487:        y_axis[:] = self.epoch_losses[:, 0]
+488:        plt.plot(x_axis, y_axis, color='g', linestyle=':', label='train-loss-x30', lw=2)
+491:        y_axis[:] = self.epoch_losses[:, 1]
+492:        plt.plot(x_axis, y_axis, color='y', linestyle=':', label='valid-loss-x30', lw=2)
+
+========================================================================
+CORRECTED PRETRAINED LOADER REFERENCES
+========================================================================
+models/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./models/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./baseline_lock/source_snapshot/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./baseline_lock/source_snapshot/final/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./baseline_lock/rafdb_paper_reproduction/source/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/models/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./baseline_lock/fer2013_canonical_lock/source_snapshot/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")
+./baseline_lock/expw_audit/source_snapshot/pretrained_loader.py:145:    print(f"  Active parameter coverage:  {coverage:.2f}%")

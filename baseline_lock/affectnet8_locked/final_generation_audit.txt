@@ -1,0 +1,131 @@
+========================================================================
+AFFECTNET LABEL-MAPPING EVIDENCE
+========================================================================
+/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_manifest_summary.json
+/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_v1_dataset_card.md
+/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_v1_dataset_card.sha256
+/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_train_label_mismatches_between_7class_and_8class_non7.tsv
+/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_val_label_mismatches_between_7class_and_8class_non7.tsv
+
+References to contempt in locked metadata/audits:
+/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_v1_dataset_card.md:122:- The 8-class non-contempt training set is a strict subset of the 7-class training set.
+
+========================================================================
+SUCCESSFUL AFFECTNET-7 SCRIPT — IMPORTS AND DEFAULTS
+========================================================================
+1:import argparse
+2:import json
+3:import os
+4:import random
+5:import sys
+6:import time
+10:import numpy as np
+11:import pandas as pd
+12:import torch
+13:import torch.nn as nn
+14:import torchvision.transforms as transforms
+19:from datasets.affectnet_manifest import (
+27:from models.PosterV2_7cls import pyramid_trans_expr2
+36:        "--manifest-root",
+41:        "--image-root",
+49:        "--output-dir",
+54:    parser.add_argument("--epochs", type=int, default=200)
+55:    parser.add_argument("--patience", type=int, default=15)
+56:    parser.add_argument("--batch-size", type=int, default=144)
+57:    parser.add_argument("--workers", type=int, default=4)
+59:    parser.add_argument("--lr", type=float, default=1e-6)
+60:    parser.add_argument("--weight-decay", type=float, default=0.0)
+61:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+81:        "--max-train-batches",
+87:        "--max-val-batches",
+
+========================================================================
+SUCCESSFUL AFFECTNET-7 DATA AND MODEL CONSTRUCTION
+========================================================================
+27:from models.PosterV2_7cls import pyramid_trans_expr2
+116:def build_transforms():
+119:        transforms.RandomHorizontalFlip(),
+125:        transforms.RandomErasing(
+143:def build_dataloaders(args):
+149:        manifest_csv=manifest_root / "train_7class.csv",
+156:        manifest_csv=manifest_root / "val_7class.csv",
+162:    if len(train_dataset) != 275866:
+164:            f"Unexpected training size: {len(train_dataset)}"
+167:    if len(val_dataset) != 3493:
+169:            f"Unexpected validation size: {len(val_dataset)}"
+214:def build_model(device: torch.device):
+215:    model = pyramid_trans_expr2(
+217:        num_classes=7,
+228:    optimizer = SAM(
+287:        optimizer.first_step(zero_grad=True)
+296:        optimizer.second_step(zero_grad=True)
+653:    print("Train samples:", len(train_dataset))
+654:    print("Validation samples:", len(val_dataset))
+
+========================================================================
+AVAILABLE AFFECTNET DATASET LOADERS
+========================================================================
+datasets/affectnet_manifest.py
+
+------------------------------------------------------------------------
+datasets/affectnet_manifest.py
+------------------------------------------------------------------------
+1:from pathlib import Path
+10:AFFECTNET7_CLASS_NAMES = (
+22:    """AffectNet dataset loaded from the locked CSV manifests."""
+26:        manifest_csv: Union[str, Path],
+29:        validate_paths: bool = False,
+31:        self.manifest_csv = Path(manifest_csv)
+35:        if not self.manifest_csv.is_file():
+37:                f"Manifest does not exist: {self.manifest_csv}"
+45:        dataframe = pd.read_csv(self.manifest_csv)
+47:        required_columns = {"path", "label"}
+55:        dataframe = dataframe[["path", "label"]].copy()
+56:        dataframe["path"] = dataframe["path"].astype(str)
+57:        dataframe["label"] = dataframe["label"].astype(int)
+59:        invalid_labels = sorted(
+60:            set(dataframe["label"].tolist()) - set(range(7))
+63:        if invalid_labels:
+65:                f"Invalid AffectNet-7 labels found: {invalid_labels}"
+68:        if dataframe["path"].duplicated().any():
+69:            duplicate_count = int(dataframe["path"].duplicated().sum())
+71:                f"Manifest contains {duplicate_count} duplicate paths."
+74:        self.relative_paths: List[str] = dataframe["path"].tolist()
+75:        self.targets: List[int] = dataframe["label"].tolist()
+76:        self.paths: List[Path] = [
+77:            self.image_root / relative_path
+78:            for relative_path in self.relative_paths
+81:        self.classes = list(AFFECTNET7_CLASS_NAMES)
+82:        self.class_to_idx: Dict[str, int] = {
+87:        if validate_paths:
+88:            missing_paths = [
+89:                str(path)
+90:                for path in self.paths
+91:                if not path.is_file()
+94:            if missing_paths:
+95:                preview = "\n".join(missing_paths[:20])
+97:                    f"{len(missing_paths)} manifest images are missing.\n"
+104:    def __getitem__(self, index: int):
+105:        image_path = self.paths[index]
+106:        label = self.targets[index]
+109:            with Image.open(image_path) as image:
+110:                image = image.convert("RGB").copy()
+113:                f"Failed to decode image: {image_path}"
+121:            "label": torch.tensor(label, dtype=torch.long),
+122:            "path": str(image_path),
+123:            "relative_path": self.relative_paths[index],
+127:    def get_labels(self) -> List[int]:
+
+========================================================================
+AFFECTNET-8 MODEL ENTRY POINT
+========================================================================
+6:from .pretrained_loader import load_ir50_pretrained
+236:class pyramid_trans_expr2(nn.Module):
+237:    def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+261:        self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+
+========================================================================
+EXPW EVALUATION STATUS
+========================================================================
+Seed 43: COMPLETED
+Seed 44: COMPLETED

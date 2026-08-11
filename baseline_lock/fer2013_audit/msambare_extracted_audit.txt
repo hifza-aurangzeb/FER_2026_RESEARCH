@@ -1,0 +1,80 @@
+========================================================================================
+MSAMBARE FER2013 EXTRACTED DATASET AUDIT
+========================================================================================
+Root: /home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted
+Total image files: 35887
+Audited 5,000/35,887
+Audited 10,000/35,887
+Audited 15,000/35,887
+Audited 20,000/35,887
+Audited 25,000/35,887
+Audited 30,000/35,887
+Audited 35,000/35,887
+
+========================================================================================
+SPLIT COUNTS
+========================================================================================
+train     : 28,709 (expected 28,709)
+test      :  7,178 (expected  7,178)
+
+========================================================================================
+SPLIT / CLASS COUNTS
+========================================================================================
+
+TRAIN
+Classes: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']
+  angry     :  3,995
+  disgust   :    436
+  fear      :  4,097
+  happy     :  7,215
+  neutral   :  4,965
+  sad       :  4,830
+  surprise  :  3,171
+
+TEST
+Classes: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']
+  angry     :    958
+  disgust   :    111
+  fear      :  1,024
+  happy     :  1,774
+  neutral   :  1,233
+  sad       :  1,247
+  surprise  :    831
+
+========================================================================================
+IMAGE PROPERTIES
+========================================================================================
+Sizes:
+  (48, 48): 35,887
+
+Modes:
+  L: 35,887
+
+Extensions:
+  .jpg: 35,887
+
+Unclassified paths: 0
+
+Decode errors: 0
+
+========================================================================================
+COMPARISON WITH EXISTING PUBLIC/PRIVATE TEST SETS
+========================================================================================
+angry     : downloaded-test= 958 | existing Public+Private= 958 | match=True
+disgust   : downloaded-test= 111 | existing Public+Private= 111 | match=True
+fear      : downloaded-test=1,024 | existing Public+Private=1,024 | match=True
+happy     : downloaded-test=1,774 | existing Public+Private=1,774 | match=True
+neutral   : downloaded-test=1,233 | existing Public+Private=1,233 | match=True
+sad       : downloaded-test=1,247 | existing Public+Private=1,247 | match=True
+surprise  : downloaded-test= 831 | existing Public+Private= 831 | match=True
+
+========================================================================================
+FINAL DETERMINATION
+========================================================================================
+Canonical training images:       28,709
+Downloaded merged test images:    7,178
+Existing PublicTest images:        3,589
+Existing PrivateTest images:       3,589
+Total canonical images:           35,887
+
+FER2013 CANONICAL CORPUS AUDIT PASSED

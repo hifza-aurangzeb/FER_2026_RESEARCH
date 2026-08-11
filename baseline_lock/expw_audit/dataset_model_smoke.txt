@@ -1,0 +1,25 @@
+============================================================================
+EXPW BENCHMARK DATASET SUMMARY
+============================================================================
+Class order: ('neutral', 'happy', 'sad', 'surprise', 'fear', 'disgust', 'angry')
+train samples: 57831
+train distribution: {0: 22000, 1: 19249, 2: 6629, 3: 4445, 4: 694, 5: 2516, 6: 2298}
+val   samples: 6422
+val   distribution: {0: 2418, 1: 2126, 2: 762, 3: 498, 4: 67, 5: 280, 6: 271}
+test  samples: 9091
+test  distribution: {0: 3454, 1: 3024, 2: 1046, 3: 699, 4: 108, 5: 396, 6: 364}
+
+Batch shape: (2, 3, 224, 224)
+Batch labels: [6, 6]
+First path: /home/hifza/Datasets/FER_locked/ExpW/test/angry/afraid_yang_88_0.png
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+Logit shape: (2, 7)
+Finite logits: True
+
+EXPW DATASET AND MODEL SMOKE TEST PASSED

@@ -1,0 +1,85 @@
+{
+  "method": "POSTER V2",
+  "dataset": "RAF-DB",
+  "protocol": {
+    "train_samples": 12271,
+    "test_samples": 3068,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "checkpoint_selection": "best official-test accuracy"
+  },
+  "training_configuration": {
+    "optimizer": "SAM with Adam base optimizer",
+    "learning_rate": 3.5e-05,
+    "effective_weight_decay": 0.0,
+    "batch_size": 144,
+    "epochs": 200,
+    "scheduler": "ExponentialLR",
+    "scheduler_gamma": 0.98
+  },
+  "published_accuracy": 0.9221,
+  "reproduced_accuracy_mean": 0.9171012603215992,
+  "reproduced_accuracy_sample_std": 0.0016405550706802873,
+  "absolute_gap_percentage_points": -0.499873967840081,
+  "per_seed": [
+    {
+      "seed": 42,
+      "selected_epoch": 75,
+      "accuracy": 0.915580182529335,
+      "macro_f1": 0.8625549135093894,
+      "weighted_f1": 0.9149952317228964,
+      "balanced_accuracy": 0.8538038867317785,
+      "nll": 0.34871096799339596,
+      "brier": 0.140760551600862,
+      "ece": 0.05154109180277627,
+      "adaptive_ece": 0.050225488388715156,
+      "mean_confidence": 0.9656111660907177,
+      "mean_entropy": 0.09583790625235172
+    },
+    {
+      "seed": 43,
+      "selected_epoch": 174,
+      "accuracy": 0.916883963494133,
+      "macro_f1": 0.86772149466738,
+      "weighted_f1": 0.9162618171085453,
+      "balanced_accuracy": 0.854816339148602,
+      "nll": 0.35171682964691753,
+      "brier": 0.141404286215096,
+      "ece": 0.05658819179826702,
+      "adaptive_ece": 0.05110777436954374,
+      "mean_confidence": 0.9679599027751437,
+      "mean_entropy": 0.08767689091650102
+    },
+    {
+      "seed": 44,
+      "selected_epoch": 200,
+      "accuracy": 0.9188396349413298,
+      "macro_f1": 0.8689554021812114,
+      "weighted_f1": 0.9180909568891509,
+      "balanced_accuracy": 0.8554581516308658,
+      "nll": 0.34797894105911825,
+      "brier": 0.1377101251107211,
+      "ece": 0.0491506040068573,
+      "adaptive_ece": 0.04831553341747906,
+      "mean_confidence": 0.967125042585808,
+      "mean_entropy": 0.08947883458176949
+    }
+  ],
+  "checkpoint_hashes": {
+    "42": {
+      "path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/checkpoints/best_accuracy.pth",
+      "sha256": "385ed31286b182f60bf07218d676f38f05bec3221d3470e96a033556c272ea2a"
+    },
+    "43": {
+      "path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/checkpoints/best_accuracy.pth",
+      "sha256": "09832b899f1cee4d937074a4f5f0a11ab3c6773ba6513e929352ab1c273c49a7"
+    },
+    "44": {
+      "path": "/home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/checkpoints/best_accuracy.pth",
+      "sha256": "319e5bae67951078176faf304507fb7aa6446dbc961fee7aca6586505ef953c8"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+============================================================
+BROADER CANONICAL FER2013 SEARCH
+============================================================
+/home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_train_manifest.csv
+/home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_val_manifest.csv
+/home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_test_manifest.csv

@@ -1,0 +1,123 @@
+========================================================================================
+FER2013 FILENAME-PREFIX AUDIT
+========================================================================================
+Root: /home/hifza/Datasets/FER_locked/FER2013
+Total image files: 46304
+
+========================================================================================
+PHYSICAL FOLDER × ORIGINAL PREFIX
+========================================================================================
+Folder               Training    PublicTest   PrivateTest         Other       Total
+-----------------------------------------------------------------------------------
+test                        0         3,589             0             0       3,589
+train                       0             0             0        39,126      39,126
+val                         0             0         3,589             0       3,589
+
+========================================================================================
+UNIQUE ORIGINAL FILENAMES
+========================================================================================
+
+Training
+  Physical files:       0
+  Unique basenames:     0
+  Duplicate copies:     0
+  Standard expectation: 28709
+  Unique-count gap:     -28709
+
+PublicTest
+  Physical files:       3589
+  Unique basenames:     3589
+  Duplicate copies:     0
+  Standard expectation: 3589
+  Unique-count gap:     0
+
+PrivateTest
+  Physical files:       3589
+  Unique basenames:     3589
+  Duplicate copies:     0
+  Standard expectation: 3589
+  Unique-count gap:     0
+
+Other
+  Physical files:       39126
+  Unique basenames:     39126
+  Duplicate copies:     0
+
+========================================================================================
+CLASS DISTRIBUTION BY ORIGINAL PREFIX
+========================================================================================
+
+Training
+  TOTAL     :      0
+
+PublicTest
+  angry     :    467
+  disgust   :     56
+  fear      :    496
+  happy     :    895
+  neutral   :    607
+  sad       :    653
+  surprise  :    415
+  TOTAL     :  3,589
+
+PrivateTest
+  angry     :    491
+  disgust   :     55
+  fear      :    528
+  happy     :    879
+  neutral   :    626
+  sad       :    594
+  surprise  :    416
+  TOTAL     :  3,589
+
+========================================================================================
+DUPLICATE BASENAME LABEL CONSISTENCY
+========================================================================================
+Duplicate basename groups: 0
+Label-conflict groups:      0
+
+========================================================================================
+NONSTANDARD / ADDITIONAL FILES
+========================================================================================
+Count: 39126
+  train/angry/train_10006_angry.png
+  train/angry/train_1000_angry.png
+  train/angry/train_10019_angry.png
+  train/angry/train_10020_angry.png
+  train/angry/train_10025_angry.png
+  train/angry/train_10036_angry.png
+  train/angry/train_10041_angry.png
+  train/angry/train_10056_angry.png
+  train/angry/train_10061_angry.png
+  train/angry/train_10074_angry.png
+  train/angry/train_10076_angry.png
+  train/angry/train_10086_angry.png
+  train/angry/train_10090_angry.png
+  train/angry/train_100_angry.png
+  train/angry/train_10112_angry.png
+  train/angry/train_10113_angry.png
+  train/angry/train_10120_angry.png
+  train/angry/train_10126_angry.png
+  train/angry/train_10129_angry.png
+  train/angry/train_10133_angry.png
+  train/angry/train_10136_angry.png
+  train/angry/train_1013_angry.png
+  train/angry/train_10152_angry.png
+  train/angry/train_10156_angry.png
+  train/angry/train_10170_angry.png
+  train/angry/train_10179_angry.png
+  train/angry/train_10181_angry.png
+  train/angry/train_10193_angry.png
+  train/angry/train_10195_angry.png
+  train/angry/train_10205_angry.png
+
+========================================================================================
+FINAL DETERMINATION
+========================================================================================
+Training    :      0 unique (expected 28,709)
+PublicTest  :  3,589 unique (expected  3,589)
+PrivateTest :  3,589 unique (expected  3,589)
+
+Standard FER2013 protocol recoverable: False
+
+FER2013 REQUIRES FURTHER AUDIT BEFORE PROTOCOL CREATION

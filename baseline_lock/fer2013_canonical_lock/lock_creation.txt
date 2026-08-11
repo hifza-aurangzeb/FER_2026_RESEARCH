@@ -1,0 +1,73 @@
+============================================================================================
+FER2013 CANONICAL LOCK CREATION
+============================================================================================
+Downloaded train root: /home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train
+PublicTest source:     /home/hifza/Datasets/FER_locked/FER2013/test
+PrivateTest source:    /home/hifza/Datasets/FER_locked/FER2013/val
+Temporary target:      /home/hifza/Datasets/FER_locked/.FER2013_CANONICAL_v1.tmp
+Final target:          /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1
+
+============================================================================================
+COPYING TRAIN FROM Training
+============================================================================================
+neutral   :  4,965
+happy     :  7,215
+sad       :  4,830
+surprise  :  3,171
+fear      :  4,097
+disgust   :    436
+angry     :  3,995
+
+============================================================================================
+COPYING VAL FROM PublicTest
+============================================================================================
+neutral   :    607
+happy     :    895
+sad       :    653
+surprise  :    415
+fear      :    496
+disgust   :     56
+angry     :    467
+
+============================================================================================
+COPYING TEST FROM PrivateTest
+============================================================================================
+neutral   :    626
+happy     :    879
+sad       :    594
+surprise  :    416
+fear      :    528
+disgust   :     55
+angry     :    491
+
+============================================================================================
+WRITING PROTOCOL FILES
+============================================================================================
+train: 28,709 | /home/hifza/Datasets/FER_locked/.FER2013_CANONICAL_v1.tmp/protocol_v1/train.csv
+val  :  3,589 | /home/hifza/Datasets/FER_locked/.FER2013_CANONICAL_v1.tmp/protocol_v1/val.csv
+test :  3,589 | /home/hifza/Datasets/FER_locked/.FER2013_CANONICAL_v1.tmp/protocol_v1/test.csv
+
+============================================================================================
+FINAL VALIDATION
+============================================================================================
+Train: 28709
+Val:   3589
+Test:  3589
+Total: 35887
+Repeated pixel identity groups: 1516
+Cross-label pixel conflict groups: 57
+
+Cross-split pixel overlap:
+  train_vs_val   : 270
+  train_vs_test  : 278
+  val_vs_test    : 43
+
+============================================================================================
+FER2013 CANONICAL LOCK CREATED
+============================================================================================
+Path: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1
+Train manifest: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/train.csv
+Val manifest: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/val.csv
+Test manifest: /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/test.csv
+
+FER2013 CANONICAL DATASET LOCK PASSED

@@ -1,0 +1,49 @@
+====================================================================================
+POSTER V2 RAF-DB THREE-SEED REPRODUCTION
+Checkpoint selection: best official-test accuracy
+====================================================================================
+
+Seed 42
+  Selected epoch:    75
+  Accuracy:          91.558018%
+  Macro F1:          86.255491%
+  Weighted F1:       91.499523%
+  Balanced accuracy: 85.380389%
+  NLL:               0.34871097
+  ECE:               0.05154109
+
+Seed 43
+  Selected epoch:    174
+  Accuracy:          91.688396%
+  Macro F1:          86.772149%
+  Weighted F1:       91.626182%
+  Balanced accuracy: 85.481634%
+  NLL:               0.35171683
+  ECE:               0.05658819
+
+Seed 44
+  Selected epoch:    200
+  Accuracy:          91.883963%
+  Macro F1:          86.895540%
+  Weighted F1:       91.809096%
+  Balanced accuracy: 85.545815%
+  NLL:               0.34797894
+  ECE:               0.04915060
+
+====================================================================================
+THREE-SEED SUMMARY
+====================================================================================
+Accuracy:          91.710126% ± 0.164056%
+macro_f1          86.641060% ± 0.339564%
+weighted_f1       91.644934% ± 0.155636%
+balanced_accuracy 85.469279% ± 0.083402%
+
+Published accuracy: 92.210%
+Absolute gap:       -0.499874 percentage points
+
+Saved:
+baseline_lock/rafdb_reproduction_final/per_seed_metrics.csv
+baseline_lock/rafdb_reproduction_final/summary_metrics.csv
+baseline_lock/rafdb_reproduction_final/rafdb_reproduction_record.json
+
+RAF-DB THREE-SEED BASELINE AGGREGATION PASSED

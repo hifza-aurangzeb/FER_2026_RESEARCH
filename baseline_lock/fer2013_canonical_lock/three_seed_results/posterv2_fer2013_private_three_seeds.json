@@ -1,0 +1,16 @@
+{
+  "primary_checkpoint_policy": "Highest PublicTest accuracy",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "accuracy_mean_percent": 75.27630723507012,
+  "accuracy_sample_sd_percent": 0.36999320678075726,
+  "macro_f1_mean_percent": 74.24080119500589,
+  "macro_f1_sample_sd_percent": 0.5985693080749082,
+  "balanced_accuracy_mean_percent": 73.5557865486258,
+  "balanced_accuracy_sample_sd_percent": 0.4228368775741391,
+  "ece_mean": 0.17793803393779903,
+  "ece_sample_sd": 0.003717760015981168
+}

@@ -1,0 +1,75 @@
+============================================================================================
+AFFECTNET 8-CLASS LOCKED PROTOCOL INVENTORY
+============================================================================================
+Root: /home/hifza/Datasets/FER_locked/AffectNet
+
+============================================================================================
+TRAIN
+============================================================================================
+Manifest: /home/hifza/Datasets/FER_locked/AffectNet/train_8class.csv
+Rows: 279470
+Columns: ['path', 'label']
+Detected label column: label
+Detected path column:  path
+Unique labels: [0, 1, 2, 3, 4, 5, 6, 7]
+
+Label distribution:
+0     73391
+1    131157
+2     24101
+3     13653
+4      6048
+5      3655
+6     23798
+7      3667
+
+Duplicate path entries: 0
+
+First path values:
+  689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg
+  392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg
+  468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg
+
+First row:
+                                                            path  label
+689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg      1
+
+============================================================================================
+VAL
+============================================================================================
+Manifest: /home/hifza/Datasets/FER_locked/AffectNet/val_8class.csv
+Rows: 3993
+Columns: ['path', 'label']
+Detected label column: label
+Detected path column:  path
+Unique labels: [0, 1, 2, 3, 4, 5, 6, 7]
+
+Label distribution:
+0    500
+1    500
+2    498
+3    498
+4    500
+5    498
+6    499
+7    500
+
+Duplicate path entries: 0
+
+First path values:
+  459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg
+  680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg
+  1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg
+
+First row:
+                                                            path  label
+459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg      7
+
+============================================================================================
+AVAILABLE AFFECTNET-8 CODE
+============================================================================================
+baseline_lock/source_snapshot/PosterV2_8cls.py
+main_8.py
+models/PosterV2_8cls.py
+
+AFFECTNET 8-CLASS INVENTORY COMPLETED

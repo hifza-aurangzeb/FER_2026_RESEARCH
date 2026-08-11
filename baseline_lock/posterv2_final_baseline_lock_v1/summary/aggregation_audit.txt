@@ -1,0 +1,131 @@
+POSTER++ FINAL RESULTS AGGREGATION AUDIT
+==============================================================================
+Results root: /home/hifza/POSTER_V2/results
+Logs root:    /home/hifza/POSTER_V2/logs
+Seeds:        [42, 43, 44]
+
+SELECTED RUNS AND METRIC SOURCES
+------------------------------------------------------------------------------
+AffectNet-7 seed 42
+  Run:       /home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  66.933868%
+
+AffectNet-7 seed 43
+  Run:       /home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed43/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  67.019754%
+
+AffectNet-7 seed 44
+  Run:       /home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed44/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  66.991125%
+
+AffectNet-8 seed 42
+  Run:       /home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed42
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed42/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  62.834961%
+
+AffectNet-8 seed 43
+  Run:       /home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed43
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed43/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  62.885049%
+
+AffectNet-8 seed 44
+  Run:       /home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed44
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_affectnet8_locked_ir50fix_seed44/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  62.985224%
+
+RAF-DB seed 42
+  Run:       /home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42
+  Training:  marker_missing
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed42/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  91.558018%
+
+RAF-DB seed 43
+  Run:       /home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed43/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  91.688396%
+
+RAF-DB seed 44
+  Run:       /home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_rafdb_code_sam_seed44/evaluation/best_accuracy/metrics.json
+  Scope:     run metrics
+  Accuracy:  91.883963%
+
+FER2013 seed 42
+  Run:       /home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed42
+  Training:  completed
+  Evaluation:not_marked
+  Source:    /home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed42/private_test/best_accuracy/metrics.json
+  Scope:     PrivateTest held-out test
+  Accuracy:  75.062692%
+
+FER2013 seed 43
+  Run:       /home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed43
+  Training:  completed
+  Evaluation:completed
+  Source:    /home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed43/private_test/best_accuracy/metrics.json
+  Scope:     PrivateTest held-out test
+  Accuracy:  75.062692%
+
+FER2013 seed 44
+  Run:       /home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed44
+  Training:  completed
+  Evaluation:completed
+  Source:    /home/hifza/POSTER_V2/results/posterv2_fer2013_code_sam_seed44/private_test/best_accuracy/metrics.json
+  Scope:     PrivateTest held-out test
+  Accuracy:  75.703539%
+
+ExpW seed 42
+  Run:       /home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed42
+  Training:  completed
+  Evaluation:completed
+  Source:    /home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed42/heldout_test/best_accuracy/metrics.json
+  Scope:     held-out test
+  Accuracy:  73.380266%
+
+ExpW seed 43
+  Run:       /home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed43
+  Training:  completed
+  Evaluation:completed
+  Source:    /home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed43/heldout_test/best_accuracy/metrics.json
+  Scope:     held-out test
+  Accuracy:  73.732263%
+
+ExpW seed 44
+  Run:       /home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed44
+  Training:  completed
+  Evaluation:completed
+  Source:    /home/hifza/POSTER_V2/results/posterv2_expw_code_sam_v2_seed44/heldout_test/best_accuracy/metrics.json
+  Scope:     held-out test
+  Accuracy:  73.490265%
+
+WARNINGS
+------------------------------------------------------------------------------
+- None

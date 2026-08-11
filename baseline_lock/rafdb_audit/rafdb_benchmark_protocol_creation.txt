@@ -1,0 +1,30 @@
+============================================================================
+RAF-DB OFFICIAL BENCHMARK PROTOCOL
+============================================================================
+
+TRAIN
+Samples: 12271
+ label class_name  count
+     0    neutral   2524
+     1      happy   4772
+     2        sad   1982
+     3   surprise   1290
+     4       fear    281
+     5    disgust    717
+     6      angry    705
+
+TEST
+Samples: 3068
+ label class_name  count
+     0    neutral    680
+     1      happy   1185
+     2        sad    478
+     3   surprise    329
+     4       fear     74
+     5    disgust    160
+     6      angry    162
+
+Train hash: 703d16cfabbb8ffafef9eb6613ed2e240d1b14239e4356af0e4171bdd2ef3764
+Test hash:  6ea6a515b7b055ce641c14f8533137e40b3eb799d21f97e2beffd716ee0f0b72
+
+RAF-DB BENCHMARK PROTOCOL CREATION PASSED
