@@ -14,7 +14,7 @@ from torchvision import transforms
 
 from sklearn.metrics import f1_score
 
-from data_preprocessing.dataset_raf import RafDataSet
+from data_preprocessing.dataset_raf_imagefolder import RafImageFolder
 from data_preprocessing.dataset_affectnet import Affectdataset
 from data_preprocessing.dataset_affectnet_8class import Affectdataset_8class
 from data_preprocessing.sam import SAM
@@ -71,7 +71,6 @@ def run_training():
 
     # 数据增强
     train_transforms = transforms.Compose([
-        transforms.ToPILImage(),
         transforms.RandomHorizontalFlip(),
         transforms.Resize((224,224)),
         transforms.ToTensor(),
@@ -79,7 +78,6 @@ def run_training():
         transforms.RandomErasing(scale=(0.02,0.1)),
     ])
     val_transforms = transforms.Compose([
-        transforms.ToPILImage(),
         transforms.Resize((224,224)),
         transforms.ToTensor(),
         transforms.Normalize([0.485,0.456,0.406],[0.229,0.224,0.225]),
@@ -88,8 +86,19 @@ def run_training():
     # 选择数据集和模型
     if args.dataset == 'rafdb':
         num_classes = 7
-        train_ds = RafDataSet('/home/cdu-cs/jx/J/data/RAF-DB/basic/', train=True, transform=train_transforms, basic_aug=True)
-        val_ds   = RafDataSet('/home/cdu-cs/jx/J/data/RAF-DB/basic/', train=False, transform=val_transforms)
+        raf_root = "/home/hifza/Datasets/New_RAFDB/DATASET"
+
+        train_ds = RafImageFolder(
+            raf_root,
+            train=True,
+            transform=train_transforms
+        )
+
+        val_ds = RafImageFolder(
+            raf_root,
+            train=False,
+            transform=val_transforms
+        )
     elif args.dataset == 'affectnet':
         num_classes = 7
         train_ds = Affectdataset('./data/AffectNet/', train=True, transform=train_transforms, basic_aug=True)
@@ -123,7 +132,9 @@ def run_training():
         #print(f"Params: {params / 1e6:.2f} M")
         #print(f"FLOPs: {flops / 1e9:.2f} G")
         #model_stat.train()
-    model = nn.DataParallel(model).cuda()
+    model = model.cuda()
+    if ',' in args.gpu:
+        model = nn.DataParallel(model)
 
     # 加载预训练
     if args.checkpoint:

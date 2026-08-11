@@ -7,45 +7,38 @@ import random
 from torchvision.datasets import DatasetFolder, ImageFolder
 
 class Affectdataset(data.Dataset):
-    def __init__(self, root, dataidxs=None, train=True, transform=None, basic_aug=False, download=False):
-        self.root = root
-        self.dataidxs = dataidxs
-        self.train = train
+    def __init__(self, root, train=True, transform=None):
+        self.root = Path(root)
         self.transform = transform
 
-        NAME_COLUMN = 0
-        LABEL_COLUMN = 1
-        df_train = pd.read_csv(os.path.join(self.root, 'train_set/train_annotations_7class.txt'), sep=' ',
-                               header=None)
-        df_valid = pd.read_csv(os.path.join(self.root, 'valid_set/valid_annotations_7class.txt'), sep=' ',
-                               header=None)
-        if self.train:
-            dataset = df_train
-        else:
-            dataset = df_valid
+        csv_file = self.root / ("train_7class.csv" if train else "val_7class.csv")
 
-        if self.dataidxs is not None:
-            file_names = np.array(dataset.iloc[:, NAME_COLUMN].values)[self.dataidxs]
-            self.target = np.array(dataset.iloc[:,LABEL_COLUMN].values)[self.dataidxs]
+        self.samples = []
+        self.targets = []
 
-        else:
-            file_names = dataset.iloc[:, NAME_COLUMN].values
-            self.target = dataset.iloc[:,LABEL_COLUMN].values
-            # 0:Surprise, 1:Fear, 2:Disgust, 3:Happiness, 4:Sadness, 5:Anger, 6:Neutral
+        with open(csv_file, "r") as f:
+            reader = csv.DictReader(f)
 
-        self.file_paths = []
+            for row in reader:
+                img_path = self.root / row["subDirectory_filePath"]
+                label = int(row["expression"])
 
-        for f in file_names:
-            # f = f.split(".")[0]
-            # f = f + "_aligned.jpg"
-            if  self.train:
-                path = os.path.join(self.root,'train_set/images',  f)
-            else:
-                path = os.path.join(self.root, 'valid_set/images', f)
-            self.file_paths.append(path)
+                self.samples.append(str(img_path))
+                self.targets.append(label)
 
-        self.basic_aug = basic_aug
-        self.aug_func = [flip_image, add_gaussian_noise]
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, idx):
+        img = cv2.imread(self.samples[idx])
+        img = img[:, :, ::-1]  # BGR → RGB
+
+        label = self.targets[idx]
+
+        if self.transform:
+            img = self.transform(img)
+
+        return img, label
         #######################################################################################
 
     def __len__(self):

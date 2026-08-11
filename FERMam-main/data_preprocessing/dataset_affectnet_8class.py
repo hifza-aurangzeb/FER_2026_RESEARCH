@@ -46,7 +46,7 @@ class Affectdataset_8class(data.Dataset):
 
             # 获取该类别下的所有图像文件
             for img_name in os.listdir(class_dir):
-                if img_name.endswith(('.jpg', '.jpeg', '.png', '.bmp')):
+                if img_name.lower().endswith(('.jpg', '.jpeg', '.png', '.bmp', '.tif', '.tiff', '.webp')):
                     img_path = os.path.join(class_dir, img_name)
                     self.file_paths.append(img_path)
                     self.targets.append(class_idx)
