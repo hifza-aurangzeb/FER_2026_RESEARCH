@@ -1,0 +1,53 @@
+# ============================================================
+# Python runtime artifacts
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ============================================================
+# Model weights / checkpoints
+# ============================================================
+*.pth
+*.pt
+*.ckpt
+
+checkpoint/
+checkpoints/
+
+# ============================================================
+# Generated experiment outputs
+# ============================================================
+results/
+results_standardized_2026/
+logs/
+log/
+
+# ============================================================
+# Runtime logs
+# ============================================================
+*.log
+
+# ============================================================
+# Temporary / editor files
+# ============================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Explicit source-code backup copies
+# These should be archived outside Git, not versioned.
+# ============================================================
+*.before_*
+*.bak
+*.backup
+
+# Frozen baseline pretrained binaries are archived externally.
+baseline_lock/**/models__pretrain__*.pth
+baseline_lock/**/models__pretrain__*.pth.tar
+*.pth.tar
