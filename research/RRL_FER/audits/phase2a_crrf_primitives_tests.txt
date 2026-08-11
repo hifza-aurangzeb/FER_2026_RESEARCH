@@ -1,0 +1,16 @@
+test_core_output_contract (__main__.TestCRRFCore) ... ok
+test_zero_reliability_produces_zero_evidence (__main__.TestCRRFCore) ... ok
+test_diffusion_is_region_permutation_equivariant (__main__.TestEvidenceDiffusion) ... ok
+test_gradient_reaches_regional_tokens (__main__.TestEvidenceDiffusion) ... ok
+test_pairwise_js_is_symmetric_and_bounded (__main__.TestEvidenceDiffusion) ... ok
+test_zero_diffusion_is_identity (__main__.TestEvidenceDiffusion) ... ok
+test_zero_reliability_isolates_region (__main__.TestEvidenceDiffusion) ... ok
+test_flip_permutation_is_an_involution (__main__.TestRegionField) ... ok
+test_region_field_is_differentiable (__main__.TestRegionField) ... ok
+test_soft_partition_matches_face_support (__main__.TestRegionField) ... ok
+test_token_shapes_and_finiteness (__main__.TestRegionalTokens) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.525s
+
+OK

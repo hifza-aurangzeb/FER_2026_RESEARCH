@@ -1,0 +1,284 @@
+===== RRL-FER PHASE 0F =====
+Date: 2026-08-05T22:00:15+08:00
+Project: /home/hifza/RRL_FER
+Environment: rrlfer
+
+===== CREATING REPOSITORY METADATA =====
+Repository metadata created.
+
+===== LOCK VERIFICATION =====
+/home/hifza/RRL_FER/docs/RRL_FER_RESEARCH_REQUIREMENTS_LOCK_v1.md: OK
+/home/hifza/RRL_FER/docs/RRL_FER_ENGINEERING_REQUIREMENTS_LOCK_v1.md: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/BASELINE_GIT_REVISION.txt: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/data_preprocessing/sam.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/__init__.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py: OK
+/home/hifza/RRL_FER/assets/pretrained/ir50.pth: OK
+/home/hifza/RRL_FER/assets/pretrained/mobilefacenet_model_best.pth.tar: OK
+
+===== PYTHON PACKAGE IMPORT CHECK =====
+rrlfer version: 0.1.0.dev0
+rrlfer module: /home/hifza/RRL_FER/src/rrlfer/__init__.py
+
+===== GIT INITIALIZATION =====
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/hifza/RRL_FER/.git/
+Git user:  Hifza Aurangzeb
+Git email: hifzaaurangzeb2@gmail.com
+
+===== STAGING FILES =====
+
+===== STAGED LARGE-FILE AUDIT =====
+No staged file exceeds the 50 MB safety limit.
+
+===== STAGED FILE SUMMARY =====
+A  .gitattributes
+A  .gitignore
+A  README.md
+A  assets/pretrained/SHA256SUMS
+A  audits/phase0/phase0d_summary.txt
+A  audits/phase0/phase0e_summary.txt
+A  audits/phase0d_lock.SUCCESS
+A  audits/phase0d_lock_exit_code.txt
+A  audits/phase0d_lock_run.txt
+A  audits/phase0e_lock.SUCCESS
+A  audits/phase0e_lock_exit_code.txt
+A  audits/phase0e_lock_run.txt
+AM audits/phase0f_repository_run.txt
+A  audits/posterv2_preliminary/active_vs_locked_audit.txt
+A  audits/posterv2_preliminary/runtime_tensor_check.SUCCESS
+A  audits/posterv2_preliminary/runtime_tensor_check.py
+A  audits/posterv2_preliminary/runtime_tensor_check.txt
+A  audits/posterv2_preliminary/runtime_tensor_check_exit_code.txt
+A  audits/posterv2_preliminary/runtime_tensor_shapes.json
+A  docs/CHANGELOG.md
+A  docs/DECISION_REGISTER.md
+A  docs/LOCKED_REQUIREMENTS_SHA256SUMS
+A  docs/RRL_FER_ENGINEERING_REQUIREMENTS_LOCK_v1.md
+A  docs/RRL_FER_PHASE_PLAN_v1.md
+A  docs/RRL_FER_RESEARCH_REQUIREMENTS_LOCK_v1.md
+A  environment/conda-explicit-lock.txt
+A  environment/conda-package-list.txt
+A  environment/environment.yml
+A  environment/environment_audit.txt
+A  environment/pip-check.txt
+A  environment/pip-freeze-lock.txt
+A  environment/requirements.txt
+A  pyproject.toml
+A  runs/checkpoints/.gitkeep
+A  runs/logs/.gitkeep
+A  runs/results/.gitkeep
+A  scripts/setup/phase0d_lock_provenance_environment.sh
+A  scripts/setup/phase0e_create_requirements_locks.sh
+A  scripts/setup/phase0f_initialize_repository.sh
+A  src/rrlfer/__init__.py
+A  src/rrlfer/evaluation/__init__.py
+A  src/rrlfer/models/__init__.py
+A  src/rrlfer/training/__init__.py
+A  src/rrlfer/utils/__init__.py
+A  src/rrlfer/version.py
+A  third_party/posterv2_locked/BASELINE_GIT_REVISION.txt
+A  third_party/posterv2_locked/PROVENANCE.md
+A  third_party/posterv2_locked/SHA256SUMS
+A  third_party/posterv2_locked/SOURCE_MAP.tsv
+A  third_party/posterv2_locked/data_preprocessing/sam.py
+A  third_party/posterv2_locked/datasets/__init__.py
+A  third_party/posterv2_locked/datasets/affectnet8_manifest.py
+A  third_party/posterv2_locked/datasets/affectnet_manifest.py
+A  third_party/posterv2_locked/datasets/expw_manifest.py
+A  third_party/posterv2_locked/datasets/fer2013_manifest.py
+A  third_party/posterv2_locked/datasets/rafdb_manifest.py
+A  third_party/posterv2_locked/evaluation/fer_metrics.py
+A  third_party/posterv2_locked/models/PosterV2_7cls.py
+A  third_party/posterv2_locked/models/PosterV2_8cls.py
+A  third_party/posterv2_locked/models/ir50.py
+A  third_party/posterv2_locked/models/mobilefacenet.py
+A  third_party/posterv2_locked/models/pretrained_loader.py
+A  third_party/posterv2_locked/models/vit_model.py
+A  third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py
+A  third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py
+A  third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py
+A  third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py
+A  third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py
+
+ .gitattributes                                     |   18 +
+ .gitignore                                         |   60 ++
+ README.md                                          |  105 ++
+ assets/pretrained/SHA256SUMS                       |    2 +
+ audits/phase0/phase0d_summary.txt                  |   19 +
+ audits/phase0/phase0e_summary.txt                  |   13 +
+ audits/phase0d_lock.SUCCESS                        |    0
+ audits/phase0d_lock_exit_code.txt                  |    1 +
+ audits/phase0d_lock_run.txt                        |   86 ++
+ audits/phase0e_lock.SUCCESS                        |    0
+ audits/phase0e_lock_exit_code.txt                  |    1 +
+ audits/phase0e_lock_run.txt                        |   14 +
+ audits/phase0f_repository_run.txt                  |   56 +
+ .../active_vs_locked_audit.txt                     |   34 +
+ .../runtime_tensor_check.SUCCESS                   |    0
+ .../posterv2_preliminary/runtime_tensor_check.py   |  283 +++++
+ .../posterv2_preliminary/runtime_tensor_check.txt  |  871 ++++++++++++++++
+ .../runtime_tensor_check_exit_code.txt             |    1 +
+ .../runtime_tensor_shapes.json                     |  869 ++++++++++++++++
+ docs/CHANGELOG.md                                  |   13 +
+ docs/DECISION_REGISTER.md                          |   65 ++
+ docs/LOCKED_REQUIREMENTS_SHA256SUMS                |    2 +
+ docs/RRL_FER_ENGINEERING_REQUIREMENTS_LOCK_v1.md   |  340 ++++++
+ docs/RRL_FER_PHASE_PLAN_v1.md                      |  143 +++
+ docs/RRL_FER_RESEARCH_REQUIREMENTS_LOCK_v1.md      |  437 ++++++++
+ environment/conda-explicit-lock.txt                |   36 +
+ environment/conda-package-list.txt                 |   96 ++
+ environment/environment.yml                        |   98 ++
+ environment/environment_audit.txt                  |   20 +
+ environment/pip-check.txt                          |    1 +
+ environment/pip-freeze-lock.txt                    |   64 ++
+ environment/requirements.txt                       |   64 ++
+ pyproject.toml                                     |   28 +
+ runs/checkpoints/.gitkeep                          |    0
+ runs/logs/.gitkeep                                 |    0
+ runs/results/.gitkeep                              |    0
+ .../setup/phase0d_lock_provenance_environment.sh   |  276 +++++
+ scripts/setup/phase0e_create_requirements_locks.sh | 1080 ++++++++++++++++++++
+ scripts/setup/phase0f_initialize_repository.sh     |  418 ++++++++
+ src/rrlfer/__init__.py                             |    5 +
+ src/rrlfer/evaluation/__init__.py                  |    0
+ src/rrlfer/models/__init__.py                      |    0
+ src/rrlfer/training/__init__.py                    |    0
+ src/rrlfer/utils/__init__.py                       |    0
+ src/rrlfer/version.py                              |    3 +
+ .../posterv2_locked/BASELINE_GIT_REVISION.txt      |    1 +
+ third_party/posterv2_locked/PROVENANCE.md          |   58 ++
+ third_party/posterv2_locked/SHA256SUMS             |   22 +
+ third_party/posterv2_locked/SOURCE_MAP.tsv         |   11 +
+ .../posterv2_locked/data_preprocessing/sam.py      |  165 +++
+ third_party/posterv2_locked/datasets/__init__.py   |    0
+ .../datasets/affectnet8_manifest.py                |  180 ++++
+ .../posterv2_locked/datasets/affectnet_manifest.py |  129 +++
+ .../posterv2_locked/datasets/expw_manifest.py      |  189 ++++
+ .../posterv2_locked/datasets/fer2013_manifest.py   |  201 ++++
+ .../posterv2_locked/datasets/rafdb_manifest.py     |  144 +++
+ .../posterv2_locked/evaluation/fer_metrics.py      |  589 +++++++++++
+ .../posterv2_locked/models/PosterV2_7cls.py        |  323 ++++++
+ .../posterv2_locked/models/PosterV2_8cls.py        |  318 ++++++
+ third_party/posterv2_locked/models/ir50.py         |  272 +++++
+ .../posterv2_locked/models/mobilefacenet.py        |  193 ++++
+ .../posterv2_locked/models/pretrained_loader.py    |  148 +++
+ third_party/posterv2_locked/models/vit_model.py    |  828 +++++++++++++++
+ .../main_affectnet7_locked_full_eval.py            | 1058 +++++++++++++++++++
+ .../main_affectnet8_locked_full_eval.py            | 1058 +++++++++++++++++++
+ .../main_expw_locked_full_eval.py                  | 1054 +++++++++++++++++++
+ .../main_fer2013_locked_full_eval.py               | 1054 +++++++++++++++++++
+ .../main_rafdb_official_code_full_eval.py          | 1050 +++++++++++++++++++
+ 68 files changed, 14667 insertions(+)
+
+===== FOUNDATION COMMIT =====
+[main (root-commit) ee2b4e9] Initialize locked RRL-FER research foundation
+ 68 files changed, 14667 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 assets/pretrained/SHA256SUMS
+ create mode 100644 audits/phase0/phase0d_summary.txt
+ create mode 100644 audits/phase0/phase0e_summary.txt
+ create mode 100644 audits/phase0d_lock.SUCCESS
+ create mode 100644 audits/phase0d_lock_exit_code.txt
+ create mode 100644 audits/phase0d_lock_run.txt
+ create mode 100644 audits/phase0e_lock.SUCCESS
+ create mode 100644 audits/phase0e_lock_exit_code.txt
+ create mode 100644 audits/phase0e_lock_run.txt
+ create mode 100644 audits/phase0f_repository_run.txt
+ create mode 100644 audits/posterv2_preliminary/active_vs_locked_audit.txt
+ create mode 100644 audits/posterv2_preliminary/runtime_tensor_check.SUCCESS
+ create mode 100644 audits/posterv2_preliminary/runtime_tensor_check.py
+ create mode 100644 audits/posterv2_preliminary/runtime_tensor_check.txt
+ create mode 100644 audits/posterv2_preliminary/runtime_tensor_check_exit_code.txt
+ create mode 100644 audits/posterv2_preliminary/runtime_tensor_shapes.json
+ create mode 100644 docs/CHANGELOG.md
+ create mode 100644 docs/DECISION_REGISTER.md
+ create mode 100644 docs/LOCKED_REQUIREMENTS_SHA256SUMS
+ create mode 100644 docs/RRL_FER_ENGINEERING_REQUIREMENTS_LOCK_v1.md
+ create mode 100644 docs/RRL_FER_PHASE_PLAN_v1.md
+ create mode 100644 docs/RRL_FER_RESEARCH_REQUIREMENTS_LOCK_v1.md
+ create mode 100644 environment/conda-explicit-lock.txt
+ create mode 100644 environment/conda-package-list.txt
+ create mode 100644 environment/environment.yml
+ create mode 100644 environment/environment_audit.txt
+ create mode 100644 environment/pip-check.txt
+ create mode 100644 environment/pip-freeze-lock.txt
+ create mode 100644 environment/requirements.txt
+ create mode 100644 pyproject.toml
+ create mode 100644 runs/checkpoints/.gitkeep
+ create mode 100644 runs/logs/.gitkeep
+ create mode 100644 runs/results/.gitkeep
+ create mode 100755 scripts/setup/phase0d_lock_provenance_environment.sh
+ create mode 100755 scripts/setup/phase0e_create_requirements_locks.sh
+ create mode 100755 scripts/setup/phase0f_initialize_repository.sh
+ create mode 100644 src/rrlfer/__init__.py
+ create mode 100644 src/rrlfer/evaluation/__init__.py
+ create mode 100644 src/rrlfer/models/__init__.py
+ create mode 100644 src/rrlfer/training/__init__.py
+ create mode 100644 src/rrlfer/utils/__init__.py
+ create mode 100644 src/rrlfer/version.py
+ create mode 100644 third_party/posterv2_locked/BASELINE_GIT_REVISION.txt
+ create mode 100644 third_party/posterv2_locked/PROVENANCE.md
+ create mode 100644 third_party/posterv2_locked/SHA256SUMS
+ create mode 100644 third_party/posterv2_locked/SOURCE_MAP.tsv
+ create mode 100644 third_party/posterv2_locked/data_preprocessing/sam.py
+ create mode 100644 third_party/posterv2_locked/datasets/__init__.py
+ create mode 100644 third_party/posterv2_locked/datasets/affectnet8_manifest.py
+ create mode 100644 third_party/posterv2_locked/datasets/affectnet_manifest.py
+ create mode 100644 third_party/posterv2_locked/datasets/expw_manifest.py
+ create mode 100644 third_party/posterv2_locked/datasets/fer2013_manifest.py
+ create mode 100644 third_party/posterv2_locked/datasets/rafdb_manifest.py
+ create mode 100644 third_party/posterv2_locked/evaluation/fer_metrics.py
+ create mode 100644 third_party/posterv2_locked/models/PosterV2_7cls.py
+ create mode 100644 third_party/posterv2_locked/models/PosterV2_8cls.py
+ create mode 100644 third_party/posterv2_locked/models/ir50.py
+ create mode 100644 third_party/posterv2_locked/models/mobilefacenet.py
+ create mode 100644 third_party/posterv2_locked/models/pretrained_loader.py
+ create mode 100644 third_party/posterv2_locked/models/vit_model.py
+ create mode 100644 third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py
+ create mode 100644 third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py
+ create mode 100644 third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py
+ create mode 100644 third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py
+ create mode 100644 third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py
+
+===== FOUNDATION TAG =====
+
+===== FINAL REPOSITORY CHECK =====
+ M audits/phase0f_repository_run.txt
+ee2b4e9 (HEAD -> main, tag: rrlfer-foundation-v1) Initialize locked RRL-FER research foundation
+rrlfer-foundation-v1
+
+===== FINAL STATUS =====
+PASS
+Commit: ee2b4e90c7142ed85a8efbd6921d981e26888078
+Tag: rrlfer-foundation-v1
+Summary: /home/hifza/RRL_FER/audits/phase0/phase0f_summary.txt

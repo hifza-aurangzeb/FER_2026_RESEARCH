@@ -1,0 +1,46 @@
+{
+  "contract": {
+    "allowed_unused_cross_variant_differences": [
+      "output_layer.3.bias",
+      "output_layer.3.weight"
+    ],
+    "component_pretraining_only": true,
+    "full_ir50_state_identical": false,
+    "full_posterv2_checkpoint_loaded": false,
+    "ir50_active_parameter_coverage": 1.0,
+    "mobilefacenet_frozen": true,
+    "mobilefacenet_strict_state_equality": true,
+    "resume_checkpoint_is_separate": true,
+    "same_active_ir50_state_across_variants": true,
+    "same_mobilefacenet_state_across_variants": true,
+    "unexpected_active_differences": []
+  },
+  "lock_version": "posterv2_component_initialization_v1",
+  "source_audit": "audits/phase3/phase3h2_component_initialization_preflight.json",
+  "sources": {
+    "poster7": {
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_7cls.py",
+      "sha256": "68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f"
+    },
+    "poster8": {
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_8cls.py",
+      "sha256": "0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674"
+    },
+    "pretrained_loader": {
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/pretrained_loader.py",
+      "sha256": "83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7"
+    }
+  },
+  "weights": {
+    "ir50": {
+      "path": "/home/hifza/POSTER_V2/models/pretrain/ir50.pth",
+      "sha256": "f696a1d2216439c05dec042b42249a1c835f4a2106b91e14fbf09ed0fbd8acfa",
+      "size_bytes": 174472765
+    },
+    "mobilefacenet": {
+      "path": "/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar",
+      "sha256": "b994af026bfddbafc507a6f1c8737a9896bab20ed2b0cfb6ae90b81736970313",
+      "size_bytes": 12281146
+    }
+  }
+}

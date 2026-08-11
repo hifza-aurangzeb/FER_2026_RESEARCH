@@ -1,0 +1,1850 @@
+===== RRL-FER PHASE 1A STATIC ADAPTATION AUDIT =====
+DATE=2026-08-05T22:05:10+08:00
+PROJECT=/home/hifza/RRL_FER
+ENVIRONMENT=rrlfer
+BRANCH=phase1/baseline-adaptation
+REVISION=0a9eeca7964a2cef902c31bf45a16fdc33172ca3
+
+===== LOCK VERIFICATION =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/BASELINE_GIT_REVISION.txt: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/data_preprocessing/sam.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/__init__.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py: OK
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py: OK
+
+===== VENDORED PYTHON INVENTORY =====
+data_preprocessing/sam.py
+datasets/affectnet8_manifest.py
+datasets/affectnet_manifest.py
+datasets/expw_manifest.py
+datasets/fer2013_manifest.py
+datasets/__init__.py
+datasets/rafdb_manifest.py
+evaluation/fer_metrics.py
+models/ir50.py
+models/mobilefacenet.py
+models/PosterV2_7cls.py
+models/PosterV2_8cls.py
+models/pretrained_loader.py
+models/vit_model.py
+training_reference/main_affectnet7_locked_full_eval.py
+training_reference/main_affectnet8_locked_full_eval.py
+training_reference/main_expw_locked_full_eval.py
+training_reference/main_fer2013_locked_full_eval.py
+training_reference/main_rafdb_official_code_full_eval.py
+
+===== IMPORT DEPENDENCY AUDIT =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:1:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:2:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:3:from torch.nn import functional as F
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:4:from .mobilefacenet import MobileFaceNet
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:5:from .ir50 import Backbone
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:6:from .pretrained_loader import load_ir50_pretrained
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:7:from .vit_model import VisionTransformer, PatchEmbed
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:8:from timm.models.layers import trunc_normal_, DropPath
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:9:from thop import profile
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:13:    import collections
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:1:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:2:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:3:from torch.nn import functional as F
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:4:from .mobilefacenet import MobileFaceNet
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:5:from .ir50 import Backbone
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:6:from .pretrained_loader import load_ir50_pretrained
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:7:from .vit_model_8 import VisionTransformer, PatchEmbed
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:8:from timm.models.layers import trunc_normal_, DropPath
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:9:from thop import profile
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:12:    import collections
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:1:from torch.nn import Linear, Conv2d, BatchNorm1d, BatchNorm2d, PReLU, ReLU, Sigmoid, Dropout2d, Dropout, AvgPool2d, \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:3:import torch.nn.functional as F
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:4:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:5:from collections import namedtuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:6:import math
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:7:import pdb
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:211:    import collections
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:1:from torch.nn import Linear, Conv2d, BatchNorm1d, BatchNorm2d, PReLU, ReLU, Sigmoid, Dropout2d, Dropout, AvgPool2d, \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:3:import torch.nn.functional as F
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:4:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:5:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:6:from collections import namedtuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:7:import math
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:8:import pdb
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:5:from functools import partial
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:6:from collections import OrderedDict
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:8:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:9:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:10:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:11:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:12:import torch.nn.functional as F
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:13:import torch.hub
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:14:from functools import partial
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:19:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:20:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:21:import torch.nn.functional as F
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:22:import torch.hub
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:23:from functools import partial
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:24:import math
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:26:from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:27:from timm.models.registry import register_model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:28:from timm.models.vision_transformer import _cfg, Mlp, Block
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:310:    import collections
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:1:from typing import Any, Dict
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:3:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:4:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/data_preprocessing/sam.py:1:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py:1:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py:2:from typing import Callable, Dict, List, Optional, Union
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py:4:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py:5:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py:6:from PIL import Image
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py:7:from torch.utils.data import Dataset
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py:1:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py:2:from typing import Callable, Dict, List, Optional, Union
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py:4:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py:5:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py:6:from PIL import Image
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py:7:from torch.utils.data import Dataset
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py:1:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py:2:from typing import Callable, Dict, List, Optional, Union
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py:4:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py:5:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py:6:from PIL import Image
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py:7:from torch.utils.data import Dataset
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py:1:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py:2:from typing import Callable, Dict, List, Optional, Union
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py:4:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py:5:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py:6:from PIL import Image
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py:7:from torch.utils.data import Dataset
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py:1:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py:2:from typing import Callable, Dict, List, Optional, Union
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py:4:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py:5:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py:6:from PIL import Image
+/home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py:7:from torch.utils.data import Dataset
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:1:import json
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:2:import math
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:3:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:4:from typing import Dict, Optional, Sequence, Tuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:6:import matplotlib.pyplot as plt
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:7:import numpy as np
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:8:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py:9:from sklearn.metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:1:import argparse
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:2:import json
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:3:import os
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:4:import random
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:5:import sys
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:6:import time
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:7:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:8:from typing import Dict, Optional, Tuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:10:import numpy as np
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:11:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:12:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:13:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:14:import torchvision.transforms as transforms
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:15:from torch.utils.data import DataLoader
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:16:from torchsampler import ImbalancedDatasetSampler
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:18:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:19:from datasets.affectnet_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:23:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:27:from models.PosterV2_7cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:1:import argparse
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:2:import json
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:3:import os
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:4:import random
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:5:import sys
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:6:import time
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:7:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:8:from typing import Dict, Optional, Tuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:10:import numpy as np
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:11:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:12:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:13:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:14:import torchvision.transforms as transforms
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:15:from torch.utils.data import DataLoader
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:16:from torchsampler import ImbalancedDatasetSampler
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:18:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:19:from datasets.affectnet8_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:23:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:27:from models.PosterV2_8cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:1:import argparse
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:2:import json
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:3:import os
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:4:import random
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:5:import sys
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:6:import time
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:7:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:8:from typing import Dict, Optional, Tuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:10:import numpy as np
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:11:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:12:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:13:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:14:import torchvision.transforms as transforms
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:15:from torch.utils.data import DataLoader
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:17:from datasets.rafdb_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:21:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:25:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:26:from models.PosterV2_7cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:1:import argparse
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:2:import json
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:3:import os
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:4:import random
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:5:import sys
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:6:import time
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:7:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:8:from typing import Dict, Optional, Tuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:10:import numpy as np
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:11:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:12:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:13:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:14:import torchvision.transforms as transforms
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:15:from torch.utils.data import DataLoader
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:17:from datasets.fer2013_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:21:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:25:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:26:from models.PosterV2_7cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:1:import argparse
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:2:import json
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:3:import os
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:4:import random
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:5:import sys
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:6:import time
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:7:from pathlib import Path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:8:from typing import Dict, Optional, Tuple
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:10:import numpy as np
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:11:import pandas as pd
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:12:import torch
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:13:import torch.nn as nn
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:14:import torchvision.transforms as transforms
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:15:from torch.utils.data import DataLoader
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:17:from datasets.expw_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:21:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:25:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:26:from models.PosterV2_7cls import pyramid_trans_expr2
+
+===== INTERNAL POSTERV2 IMPORTS =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:18:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:19:from datasets.affectnet_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:23:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:27:from models.PosterV2_7cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:18:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:19:from datasets.affectnet8_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:23:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:27:from models.PosterV2_8cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:17:from datasets.rafdb_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:21:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:25:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:26:from models.PosterV2_7cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:17:from datasets.fer2013_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:21:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:25:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:26:from models.PosterV2_7cls import pyramid_trans_expr2
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:17:from datasets.expw_manifest import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:21:from evaluation.fer_metrics import (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:25:from data_preprocessing.sam import SAM
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:26:from models.PosterV2_7cls import pyramid_trans_expr2
+
+===== HARD-CODED PATH AUDIT =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:251:        face_landback_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:261:        ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:249:        face_landback_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:259:        ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:364:#         # face_landback_checkpoint = torch.load('./models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:376:#         # checkpoint = torch.load('./checkpoint/Pretrained_on_MSCeleb.pth.tar')
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:432:#         # face_landback_checkpoint = torch.load('./models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:565:        # ir_checkpoint = torch.load('./models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:38:        default="/home/hifza/Datasets/FER_locked/AffectNet",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:44:            "/home/hifza/Datasets/FER_RAW/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:51:        default="results/posterv2_affectnet7_seed42",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:38:        default="/home/hifza/Datasets/FER_locked/AffectNet",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:44:            "/home/hifza/Datasets/FER_RAW/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:51:        default="results/posterv2_affectnet8_seed42",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:37:        default="/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:43:            "/home/hifza/Datasets/FER_locked/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:50:        default="results/posterv2_rafdb_seed42",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:37:        default="/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:43:            "/home/hifza/Datasets/FER_locked/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:50:        default="results/posterv2_fer2013_seed42",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:37:        default="/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:43:            "/home/hifza/Datasets/FER_locked/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:50:        default="results/posterv2_expw_seed42",
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:2:models/PosterV2_7cls.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/PosterV2_7cls.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:3:models/PosterV2_8cls.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/PosterV2_8cls.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:4:models/ir50.py	/home/hifza/POSTER_V2/models/ir50.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:5:models/mobilefacenet.py	/home/hifza/POSTER_V2/models/mobilefacenet.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:6:models/vit_model.py	/home/hifza/POSTER_V2/models/vit_model.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:7:models/pretrained_loader.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/pretrained_loader.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:8:data_preprocessing/sam.py	/home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/sam.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:9:datasets/	/home/hifza/POSTER_V2/datasets/
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:10:evaluation/fer_metrics.py	/home/hifza/POSTER_V2/evaluation/fer_metrics.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv:11:training_reference/	/home/hifza/POSTER_V2 controlled locked training entrypoints
+/home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md:5:`/home/hifza/POSTER_V2`
+/home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md:13:`/home/hifza/RRL_FER`
+/home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md:33:`/home/hifza/POSTER_V2`
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:1:77125e925ea409a1bba47ba9c72a03354244681452183cabfc85ab10e776ef42  /home/hifza/RRL_FER/third_party/posterv2_locked/BASELINE_GIT_REVISION.txt
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:2:cf849c7073558bab305f48eb19a39f92be812e17be78fc2658294121a54f3d3e  /home/hifza/RRL_FER/third_party/posterv2_locked/data_preprocessing/sam.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:3:3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6  /home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet8_manifest.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:4:5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1  /home/hifza/RRL_FER/third_party/posterv2_locked/datasets/affectnet_manifest.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:5:e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c  /home/hifza/RRL_FER/third_party/posterv2_locked/datasets/expw_manifest.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:6:cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110  /home/hifza/RRL_FER/third_party/posterv2_locked/datasets/fer2013_manifest.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:7:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/hifza/RRL_FER/third_party/posterv2_locked/datasets/__init__.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:8:d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e  /home/hifza/RRL_FER/third_party/posterv2_locked/datasets/rafdb_manifest.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:9:448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb  /home/hifza/RRL_FER/third_party/posterv2_locked/evaluation/fer_metrics.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:10:fc259ee95dc1a2fc999f000fbcf522d87f14905b40acf4bc487b7785b5dcee00  /home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:11:747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff  /home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:12:68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f  /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:13:0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674  /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:14:83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7  /home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:15:18a51b879a7ed5ea60c9b322d17ed64dac0b2fb4cad6c4d6c9d681afdb5f88f2  /home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:16:cf40f64f5c8c08f777485e63efc2cbe4725a94839e11e6bcfddfb9533d662762  /home/hifza/RRL_FER/third_party/posterv2_locked/PROVENANCE.md
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:17:e696ac283ca66ff9e4e8c95811512ee2150b635bd1b1ff99aad5754f63a93049  /home/hifza/RRL_FER/third_party/posterv2_locked/SOURCE_MAP.tsv
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:18:9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f  /home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:19:1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe  /home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:20:e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38  /home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:21:f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7  /home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py
+/home/hifza/RRL_FER/third_party/posterv2_locked/SHA256SUMS:22:78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa  /home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py
+
+===== CHECKPOINT AND WEIGHT-LOADING AUDIT =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:6:from .pretrained_loader import load_ir50_pretrained
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:12:def load_pretrained_weights(model, checkpoint):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:14:    if 'state_dict' in checkpoint:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:15:        state_dict = checkpoint['state_dict']
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:17:        state_dict = checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:18:    model_dict = model.state_dict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:19:    new_state_dict = collections.OrderedDict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:21:    for k, v in state_dict.items():
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:22:        # If the pretrained state_dict was saved as nn.DataParallel,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:27:            new_state_dict[k] = v
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:31:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:32:    model_dict.update(new_state_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:34:    model.load_state_dict(model_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:251:        face_landback_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:252:                                              map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:253:        self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:261:        ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:263:        self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:6:from .pretrained_loader import load_ir50_pretrained
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:11:def load_pretrained_weights(model, checkpoint):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:13:    if 'state_dict' in checkpoint:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:14:        state_dict = checkpoint['state_dict']
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:16:        state_dict = checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:17:    model_dict = model.state_dict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:18:    new_state_dict = collections.OrderedDict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:20:    for k, v in state_dict.items():
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:21:        # If the pretrained state_dict was saved as nn.DataParallel,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:26:            new_state_dict[k] = v
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:30:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:31:    model_dict.update(new_state_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:33:    model.load_state_dict(model_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:249:        face_landback_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:250:                                              map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:251:        self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:259:        ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:261:        self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:210:def load_pretrained_weights(model, checkpoint):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:212:    if 'state_dict' in checkpoint:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:213:        state_dict = checkpoint['state_dict']
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:215:        state_dict = checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:216:    model_dict = model.state_dict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:217:    new_state_dict = collections.OrderedDict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:219:    for i, (k, v) in enumerate(state_dict.items()):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:222:        # If the pretrained state_dict was saved as nn.DataParallel,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:228:            new_state_dict[k] = v
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:233:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:234:    model_dict.update(new_state_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:235:    model.load_state_dict(model_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:240:# ir_checkpoint = torch.load(r'C:\Users\86187\Desktop\project\mixfacial\models\pretrain\new_ir50.pth')
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:243:# ir_checkpoint = torch.load(r'C:\Users\86187\Desktop\project\mixfacial\models\pretrain\ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:244:# for (k1, v1), (k2, v2) in zip(model.state_dict().items(), ir_checkpoint.items()):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:246:#     model.state_dict()[k1] = v2
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:248:# torch.save(model.state_dict(), r'C:\Users\86187\Desktop\project\mixfacial\models\pretrain\new_ir50.pth')
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:259:# ir_checkpoint = torch.load(r'C:\Users\86187\Desktop\project\mixfacial\models\pretrain\ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:261:# for k, v in ir_checkpoint.items():
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:268:# # ir_checkpoint = ir_checkpoint["model"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:269:# model = load_pretrained_weights(model, ir_checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:309:def load_pretrained_weights(model, checkpoint):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:311:    if 'state_dict' in checkpoint:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:312:        state_dict = checkpoint['state_dict']
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:314:        state_dict = checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:315:    model_dict = model.state_dict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:316:    new_state_dict = collections.OrderedDict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:318:    for k, v in state_dict.items():
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:319:        # If the pretrained state_dict was saved as nn.DataParallel,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:324:            new_state_dict[k] = v
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:328:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:329:    model_dict.update(new_state_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:331:    model.load_state_dict(model_dict)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:364:#         # face_landback_checkpoint = torch.load('./models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:365:#         # self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:372:#         # ir_checkpoint = torch.load(r'F:\0815crossvit\vision_transformer\models\pretrain\Pretrained_on_MSCeleb.pth.tar',
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:373:#         #                          map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:374:#         # ir_checkpoint = ir_checkpoint['state_dict']
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:375:#         # self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:376:#         # checkpoint = torch.load('./checkpoint/Pretrained_on_MSCeleb.pth.tar')
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:377:#         # pre_trained_dict = checkpoint['state_dict']
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:378:#         # IR20.load_state_dict(ir_checkpoint, strict=False)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:379:#         # self.IR = load_pretrained_weights(IR, ir_checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:432:#         # face_landback_checkpoint = torch.load('./models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:433:#         # self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:442:#         # ir_checkpoint = torch.load(r'F:\0815crossvit\vision_transformer\models\pretrain\ir50.pth',
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:443:#         #                            map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:444:#         # # ir_checkpoint = ir_checkpoint["model"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:445:#         # self.ir_back = load_pretrained_weights(self.ir_back, ir_checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:446:#         # load_state_dict(checkpoint_model, strict=False)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:565:        # ir_checkpoint = torch.load('./models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:566:        # # ir_checkpoint = ir_checkpoint["model"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:567:        # self.ir_back = load_pretrained_weights(self.ir_back, ir_checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:7:def _extract_state_dict(checkpoint: Any) -> Dict[str, torch.Tensor]:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:8:    if isinstance(checkpoint, dict) and "state_dict" in checkpoint:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:9:        checkpoint = checkpoint["state_dict"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:11:    if not isinstance(checkpoint, dict):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:13:            f"Expected checkpoint dictionary, received {type(checkpoint)}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:18:    for key, value in checkpoint.items():
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:29:    Convert the original ArcFace IR50 checkpoint naming:
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:73:def load_ir50_pretrained(
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:75:    checkpoint: Any,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:77:    checkpoint_state = _extract_state_dict(checkpoint)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:78:    model_state = model.state_dict()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:81:    skipped_checkpoint_keys = []
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:84:    for checkpoint_key, value in checkpoint_state.items():
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:85:        model_key = _map_ir50_key(checkpoint_key)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:88:            skipped_checkpoint_keys.append(checkpoint_key)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:92:            skipped_checkpoint_keys.append(checkpoint_key)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:98:                    checkpoint_key,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:108:    incompatible = model.load_state_dict(mapped_state, strict=False)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:127:            "IR50 checkpoint shape mismatches were found:\n" + preview
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:140:    print("IR50 pretrained loading:")
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:146:    print(f"  Skipped checkpoint tensors: {len(skipped_checkpoint_keys)}")
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:71:        help="Resume full training checkpoint.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:77:        help="Evaluate a checkpoint without training.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:451:def build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:464:        "state_dict": model.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:465:        "optimizer": optimizer.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:466:        "scheduler": scheduler.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:479:def load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:480:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:486:    checkpoint = torch.load(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:487:        checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:488:        map_location=device,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:491:    model.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:492:        checkpoint["state_dict"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:497:        and "optimizer" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:499:        optimizer.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:500:            checkpoint["optimizer"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:505:        and "scheduler" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:507:        scheduler.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:508:            checkpoint["scheduler"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:511:    return checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:530:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:534:    checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:535:        checkpoint_path=checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:564:    saved_metrics["checkpoint"] = str(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:565:        checkpoint_path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:567:    saved_metrics["checkpoint_epoch"] = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:568:        checkpoint["epoch"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:593:    checkpoint_dir = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:594:        output_dir / "checkpoints"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:600:    checkpoint_dir.mkdir(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:688:            checkpoint_path=Path(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:715:        checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:716:            checkpoint_path=args.resume,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:724:            int(checkpoint["epoch"]) + 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:727:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:733:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:739:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:905:        checkpoint_state = build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:920:            checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:921:            checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:922:            / "last_checkpoint.pth",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:927:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:928:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:934:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:935:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:991:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:995:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:1008:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:1022:            "Best-accuracy checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:1033:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:1047:            "Best-Macro-F1 checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:71:        help="Resume full training checkpoint.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:77:        help="Evaluate a checkpoint without training.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:451:def build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:464:        "state_dict": model.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:465:        "optimizer": optimizer.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:466:        "scheduler": scheduler.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:479:def load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:480:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:486:    checkpoint = torch.load(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:487:        checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:488:        map_location=device,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:491:    model.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:492:        checkpoint["state_dict"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:497:        and "optimizer" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:499:        optimizer.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:500:            checkpoint["optimizer"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:505:        and "scheduler" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:507:        scheduler.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:508:            checkpoint["scheduler"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:511:    return checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:530:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:534:    checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:535:        checkpoint_path=checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:564:    saved_metrics["checkpoint"] = str(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:565:        checkpoint_path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:567:    saved_metrics["checkpoint_epoch"] = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:568:        checkpoint["epoch"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:593:    checkpoint_dir = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:594:        output_dir / "checkpoints"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:600:    checkpoint_dir.mkdir(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:688:            checkpoint_path=Path(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:715:        checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:716:            checkpoint_path=args.resume,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:724:            int(checkpoint["epoch"]) + 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:727:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:733:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:739:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:905:        checkpoint_state = build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:920:            checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:921:            checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:922:            / "last_checkpoint.pth",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:927:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:928:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:934:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:935:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:991:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:995:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:1008:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:1022:            "Best-accuracy checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:1033:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:1047:            "Best-Macro-F1 checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:69:        help="Resume full training checkpoint.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:75:        help="Evaluate a checkpoint without training.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:443:def build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:456:        "state_dict": model.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:457:        "optimizer": optimizer.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:458:        "scheduler": scheduler.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:471:def load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:472:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:478:    checkpoint = torch.load(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:479:        checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:480:        map_location=device,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:483:    model.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:484:        checkpoint["state_dict"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:489:        and "optimizer" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:491:        optimizer.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:492:            checkpoint["optimizer"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:497:        and "scheduler" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:499:        scheduler.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:500:            checkpoint["scheduler"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:503:    return checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:522:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:526:    checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:527:        checkpoint_path=checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:556:    saved_metrics["checkpoint"] = str(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:557:        checkpoint_path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:559:    saved_metrics["checkpoint_epoch"] = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:560:        checkpoint["epoch"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:585:    checkpoint_dir = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:586:        output_dir / "checkpoints"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:592:    checkpoint_dir.mkdir(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:680:            checkpoint_path=Path(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:707:        checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:708:            checkpoint_path=args.resume,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:716:            int(checkpoint["epoch"]) + 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:719:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:725:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:731:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:897:        checkpoint_state = build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:912:            checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:913:            checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:914:            / "last_checkpoint.pth",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:919:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:920:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:926:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:927:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:983:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:987:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:1000:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:1014:            "Best-accuracy checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:1025:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:1039:            "Best-Macro-F1 checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:69:        help="Resume full training checkpoint.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:75:        help="Evaluate a checkpoint without training.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:447:def build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:460:        "state_dict": model.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:461:        "optimizer": optimizer.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:462:        "scheduler": scheduler.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:475:def load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:476:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:482:    checkpoint = torch.load(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:483:        checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:484:        map_location=device,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:487:    model.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:488:        checkpoint["state_dict"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:493:        and "optimizer" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:495:        optimizer.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:496:            checkpoint["optimizer"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:501:        and "scheduler" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:503:        scheduler.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:504:            checkpoint["scheduler"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:507:    return checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:526:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:530:    checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:531:        checkpoint_path=checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:560:    saved_metrics["checkpoint"] = str(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:561:        checkpoint_path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:563:    saved_metrics["checkpoint_epoch"] = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:564:        checkpoint["epoch"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:589:    checkpoint_dir = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:590:        output_dir / "checkpoints"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:596:    checkpoint_dir.mkdir(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:684:            checkpoint_path=Path(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:711:        checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:712:            checkpoint_path=args.resume,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:720:            int(checkpoint["epoch"]) + 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:723:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:729:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:735:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:901:        checkpoint_state = build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:916:            checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:917:            checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:918:            / "last_checkpoint.pth",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:923:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:924:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:930:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:931:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:987:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:991:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:1004:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:1018:            "Best-accuracy checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:1029:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:1043:            "Best-Macro-F1 checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:69:        help="Resume full training checkpoint.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:75:        help="Evaluate a checkpoint without training.",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:447:def build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:460:        "state_dict": model.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:461:        "optimizer": optimizer.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:462:        "scheduler": scheduler.state_dict(),
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:475:def load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:476:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:482:    checkpoint = torch.load(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:483:        checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:484:        map_location=device,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:487:    model.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:488:        checkpoint["state_dict"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:493:        and "optimizer" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:495:        optimizer.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:496:            checkpoint["optimizer"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:501:        and "scheduler" in checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:503:        scheduler.load_state_dict(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:504:            checkpoint["scheduler"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:507:    return checkpoint
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:526:    checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:530:    checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:531:        checkpoint_path=checkpoint_path,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:560:    saved_metrics["checkpoint"] = str(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:561:        checkpoint_path
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:563:    saved_metrics["checkpoint_epoch"] = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:564:        checkpoint["epoch"]
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:589:    checkpoint_dir = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:590:        output_dir / "checkpoints"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:596:    checkpoint_dir.mkdir(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:684:            checkpoint_path=Path(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:711:        checkpoint = load_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:712:            checkpoint_path=args.resume,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:720:            int(checkpoint["epoch"]) + 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:723:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:729:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:735:            checkpoint.get(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:901:        checkpoint_state = build_checkpoint(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:916:            checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:917:            checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:918:            / "last_checkpoint.pth",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:923:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:924:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:930:                checkpoint_state,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:931:                checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:987:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:991:        checkpoint_dir
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:1004:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:1018:            "Best-accuracy checkpoint:",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:1029:                checkpoint_path=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:1043:            "Best-Macro-F1 checkpoint:",
+
+===== MODEL CLASSES AND FORWARD METHODS =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:52:class window(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:57:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:68:class WindowAttentionGlobal(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:120:    def forward(self, x, q_global):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:162:class Mlp(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:190:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:214:class feedforward(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:228:    def forward(self, attn_windows, shortcut):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:238:class pyramid_trans_expr2(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:287:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:51:class window(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:56:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:67:class WindowAttentionGlobal(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:119:    def forward(self, x, q_global):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:161:class Mlp(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:189:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:213:class feedforward(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:227:    def forward(self, attn_windows, shortcut):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:236:class pyramid_trans_expr2(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:285:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:12:class Flatten(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:13:    def forward(self, input):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:23:class SEModule(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:34:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:46:class bottleneck_IR(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:60:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:73:class bottleneck_IR_SE(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:91:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:97:class Bottleneck(namedtuple('Block', ['in_channel', 'depth', 'stride'])):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:144:class Backbone(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:198:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:13:class Flatten(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:14:    def forward(self, input):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:20:class Conv_block(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:28:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:35:class Linear_block(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:42:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:48:class Depth_Wise(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:56:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:69:class Residual(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:78:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:82:class GNAP(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:91:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:103:class GDC(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:112:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:120:class MobileFaceNet(Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:155:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:62:class BasicBlock(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:76:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:94:class DropPath(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:103:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:107:class PatchEmbed(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:124:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:137:class Attention(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:155:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:195:class AttentionBlock(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:212:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:232:class Mlp(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:246:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:255:class Block(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:280:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:298:class ClassificationHead(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:303:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:335:class eca_block(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:345:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:480:class eca_block(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:490:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:496:class SE_block(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:504:    def forward(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:513:class VisionTransformer(nn.Module):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:609:    def forward_features(self, x):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:629:    def forward(self, x):
+
+===== MODEL RETURN STATEMENTS =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:36:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:50:    return windows
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:66:        return x_windows, shortcut
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:142:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:152:    return x.permute(0, 2, 3, 1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:155:    return x.permute(0, 3, 1, 2)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:160:    return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:196:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:212:    return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:235:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:315:        return out
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:35:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:49:    return windows
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:65:        return x_windows, shortcut
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:141:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:151:    return x.permute(0, 2, 3, 1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:154:    return x.permute(0, 3, 1, 2)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:159:    return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:195:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:211:    return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:234:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:312:        return out
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:14:        return input.view(input.size(0), -1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:20:    return output
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:41:        return module_input * x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:70:        return res + shortcut
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:94:        return res + shortcut
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:103:    return [Bottleneck(in_channel, depth, stride)] + [Bottleneck(depth, depth, 1) for i in range(num_units - 1)]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:141:    return blocks1, blocks2, blocks3
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:208:        return x1, x2, x3
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:237:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:15:        return input.view(input.size(0), -1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:32:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:45:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:66:        return output
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:79:        return self.model(x)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:100:        return feature
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:117:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py:174:        return out3, out4, conv_features
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:34:    return nn.Conv2d(in_planes, out_planes, kernel_size=3, stride=stride,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:40:    return nn.Conv2d(in_planes, out_planes, kernel_size=1, stride=stride, bias=False)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:53:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:59:    return output
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:91:        return out
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:104:        return drop_path(x, self.drop_prob, self.training)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:134:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:192:        return x_img
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:229:        return out
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:252:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:295:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:306:        return y_hat
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:333:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:349:        return x * y.expand_as(x)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:494:        return x * y.expand_as(x)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:510:        return x
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:625:            return self.pre_logits(x[:, 0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:627:            return x[:, 0], x[:, 1]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:674:        return x1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:710:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:727:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:744:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:761:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:778:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:795:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:812:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:828:    return model
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:24:    return clean_state
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:43:        return key
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:46:        return None
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:51:        return None
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:56:        return None
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:61:        return f"body1.{block_index}.{suffix}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:64:        return f"body2.{block_index - 3}.{suffix}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:67:        return f"body3.{block_index - 7}.{suffix}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:70:    return None
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py:148:    return model
+
+===== SEVEN-CLASS VS EIGHT-CLASS DIFF =====
+--- /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py	2026-08-05 21:51:28.232589266 +0800
++++ /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py	2026-08-05 21:51:28.233589305 +0800
+@@ -4,11 +4,10 @@
+ from .mobilefacenet import MobileFaceNet
+ from .ir50 import Backbone
+ from .pretrained_loader import load_ir50_pretrained
+-from .vit_model import VisionTransformer, PatchEmbed
++from .vit_model_8 import VisionTransformer, PatchEmbed
+ from timm.models.layers import trunc_normal_, DropPath
+ from thop import profile
+ 
+-
+ def load_pretrained_weights(model, checkpoint):
+     import collections
+     if 'state_dict' in checkpoint:
+@@ -234,9 +233,8 @@
+         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+         return x
+ 
+-
+ class pyramid_trans_expr2(nn.Module):
+-    def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
++    def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+         super().__init__()
+ 
+         self.img_size = img_size
+@@ -248,17 +246,17 @@
+         self.window_size = window_size
+         self.N = [win * win for win in window_size]
+         self.face_landback = MobileFaceNet([112, 112], 136)
+-        face_landback_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
++        face_landback_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+                                               map_location=lambda storage, loc: storage)
+         self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+ 
+         for param in self.face_landback.parameters():
+             param.requires_grad = False
+ 
+-        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim)
++        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim, num_classes=num_classes)
+ 
+         self.ir_back = Backbone(50, 0.0, 'ir')
+-        ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
++        ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+ 
+         self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+ 
+@@ -295,7 +293,6 @@
+                      _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+ 
+         x_ir1, x_ir2, x_ir3 = self.ir_back(x)
+-    
+         x_ir1, x_ir2, x_ir3 = self.conv1(x_ir1), self.conv2(x_ir2), self.conv3(x_ir3)
+         x_window1, shortcut1 = self.window1(x_ir1)
+         x_window2, shortcut2 = self.window2(x_ir2)
+@@ -318,6 +315,4 @@
+     model = pyramid_trans_expr2()
+     img = torch.rand(size=(1,3,224,224))
+     flops, params = profile(model, inputs=(img,))
+-    print(f'flops:{flops/1000**3}G,params:{params/1000**2}M')
+-
+-
++    print(f'flops:{flops/1000**3}G,params:{params/1000**2}M')
+\ No newline at end of file
+
+===== MODEL SOURCE LINE COUNTS =====
+  323 /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py
+  317 /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py
+  271 /home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py
+  193 /home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py
+  828 /home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py
+  148 /home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py
+ 2080 total
+
+===== CONFIGURATION-LIKE CONSTANTS =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:38:def window_partition(x, window_size, h_w, w_w):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:42:        window_size: window size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:45:        local window features (num_windows*B, window_size, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:48:    x = x.view(B, h_w, window_size, w_w, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:49:    windows = x.permute(0, 1, 3, 2, 4, 5).contiguous().view(-1, window_size, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:53:    def __init__(self, window_size, dim):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:55:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:62:        h_w = int(torch.div(H, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:63:        w_w = int(torch.div(W, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:64:        x_windows = window_partition(x, self.window_size, h_w, w_w)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:65:        x_windows = x_windows.view(-1, self.window_size * self.window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:76:                 num_heads,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:77:                 window_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:86:            num_heads: number of attention head.
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:87:            window_size: window size.
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:95:        window_size = (window_size, window_size)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:96:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:97:        self.num_heads = num_heads
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:98:        head_dim = torch.div(dim, num_heads)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:101:            torch.zeros((2 * window_size[0] - 1) * (2 * window_size[1] - 1), num_heads))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:102:        coords_h = torch.arange(self.window_size[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:103:        coords_w = torch.arange(self.window_size[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:108:        relative_coords[:, :, 0] += self.window_size[0] - 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:109:        relative_coords[:, :, 1] += self.window_size[1] - 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:110:        relative_coords[:, :, 0] *= 2 * self.window_size[1] - 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:125:        head_dim = int(torch.div(C, self.num_heads).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:127:        kv = self.qkv(x).reshape(B_, N, 2, self.num_heads, head_dim).permute(2, 0, 3, 1, 4)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:130:        q = q_global.reshape(B_, self.num_heads, N, head_dim)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:134:            self.window_size[0] * self.window_size[1], self.window_size[0] * self.window_size[1], -1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:157:def _to_query(x, N, num_heads, dim_head):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:159:    x = x.reshape(B, 1, N, num_heads, dim_head).permute(0, 1, 3, 2, 4)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:198:def window_reverse(windows, window_size, H, W, h_w, w_w):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:201:        windows: local window features (num_windows*B, window_size, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:202:        window_size: Window size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:209:    B = int(windows.shape[0] / (H * W / window_size / window_size))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:210:    x = windows.view(B, h_w, w_w, window_size, window_size, -1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:215:    def __init__(self, dim, window_size, mlp_ratio=4., act_layer=nn.GELU, drop=0., drop_path=0., layer_scale=None):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:219:            self.gamma1 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:220:            self.gamma2 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:222:            self.gamma1 = 1.0
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:223:            self.gamma2 = 1.0
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:224:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:230:        h_w = int(torch.div(H, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:231:        w_w = int(torch.div(W, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:232:        x = window_reverse(attn_windows, self.window_size, H, W, h_w, w_w)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:233:        x = shortcut + self.drop_path(self.gamma1 * x)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:234:        x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:239:    def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:242:        self.img_size = img_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:243:        self.num_heads = num_heads
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:245:        for num_head, dim in zip(num_heads, dims):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:247:        self.num_classes = num_classes
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:248:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:249:        self.N = [win * win for win in window_size]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:258:        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:265:        self.attn1 = WindowAttentionGlobal(dim=dims[0], num_heads=num_heads[0], window_size=window_size[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:266:        self.attn2 = WindowAttentionGlobal(dim=dims[1], num_heads=num_heads[1], window_size=window_size[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:267:        self.attn3 = WindowAttentionGlobal(dim=dims[2], num_heads=num_heads[2], window_size=window_size[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:268:        self.window1 = window(window_size=window_size[0], dim=dims[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:269:        self.window2 = window(window_size=window_size[1], dim=dims[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:270:        self.window3 = window(window_size=window_size[2], dim=dims[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:271:        self.conv1 = nn.Conv2d(in_channels=dims[0], out_channels=dims[0], kernel_size=3, stride=2, padding=1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:272:        self.conv2 = nn.Conv2d(in_channels=dims[1], out_channels=dims[1], kernel_size=3, stride=2, padding=1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:273:        self.conv3 = nn.Conv2d(in_channels=dims[2], out_channels=dims[2], kernel_size=3, stride=2, padding=1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:276:        self.ffn1 = feedforward(dim=dims[0], window_size=window_size[0], layer_scale=1e-5, drop_path=dpr[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:277:        self.ffn2 = feedforward(dim=dims[1], window_size=window_size[1], layer_scale=1e-5, drop_path=dpr[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:278:        self.ffn3 = feedforward(dim=dims[2], window_size=window_size[2], layer_scale=1e-5, drop_path=dpr[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:282:        self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:284:        self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:285:        self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:293:        q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:294:                     _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:295:                     _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:37:def window_partition(x, window_size, h_w, w_w):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:41:        window_size: window size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:44:        local window features (num_windows*B, window_size, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:47:    x = x.view(B, h_w, window_size, w_w, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:48:    windows = x.permute(0, 1, 3, 2, 4, 5).contiguous().view(-1, window_size, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:52:    def __init__(self, window_size, dim):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:54:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:61:        h_w = int(torch.div(H, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:62:        w_w = int(torch.div(W, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:63:        x_windows = window_partition(x, self.window_size, h_w, w_w)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:64:        x_windows = x_windows.view(-1, self.window_size * self.window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:75:                 num_heads,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:76:                 window_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:85:            num_heads: number of attention head.
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:86:            window_size: window size.
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:94:        window_size = (window_size, window_size)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:95:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:96:        self.num_heads = num_heads
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:97:        head_dim = torch.div(dim, num_heads)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:100:            torch.zeros((2 * window_size[0] - 1) * (2 * window_size[1] - 1), num_heads))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:101:        coords_h = torch.arange(self.window_size[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:102:        coords_w = torch.arange(self.window_size[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:107:        relative_coords[:, :, 0] += self.window_size[0] - 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:108:        relative_coords[:, :, 1] += self.window_size[1] - 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:109:        relative_coords[:, :, 0] *= 2 * self.window_size[1] - 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:124:        head_dim = int(torch.div(C, self.num_heads).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:126:        kv = self.qkv(x).reshape(B_, N, 2, self.num_heads, head_dim).permute(2, 0, 3, 1, 4)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:129:        q = q_global.reshape(B_, self.num_heads, N, head_dim)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:133:            self.window_size[0] * self.window_size[1], self.window_size[0] * self.window_size[1], -1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:156:def _to_query(x, N, num_heads, dim_head):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:158:    x = x.reshape(B, 1, N, num_heads, dim_head).permute(0, 1, 3, 2, 4)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:197:def window_reverse(windows, window_size, H, W, h_w, w_w):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:200:        windows: local window features (num_windows*B, window_size, window_size, C)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:201:        window_size: Window size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:208:    B = int(windows.shape[0] / (H * W / window_size / window_size))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:209:    x = windows.view(B, h_w, w_w, window_size, window_size, -1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:214:    def __init__(self, dim, window_size, mlp_ratio=4., act_layer=nn.GELU, drop=0., drop_path=0., layer_scale=None):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:218:            self.gamma1 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:219:            self.gamma2 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:221:            self.gamma1 = 1.0
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:222:            self.gamma2 = 1.0
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:223:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:229:        h_w = int(torch.div(H, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:230:        w_w = int(torch.div(W, self.window_size).item())
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:231:        x = window_reverse(attn_windows, self.window_size, H, W, h_w, w_w)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:232:        x = shortcut + self.drop_path(self.gamma1 * x)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:233:        x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:237:    def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:240:        self.img_size = img_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:241:        self.num_heads = num_heads
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:243:        for num_head, dim in zip(num_heads, dims):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:245:        self.num_classes = num_classes
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:246:        self.window_size = window_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:247:        self.N = [win * win for win in window_size]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:256:        self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim, num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:263:        self.attn1 = WindowAttentionGlobal(dim=dims[0], num_heads=num_heads[0], window_size=window_size[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:264:        self.attn2 = WindowAttentionGlobal(dim=dims[1], num_heads=num_heads[1], window_size=window_size[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:265:        self.attn3 = WindowAttentionGlobal(dim=dims[2], num_heads=num_heads[2], window_size=window_size[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:266:        self.window1 = window(window_size=window_size[0], dim=dims[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:267:        self.window2 = window(window_size=window_size[1], dim=dims[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:268:        self.window3 = window(window_size=window_size[2], dim=dims[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:269:        self.conv1 = nn.Conv2d(in_channels=dims[0], out_channels=dims[0], kernel_size=3, stride=2, padding=1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:270:        self.conv2 = nn.Conv2d(in_channels=dims[1], out_channels=dims[1], kernel_size=3, stride=2, padding=1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:271:        self.conv3 = nn.Conv2d(in_channels=dims[2], out_channels=dims[2], kernel_size=3, stride=2, padding=1)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:274:        self.ffn1 = feedforward(dim=dims[0], window_size=window_size[0], layer_scale=1e-5, drop_path=dpr[0])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:275:        self.ffn2 = feedforward(dim=dims[1], window_size=window_size[1], layer_scale=1e-5, drop_path=dpr[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:276:        self.ffn3 = feedforward(dim=dims[2], window_size=window_size[2], layer_scale=1e-5, drop_path=dpr[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:280:        self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:282:        self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:283:        self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:291:        q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:292:                     _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:293:                     _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:112:    def __init__(self, img_size=14, patch_size=16, in_c=256, embed_dim=768, norm_layer=None):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:114:        img_size = (img_size, img_size)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:116:        self.img_size = img_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:118:        self.grid_size = (img_size[0] // patch_size[0], img_size[1] // patch_size[1])
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:122:        self.norm = norm_layer(embed_dim) if norm_layer else nn.Identity()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:126:        # assert H == self.img_size[0] and W == self.img_size[1], \
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:127:        #     f"Input image size ({H}*{W}) doesn't match model ({self.img_size[0]}*{self.img_size[1]})."
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:140:                 num_heads=8,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:146:        self.num_heads = 8
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:148:        head_dim = dim // num_heads
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:157:        # [batch_size, num_patches + 1, total_embed_dim]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:160:        qkv = self.qkv(x_img).reshape(B, N, 3, self.num_heads, C // self.num_heads).permute(2, 0, 3, 1, 4)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:163:        # q = x_img.reshape(B, -1, self.num_heads, C // self.num_heads).permute(0, 2, 1, 3)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:173:        # # qkv(): -> [batch_size, num_patches + 1, 3 * total_embed_dim]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:174:        # # reshape: -> [batch_size, num_patches + 1, 3, num_heads, embed_dim_per_head]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:175:        # # permute: -> [3, batch_size, num_heads, num_patches + 1, embed_dim_per_head]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:176:        # qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, C // self.num_heads).permute(2, 0, 3, 1, 4)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:177:        # # [batch_size, num_heads, num_patches + 1, embed_dim_per_head]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:180:        # # transpose: -> [batch_size, num_heads, embed_dim_per_head, num_patches + 1]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:181:        # # @: multiply -> [batch_size, num_heads, num_patches + 1, num_patches + 1]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:186:        # # @: multiply -> [batch_size, num_heads, num_patches + 1, embed_dim_per_head]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:187:        # # transpose: -> [batch_size, num_patches + 1, num_heads, embed_dim_per_head]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:188:        # # reshape: -> [batch_size, num_patches + 1, total_embed_dim]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:258:                 num_heads,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:272:        self.attn = Attention(dim, in_chans=in_chans, num_heads=num_heads, qkv_bias=qkv_bias, qk_scale=qk_scale,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:336:    def __init__(self, channel=128, b=1, gamma=2):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:338:        kernel_size = int(abs((math.log(channel, 2) + b) / gamma))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:353:#     def __init__(self, img_size_=112, num_classes=7, layers=[2, 2, 2, 2]):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:356:#         self.img_size = img_size_
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:358:#         self.num_classes = num_classes
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:415:#     def __init__(self, img_size_=112, num_classes=7):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:425:#         self.img_size = img_size_
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:426:#         self.num_classes = num_classes
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:451:#         # self.pyramid_fuse = HyVisionTransformer(in_chans=49, q_chanel = 49, embed_dim=512,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:452:#         #                                      depth=depth, num_heads=8, mlp_ratio=2.,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:456:#         self.head = ClassificationHead(input_dim=768, target_dim=self.num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:481:    def __init__(self, channel=196, b=1, gamma=2):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:483:        kernel_size = int(abs((math.log(channel, 2) + b) / gamma))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:514:    def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=7,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:515:                 embed_dim=768, depth=6, num_heads=8, mlp_ratio=4.0, qkv_bias=True,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:521:            img_size (int, tuple): input image size
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:524:            num_classes (int): number of classes for classification head
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:525:            embed_dim (int): embedding dimension
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:527:            num_heads (int): number of attention heads
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:540:        self.num_classes = num_classes
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:541:        self.num_features = self.embed_dim = embed_dim  # num_features for consistency with other models
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:546:        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:547:        self.pos_embed = nn.Parameter(torch.zeros(1, in_c + 1, embed_dim))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:550:        self.se_block = SE_block(input_dim=embed_dim)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:553:        self.patch_embed = embed_layer(img_size=img_size, patch_size=patch_size, in_c=256, embed_dim=768)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:555:        self.head = ClassificationHead(input_dim=embed_dim, target_dim=self.num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:556:        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:557:        self.dist_token = nn.Parameter(torch.zeros(1, 1, embed_dim)) if distilled else None
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:558:        # self.pos_embed = nn.Parameter(torch.zeros(1, num_patches + self.num_tokens, embed_dim))
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:575:            Block(dim=embed_dim, in_chans=in_c, num_heads=num_heads, mlp_ratio=mlp_ratio, qkv_bias=qkv_bias,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:581:        self.norm = norm_layer(embed_dim)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:588:                ("fc", nn.Linear(embed_dim, representation_size)),
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:596:        # self.head = nn.Linear(self.num_features, num_classes) if num_classes > 0 else nn.Identity()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:599:            self.head_dist = nn.Linear(self.embed_dim, self.num_classes) if num_classes > 0 else nn.Identity()
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:610:        # [B, C, H, W] -> [B, num_patches, embed_dim]
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:695:def vit_base_patch16_224(num_classes: int = 7):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:702:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:704:                              embed_dim=768,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:706:                              num_heads=12,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:708:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:713:def vit_base_patch16_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:720:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:722:                              embed_dim=768,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:724:                              num_heads=12,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:726:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:730:def vit_base_patch32_224(num_classes: int = 1000):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:737:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:739:                              embed_dim=768,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:741:                              num_heads=12,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:743:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:747:def vit_base_patch32_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:754:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:756:                              embed_dim=768,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:758:                              num_heads=12,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:760:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:764:def vit_large_patch16_224(num_classes: int = 1000):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:771:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:773:                              embed_dim=1024,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:775:                              num_heads=16,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:777:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:781:def vit_large_patch16_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:788:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:790:                              embed_dim=1024,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:792:                              num_heads=16,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:794:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:798:def vit_large_patch32_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:805:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:807:                              embed_dim=1024,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:809:                              num_heads=16,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:811:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:815:def vit_huge_patch14_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:821:    model = VisionTransformer(img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:823:                              embed_dim=1280,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:825:                              num_heads=16,
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:827:                              num_classes=num_classes)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:54:    parser.add_argument("--epochs", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:55:    parser.add_argument("--patience", type=int, default=15)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:61:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:62:    parser.add_argument("--sam-rho", type=float, default=0.05)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:191:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:200:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:216:        img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:217:        num_classes=7,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:231:        lr=args.lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:232:        weight_decay=args.weight_decay,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:233:        rho=args.sam_rho,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:239:        gamma=args.scheduler_gamma,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:279:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:300:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:304:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:379:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:381:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:382:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:459:    epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:469:        "epochs_no_improve": epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:711:    epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:738:        epochs_no_improve = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:740:                "epochs_no_improve",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:760:        args.epochs + 1,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:762:        current_lr = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:768:            f"Epoch {epoch}/{args.epochs}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:810:            epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:812:            epochs_no_improve += 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:821:            "learning_rate": current_lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:890:            "epochs_no_improve": (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:891:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:913:            epochs_no_improve=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:914:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:977:            f"{epochs_no_improve}/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:978:            f"{args.patience}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:982:            epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:983:            >= args.patience
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:54:    parser.add_argument("--epochs", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:55:    parser.add_argument("--patience", type=int, default=15)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:61:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:62:    parser.add_argument("--sam-rho", type=float, default=0.05)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:191:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:200:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:216:        img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:217:        num_classes=8,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:231:        lr=args.lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:232:        weight_decay=args.weight_decay,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:233:        rho=args.sam_rho,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:239:        gamma=args.scheduler_gamma,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:279:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:300:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:304:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:379:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:381:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:382:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:459:    epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:469:        "epochs_no_improve": epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:711:    epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:738:        epochs_no_improve = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:740:                "epochs_no_improve",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:760:        args.epochs + 1,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:762:        current_lr = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:768:            f"Epoch {epoch}/{args.epochs}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:810:            epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:812:            epochs_no_improve += 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:821:            "learning_rate": current_lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:890:            "epochs_no_improve": (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:891:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:913:            epochs_no_improve=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:914:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:977:            f"{epochs_no_improve}/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:978:            f"{args.patience}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:982:            epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:983:            >= args.patience
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:53:    parser.add_argument("--epochs", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:54:    parser.add_argument("--patience", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:60:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:187:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:195:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:211:        img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:212:        num_classes=7,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:224:        lr=args.lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:225:        rho=0.05,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:231:        gamma=args.scheduler_gamma,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:271:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:292:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:296:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:371:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:373:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:374:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:451:    epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:461:        "epochs_no_improve": epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:703:    epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:730:        epochs_no_improve = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:732:                "epochs_no_improve",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:752:        args.epochs + 1,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:754:        current_lr = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:760:            f"Epoch {epoch}/{args.epochs}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:802:            epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:804:            epochs_no_improve += 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:813:            "learning_rate": current_lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:882:            "epochs_no_improve": (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:883:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:905:            epochs_no_improve=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:906:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:969:            f"{epochs_no_improve}/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:970:            f"{args.patience}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:974:            epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:975:            >= args.patience
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:53:    parser.add_argument("--epochs", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:54:    parser.add_argument("--patience", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:60:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:191:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:199:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:215:        img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:216:        num_classes=7,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:228:        lr=args.lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:229:        rho=0.05,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:235:        gamma=args.scheduler_gamma,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:275:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:296:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:300:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:375:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:377:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:378:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:455:    epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:465:        "epochs_no_improve": epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:707:    epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:734:        epochs_no_improve = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:736:                "epochs_no_improve",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:756:        args.epochs + 1,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:758:        current_lr = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:764:            f"Epoch {epoch}/{args.epochs}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:806:            epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:808:            epochs_no_improve += 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:817:            "learning_rate": current_lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:886:            "epochs_no_improve": (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:887:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:909:            epochs_no_improve=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:910:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:973:            f"{epochs_no_improve}/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:974:            f"{args.patience}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:978:            epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:979:            >= args.patience
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:53:    parser.add_argument("--epochs", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:54:    parser.add_argument("--patience", type=int, default=200)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:60:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:191:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:199:        batch_size=args.batch_size,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:215:        img_size=224,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:216:        num_classes=7,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:228:        lr=args.lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:229:        rho=0.05,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:235:        gamma=args.scheduler_gamma,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:275:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:296:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:300:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:375:        batch_size = images.size(0)
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:377:        total_loss += loss.item() * batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:378:        total_samples += batch_size
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:455:    epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:465:        "epochs_no_improve": epochs_no_improve,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:707:    epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:734:        epochs_no_improve = int(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:736:                "epochs_no_improve",
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:756:        args.epochs + 1,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:758:        current_lr = (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:764:            f"Epoch {epoch}/{args.epochs}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:806:            epochs_no_improve = 0
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:808:            epochs_no_improve += 1
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:817:            "learning_rate": current_lr,
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:886:            "epochs_no_improve": (
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:887:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:909:            epochs_no_improve=(
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:910:                epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:973:            f"{epochs_no_improve}/"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:974:            f"{args.patience}"
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:978:            epochs_no_improve
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:979:            >= args.patience
+
+===== FROZEN-PARAMETER LOGIC =====
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:31:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:219:            self.gamma1 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:220:            self.gamma2 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py:256:            param.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:30:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:218:            self.gamma1 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:219:            self.gamma2 = nn.Parameter(layer_scale * torch.ones(dim), requires_grad=True)
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py:254:            param.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py:233:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:328:    # new_state_dict.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py:436:#         #     param.requires_grad = False
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:255:    model.train()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:342:    model.eval()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet7_locked_full_eval.py:670:        if parameter.requires_grad
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:255:    model.train()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:342:    model.eval()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_affectnet8_locked_full_eval.py:670:        if parameter.requires_grad
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:247:    model.train()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:334:    model.eval()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_rafdb_official_code_full_eval.py:662:        if parameter.requires_grad
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:251:    model.train()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:338:    model.eval()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_fer2013_locked_full_eval.py:666:        if parameter.requires_grad
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:251:    model.train()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:338:    model.eval()
+/home/hifza/RRL_FER/third_party/posterv2_locked/training_reference/main_expw_locked_full_eval.py:666:        if parameter.requires_grad
+
+===== DATASET ENTRYPOINT IMPORTS =====
+
+----- main_affectnet7_locked_full_eval.py -----
+1:import argparse
+2:import json
+3:import os
+4:import random
+5:import sys
+6:import time
+7:from pathlib import Path
+8:from typing import Dict, Optional, Tuple
+10:import numpy as np
+11:import pandas as pd
+12:import torch
+13:import torch.nn as nn
+14:import torchvision.transforms as transforms
+15:from torch.utils.data import DataLoader
+16:from torchsampler import ImbalancedDatasetSampler
+18:from data_preprocessing.sam import SAM
+19:from datasets.affectnet_manifest import (
+21:    AffectNetManifestDataset,
+23:from evaluation.fer_metrics import (
+27:from models.PosterV2_7cls import pyramid_trans_expr2
+36:        "--manifest-root",
+38:        default="/home/hifza/Datasets/FER_locked/AffectNet",
+44:            "/home/hifza/Datasets/FER_RAW/"
+61:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+144:    manifest_root = Path(args.manifest_root)
+148:    train_dataset = AffectNetManifestDataset(
+149:        manifest_csv=manifest_root / "train_7class.csv",
+155:    val_dataset = AffectNetManifestDataset(
+156:        manifest_csv=manifest_root / "val_7class.csv",
+175:    train_sampler = ImbalancedDatasetSampler(
+189:    train_loader = DataLoader(
+198:    val_loader = DataLoader(
+215:    model = pyramid_trans_expr2(
+217:        num_classes=7,
+225:def build_optimizer(model, args):
+226:    base_optimizer = torch.optim.Adam
+228:    optimizer = SAM(
+230:        base_optimizer,
+237:    scheduler = torch.optim.lr_scheduler.ExponentialLR(
+238:        optimizer.base_optimizer,
+239:        gamma=args.scheduler_gamma,
+242:    return optimizer, scheduler
+249:    optimizer,
+281:        optimizer.zero_grad()
+287:        optimizer.first_step(zero_grad=True)
+296:        optimizer.second_step(zero_grad=True)
+454:    optimizer,
+455:    scheduler,
+465:        "optimizer": optimizer.state_dict(),
+466:        "scheduler": scheduler.state_dict(),
+483:    optimizer=None,
+484:    scheduler=None,
+496:        optimizer is not None
+497:        and "optimizer" in checkpoint
+499:        optimizer.load_state_dict(
+500:            checkpoint["optimizer"]
+504:        scheduler is not None
+505:        and "scheduler" in checkpoint
+507:        scheduler.load_state_dict(
+508:            checkpoint["scheduler"]
+703:    optimizer, scheduler = build_optimizer(
+719:            optimizer=optimizer,
+720:            scheduler=scheduler,
+755:            f"Resumed from epoch {start_epoch - 1}"
+763:            optimizer.param_groups[0]["lr"]
+779:            optimizer=optimizer,
+794:        scheduler.step()
+908:            optimizer=optimizer,
+909:            scheduler=scheduler,
+
+----- main_affectnet8_locked_full_eval.py -----
+1:import argparse
+2:import json
+3:import os
+4:import random
+5:import sys
+6:import time
+7:from pathlib import Path
+8:from typing import Dict, Optional, Tuple
+10:import numpy as np
+11:import pandas as pd
+12:import torch
+13:import torch.nn as nn
+14:import torchvision.transforms as transforms
+15:from torch.utils.data import DataLoader
+16:from torchsampler import ImbalancedDatasetSampler
+18:from data_preprocessing.sam import SAM
+19:from datasets.affectnet8_manifest import (
+21:    AffectNet8ManifestDataset,
+23:from evaluation.fer_metrics import (
+27:from models.PosterV2_8cls import pyramid_trans_expr2
+36:        "--manifest-root",
+38:        default="/home/hifza/Datasets/FER_locked/AffectNet",
+44:            "/home/hifza/Datasets/FER_RAW/"
+61:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+144:    manifest_root = Path(args.manifest_root)
+148:    train_dataset = AffectNet8ManifestDataset(
+149:        manifest_csv=manifest_root / "train_8class.csv",
+155:    val_dataset = AffectNet8ManifestDataset(
+156:        manifest_csv=manifest_root / "val_8class.csv",
+175:    train_sampler = ImbalancedDatasetSampler(
+189:    train_loader = DataLoader(
+198:    val_loader = DataLoader(
+215:    model = pyramid_trans_expr2(
+217:        num_classes=8,
+225:def build_optimizer(model, args):
+226:    base_optimizer = torch.optim.Adam
+228:    optimizer = SAM(
+230:        base_optimizer,
+237:    scheduler = torch.optim.lr_scheduler.ExponentialLR(
+238:        optimizer.base_optimizer,
+239:        gamma=args.scheduler_gamma,
+242:    return optimizer, scheduler
+249:    optimizer,
+281:        optimizer.zero_grad()
+287:        optimizer.first_step(zero_grad=True)
+296:        optimizer.second_step(zero_grad=True)
+454:    optimizer,
+455:    scheduler,
+465:        "optimizer": optimizer.state_dict(),
+466:        "scheduler": scheduler.state_dict(),
+483:    optimizer=None,
+484:    scheduler=None,
+496:        optimizer is not None
+497:        and "optimizer" in checkpoint
+499:        optimizer.load_state_dict(
+500:            checkpoint["optimizer"]
+504:        scheduler is not None
+505:        and "scheduler" in checkpoint
+507:        scheduler.load_state_dict(
+508:            checkpoint["scheduler"]
+703:    optimizer, scheduler = build_optimizer(
+719:            optimizer=optimizer,
+720:            scheduler=scheduler,
+755:            f"Resumed from epoch {start_epoch - 1}"
+763:            optimizer.param_groups[0]["lr"]
+779:            optimizer=optimizer,
+794:        scheduler.step()
+908:            optimizer=optimizer,
+909:            scheduler=scheduler,
+
+----- main_expw_locked_full_eval.py -----
+1:import argparse
+2:import json
+3:import os
+4:import random
+5:import sys
+6:import time
+7:from pathlib import Path
+8:from typing import Dict, Optional, Tuple
+10:import numpy as np
+11:import pandas as pd
+12:import torch
+13:import torch.nn as nn
+14:import torchvision.transforms as transforms
+15:from torch.utils.data import DataLoader
+17:from datasets.expw_manifest import (
+19:    ExpWManifestDataset,
+21:from evaluation.fer_metrics import (
+25:from data_preprocessing.sam import SAM
+26:from models.PosterV2_7cls import pyramid_trans_expr2
+35:        "--manifest-root",
+37:        default="/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2",
+43:            "/home/hifza/Datasets/FER_locked/"
+60:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+142:    manifest_root = Path(args.manifest_root)
+148:    train_dataset = ExpWManifestDataset(
+149:        manifest_csv=manifest_root / "train.csv",
+155:    val_dataset = ExpWManifestDataset(
+156:        manifest_csv=manifest_root / "val.csv",
+189:    train_loader = DataLoader(
+197:    val_loader = DataLoader(
+214:    model = pyramid_trans_expr2(
+216:        num_classes=7,
+224:def build_optimizer(model, args):
+225:    optimizer = SAM(
+233:    scheduler = torch.optim.lr_scheduler.ExponentialLR(
+234:        optimizer.base_optimizer,
+235:        gamma=args.scheduler_gamma,
+238:    return optimizer, scheduler
+245:    optimizer,
+277:        optimizer.zero_grad()
+283:        optimizer.first_step(zero_grad=True)
+292:        optimizer.second_step(zero_grad=True)
+450:    optimizer,
+451:    scheduler,
+461:        "optimizer": optimizer.state_dict(),
+462:        "scheduler": scheduler.state_dict(),
+479:    optimizer=None,
+480:    scheduler=None,
+492:        optimizer is not None
+493:        and "optimizer" in checkpoint
+495:        optimizer.load_state_dict(
+496:            checkpoint["optimizer"]
+500:        scheduler is not None
+501:        and "scheduler" in checkpoint
+503:        scheduler.load_state_dict(
+504:            checkpoint["scheduler"]
+699:    optimizer, scheduler = build_optimizer(
+715:            optimizer=optimizer,
+716:            scheduler=scheduler,
+751:            f"Resumed from epoch {start_epoch - 1}"
+759:            optimizer.param_groups[0]["lr"]
+775:            optimizer=optimizer,
+790:        scheduler.step()
+904:            optimizer=optimizer,
+905:            scheduler=scheduler,
+
+----- main_fer2013_locked_full_eval.py -----
+1:import argparse
+2:import json
+3:import os
+4:import random
+5:import sys
+6:import time
+7:from pathlib import Path
+8:from typing import Dict, Optional, Tuple
+10:import numpy as np
+11:import pandas as pd
+12:import torch
+13:import torch.nn as nn
+14:import torchvision.transforms as transforms
+15:from torch.utils.data import DataLoader
+17:from datasets.fer2013_manifest import (
+19:    FER2013ManifestDataset,
+21:from evaluation.fer_metrics import (
+25:from data_preprocessing.sam import SAM
+26:from models.PosterV2_7cls import pyramid_trans_expr2
+35:        "--manifest-root",
+37:        default="/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1",
+43:            "/home/hifza/Datasets/FER_locked/"
+60:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+142:    manifest_root = Path(args.manifest_root)
+148:    train_dataset = FER2013ManifestDataset(
+149:        manifest_csv=manifest_root / "train.csv",
+155:    val_dataset = FER2013ManifestDataset(
+156:        manifest_csv=manifest_root / "val.csv",
+189:    train_loader = DataLoader(
+197:    val_loader = DataLoader(
+214:    model = pyramid_trans_expr2(
+216:        num_classes=7,
+224:def build_optimizer(model, args):
+225:    optimizer = SAM(
+233:    scheduler = torch.optim.lr_scheduler.ExponentialLR(
+234:        optimizer.base_optimizer,
+235:        gamma=args.scheduler_gamma,
+238:    return optimizer, scheduler
+245:    optimizer,
+277:        optimizer.zero_grad()
+283:        optimizer.first_step(zero_grad=True)
+292:        optimizer.second_step(zero_grad=True)
+450:    optimizer,
+451:    scheduler,
+461:        "optimizer": optimizer.state_dict(),
+462:        "scheduler": scheduler.state_dict(),
+479:    optimizer=None,
+480:    scheduler=None,
+492:        optimizer is not None
+493:        and "optimizer" in checkpoint
+495:        optimizer.load_state_dict(
+496:            checkpoint["optimizer"]
+500:        scheduler is not None
+501:        and "scheduler" in checkpoint
+503:        scheduler.load_state_dict(
+504:            checkpoint["scheduler"]
+699:    optimizer, scheduler = build_optimizer(
+715:            optimizer=optimizer,
+716:            scheduler=scheduler,
+751:            f"Resumed from epoch {start_epoch - 1}"
+759:            optimizer.param_groups[0]["lr"]
+775:            optimizer=optimizer,
+790:        scheduler.step()
+904:            optimizer=optimizer,
+905:            scheduler=scheduler,
+
+----- main_rafdb_official_code_full_eval.py -----
+1:import argparse
+2:import json
+3:import os
+4:import random
+5:import sys
+6:import time
+7:from pathlib import Path
+8:from typing import Dict, Optional, Tuple
+10:import numpy as np
+11:import pandas as pd
+12:import torch
+13:import torch.nn as nn
+14:import torchvision.transforms as transforms
+15:from torch.utils.data import DataLoader
+17:from datasets.rafdb_manifest import (
+19:    RAFDBManifestDataset,
+21:from evaluation.fer_metrics import (
+25:from data_preprocessing.sam import SAM
+26:from models.PosterV2_7cls import pyramid_trans_expr2
+35:        "--manifest-root",
+37:        default="/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1",
+43:            "/home/hifza/Datasets/FER_locked/"
+60:    parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+142:    manifest_root = Path(args.manifest_root)
+146:    train_dataset = RAFDBManifestDataset(
+147:        manifest_csv=manifest_root / "train.csv",
+153:    test_dataset = RAFDBManifestDataset(
+154:        manifest_csv=manifest_root / "test.csv",
+185:    train_loader = DataLoader(
+193:    test_loader = DataLoader(
+210:    model = pyramid_trans_expr2(
+212:        num_classes=7,
+220:def build_optimizer(model, args):
+221:    optimizer = SAM(
+229:    scheduler = torch.optim.lr_scheduler.ExponentialLR(
+230:        optimizer.base_optimizer,
+231:        gamma=args.scheduler_gamma,
+234:    return optimizer, scheduler
+241:    optimizer,
+273:        optimizer.zero_grad()
+279:        optimizer.first_step(zero_grad=True)
+288:        optimizer.second_step(zero_grad=True)
+446:    optimizer,
+447:    scheduler,
+457:        "optimizer": optimizer.state_dict(),
+458:        "scheduler": scheduler.state_dict(),
+475:    optimizer=None,
+476:    scheduler=None,
+488:        optimizer is not None
+489:        and "optimizer" in checkpoint
+491:        optimizer.load_state_dict(
+492:            checkpoint["optimizer"]
+496:        scheduler is not None
+497:        and "scheduler" in checkpoint
+499:        scheduler.load_state_dict(
+500:            checkpoint["scheduler"]
+695:    optimizer, scheduler = build_optimizer(
+711:            optimizer=optimizer,
+712:            scheduler=scheduler,
+747:            f"Resumed from epoch {start_epoch - 1}"
+755:            optimizer.param_groups[0]["lr"]
+771:            optimizer=optimizer,
+786:        scheduler.step()
+900:            optimizer=optimizer,
+901:            scheduler=scheduler,
+
+===== FULL POSTERV2 7-CLASS TOP-LEVEL STRUCTURE =====
+12:def load_pretrained_weights(model, checkpoint):
+38:def window_partition(x, window_size, h_w, w_w):
+52:class window(nn.Module):
+53:    def __init__(self, window_size, dim):
+57:    def forward(self, x):
+68:class WindowAttentionGlobal(nn.Module):
+74:    def __init__(self,
+120:    def forward(self, x, q_global):
+144:def _to_channel_last(x):
+154:def _to_channel_first(x):
+157:def _to_query(x, N, num_heads, dim_head):
+162:class Mlp(nn.Module):
+167:    def __init__(self,
+190:    def forward(self, x):
+198:def window_reverse(windows, window_size, H, W, h_w, w_w):
+214:class feedforward(nn.Module):
+215:    def __init__(self, dim, window_size, mlp_ratio=4., act_layer=nn.GELU, drop=0., drop_path=0., layer_scale=None):
+228:    def forward(self, attn_windows, shortcut):
+238:class pyramid_trans_expr2(nn.Module):
+239:    def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+287:    def forward(self, x):
+317:def compute_param_flop():
+
+===== FULL VIT TOP-LEVEL STRUCTURE =====
+32:def conv3x3(in_planes, out_planes, stride=1, groups=1, dilation=1):
+38:def conv1x1(in_planes, out_planes, stride=1):
+43:def drop_path(x, drop_prob: float = 0., training: bool = False):
+62:class BasicBlock(nn.Module):
+65:    def __init__(self, inplanes, planes, stride=1, downsample=None):
+76:    def forward(self, x):
+94:class DropPath(nn.Module):
+99:    def __init__(self, drop_prob=None):
+103:    def forward(self, x):
+107:class PatchEmbed(nn.Module):
+112:    def __init__(self, img_size=14, patch_size=16, in_c=256, embed_dim=768, norm_layer=None):
+124:    def forward(self, x):
+137:class Attention(nn.Module):
+138:    def __init__(self,
+155:    def forward(self, x):
+195:class AttentionBlock(nn.Module):
+198:    def __init__(self, inplanes, planes, stride=1, downsample=None):
+212:    def forward(self, x):
+232:class Mlp(nn.Module):
+237:    def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
+246:    def forward(self, x):
+255:class Block(nn.Module):
+256:    def __init__(self,
+280:    def forward(self, x):
+298:class ClassificationHead(nn.Module):
+299:    def __init__(self, input_dim: int, target_dim: int):
+303:    def forward(self, x):
+309:def load_pretrained_weights(model, checkpoint):
+335:class eca_block(nn.Module):
+336:    def __init__(self, channel=128, b=1, gamma=2):
+345:    def forward(self, x):
+480:class eca_block(nn.Module):
+481:    def __init__(self, channel=196, b=1, gamma=2):
+490:    def forward(self, x):
+496:class SE_block(nn.Module):
+497:    def __init__(self, input_dim: int):
+504:    def forward(self, x):
+513:class VisionTransformer(nn.Module):
+514:    def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=7,
+609:    def forward_features(self, x):
+629:    def forward(self, x):
+677:def _init_vit_weights(m):
+695:def vit_base_patch16_224(num_classes: int = 7):
+713:def vit_base_patch16_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+730:def vit_base_patch32_224(num_classes: int = 1000):
+747:def vit_base_patch32_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+764:def vit_large_patch16_224(num_classes: int = 1000):
+781:def vit_large_patch16_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+798:def vit_large_patch32_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+815:def vit_huge_patch14_224_in21k(num_classes: int = 21843, has_logits: bool = True):
+
+===== FULL MOBILEFACENET TOP-LEVEL STRUCTURE =====
+13:class Flatten(Module):
+14:    def forward(self, input):
+20:class Conv_block(Module):
+21:    def __init__(self, in_c, out_c, kernel=(1, 1), stride=(1, 1), padding=(0, 0), groups=1):
+28:    def forward(self, x):
+35:class Linear_block(Module):
+36:    def __init__(self, in_c, out_c, kernel=(1, 1), stride=(1, 1), padding=(0, 0), groups=1):
+42:    def forward(self, x):
+48:class Depth_Wise(Module):
+49:    def __init__(self, in_c, out_c, residual=False, kernel=(3, 3), stride=(2, 2), padding=(1, 1), groups=1):
+56:    def forward(self, x):
+69:class Residual(Module):
+70:    def __init__(self, c, num_block, groups, kernel=(3, 3), stride=(1, 1), padding=(1, 1)):
+78:    def forward(self, x):
+82:class GNAP(Module):
+83:    def __init__(self, embedding_size):
+91:    def forward(self, x):
+103:class GDC(Module):
+104:    def __init__(self, embedding_size):
+112:    def forward(self, x):
+120:class MobileFaceNet(Module):
+121:    def __init__(self, input_size, embedding_size=512, output_name="GDC"):
+141:    def _initialize_weights(self):
+155:    def forward(self, x):
+
+===== FULL IR50 TOP-LEVEL STRUCTURE =====
+12:class Flatten(Module):
+13:    def forward(self, input):
+17:def l2_norm(input, axis=1):
+23:class SEModule(Module):
+24:    def __init__(self, channels, reduction):
+34:    def forward(self, x):
+46:class bottleneck_IR(Module):
+47:    def __init__(self, in_channel, depth, stride):
+60:    def forward(self, x):
+73:class bottleneck_IR_SE(Module):
+74:    def __init__(self, in_channel, depth, stride):
+91:    def forward(self, x):
+97:class Bottleneck(namedtuple('Block', ['in_channel', 'depth', 'stride'])):
+102:def get_block(in_channel, depth, num_units, stride=2):
+106:def get_blocks(num_layers):
+144:class Backbone(Module):
+145:    def __init__(self, num_layers, drop_ratio, mode='ir'):
+198:    def forward(self, x):
+210:def load_pretrained_weights(model, checkpoint):
+
+===== SHA256 SOURCE IDENTITIES =====
+fc259ee95dc1a2fc999f000fbcf522d87f14905b40acf4bc487b7785b5dcee00  /home/hifza/RRL_FER/third_party/posterv2_locked/models/ir50.py
+747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff  /home/hifza/RRL_FER/third_party/posterv2_locked/models/mobilefacenet.py
+68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f  /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_7cls.py
+0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674  /home/hifza/RRL_FER/third_party/posterv2_locked/models/PosterV2_8cls.py
+83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7  /home/hifza/RRL_FER/third_party/posterv2_locked/models/pretrained_loader.py
+18a51b879a7ed5ea60c9b322d17ed64dac0b2fb4cad6c4d6c9d681afdb5f88f2  /home/hifza/RRL_FER/third_party/posterv2_locked/models/vit_model.py
+
+===== FINAL STATUS =====
+PASS

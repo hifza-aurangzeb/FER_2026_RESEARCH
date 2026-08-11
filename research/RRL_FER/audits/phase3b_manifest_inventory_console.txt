@@ -1,0 +1,528 @@
+===== RRL-FER PHASE 3B MANIFEST INVENTORY =====
+Candidate count: 79
+
+[000] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_7class_train_manifest.csv
+      size: 125268940 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'locked_row_index', 'source_csv', 'source_split', 'row_index_in_source_csv', 'relative_path', 'absolute_path', 'original_expression', 'locked_label', 'face_x', 'face_y', 'face_width', 'face_height', 'valence', 'arousal', 'image_exists', 'file_size', 'extension', 'sha256', 'md5']
+      row 1: ['AFFNET_7CLASS_TRAIN_00000001', 'AffectNet', '7class', 'train', '1', 'FER_RAW/AffectNet_raw/training.csv', 'train', '1', '689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '1', '1', '134', '134', '899', '899', '0.785714', '-0.0555556', '1', '274454', 'jpg', '733bf8764546af7bf57fe787428b64941ecd1c55c9305f7374d0dda53cfe1c7e', '53ddb866664b1d7d274d2cf2994ffdb9']
+      row 2: ['AFFNET_7CLASS_TRAIN_00000002', 'AffectNet', '7class', 'train', '2', 'FER_RAW/AffectNet_raw/training.csv', 'train', '2', '392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '0', '0', '20', '20', '137', '137', '-0.0172533', '0.00431332', '1', '11427', 'jpg', 'c7e45e1dad32bf4559a8a37fc198a8998f18520d1663d4d3460aabf7b51c56d3', '2f2e73c09d4da87665900227e91e4387']
+      row 3: ['AFFNET_7CLASS_TRAIN_00000003', 'AffectNet', '7class', 'train', '3', 'FER_RAW/AffectNet_raw/training.csv', 'train', '3', '468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '0', '0', '11', '11', '176', '176', '0.174603', '0.00793651', '1', '20617', 'jpg', '5aaa12620245cb0cb01ba7c896039b344c8825c17f60b44c46c319dc3c438b99', 'd5a9da269d2029168a344b9a6d99c3b7']
+
+[001] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_7class_train_missing_images.txt
+      size: 0 bytes
+      format: text
+
+[002] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_7class_val_manifest.csv
+      size: 1558728 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'locked_row_index', 'source_csv', 'source_split', 'row_index_in_source_csv', 'relative_path', 'absolute_path', 'original_expression', 'locked_label', 'face_x', 'face_y', 'face_width', 'face_height', 'valence', 'arousal', 'image_exists', 'file_size', 'extension', 'sha256', 'md5']
+      row 1: ['AFFNET_7CLASS_VAL_00000001', 'AffectNet', '7class', 'val', '1', 'FER_RAW/AffectNet_raw/validation.csv', 'val', '2', '680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '0', '0', '99', '99', '666', '666', '-0.176846', '-0.0776398', '1', '209166', 'jpg', '3245e4d93e9abccfc3c0bcbfee29109cdfa9a821f14da40fac5e21d9167b4e58', '5d4bd57d06785b54c1a45de810df95e0']
+      row 2: ['AFFNET_7CLASS_VAL_00000002', 'AffectNet', '7class', 'val', '2', 'FER_RAW/AffectNet_raw/validation.csv', 'val', '3', '1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '0', '0', '16', '16', '133', '133', '-0.367789', '0.183895', '1', '12224', 'jpg', 'c2a1c1d25109f08dc028b87f56f3ff3bf6c1231dd7f5d4b1d358408431b6c4dc', '0dd328013b3a3dfd39871fad1cfa36d4']
+      row 3: ['AFFNET_7CLASS_VAL_00000003', 'AffectNet', '7class', 'val', '3', 'FER_RAW/AffectNet_raw/validation.csv', 'val', '4', '887/49e4872adc501d5e69b8898930bbd4f4e037022874b38881c6058aca.JPG', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/887/49e4872adc501d5e69b8898930bbd4f4e037022874b38881c6058aca.JPG', '4', '4', '78', '78', '522', '522', '-0.0629113', '0.532327', '1', '99050', 'jpg', '6424586cf4c969beaf813a70e20a7a2ec0f9e5bac9765e3fd158c8369956efaa', '13da9870bcf3d23116a61a160b132fd4']
+
+[003] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_7class_val_missing_images.txt
+      size: 0 bytes
+      format: text
+
+[004] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_8class_train_manifest.csv
+      size: 126907694 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'locked_row_index', 'source_csv', 'source_split', 'row_index_in_source_csv', 'relative_path', 'absolute_path', 'original_expression', 'locked_label', 'face_x', 'face_y', 'face_width', 'face_height', 'valence', 'arousal', 'image_exists', 'file_size', 'extension', 'sha256', 'md5']
+      row 1: ['AFFNET_8CLASS_TRAIN_00000001', 'AffectNet', '8class', 'train', '1', 'FER_RAW/AffectNet_raw/training.csv', 'train', '1', '689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '1', '1', '134', '134', '899', '899', '0.785714', '-0.0555556', '1', '274454', 'jpg', '733bf8764546af7bf57fe787428b64941ecd1c55c9305f7374d0dda53cfe1c7e', '53ddb866664b1d7d274d2cf2994ffdb9']
+      row 2: ['AFFNET_8CLASS_TRAIN_00000002', 'AffectNet', '8class', 'train', '2', 'FER_RAW/AffectNet_raw/training.csv', 'train', '2', '392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '0', '0', '20', '20', '137', '137', '-0.0172533', '0.00431332', '1', '11427', 'jpg', 'c7e45e1dad32bf4559a8a37fc198a8998f18520d1663d4d3460aabf7b51c56d3', '2f2e73c09d4da87665900227e91e4387']
+      row 3: ['AFFNET_8CLASS_TRAIN_00000003', 'AffectNet', '8class', 'train', '3', 'FER_RAW/AffectNet_raw/training.csv', 'train', '3', '468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '0', '0', '11', '11', '176', '176', '0.174603', '0.00793651', '1', '20617', 'jpg', '5aaa12620245cb0cb01ba7c896039b344c8825c17f60b44c46c319dc3c438b99', 'd5a9da269d2029168a344b9a6d99c3b7']
+
+[005] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_8class_train_missing_images.txt
+      size: 0 bytes
+      format: text
+
+[006] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_8class_val_manifest.csv
+      size: 1782097 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'locked_row_index', 'source_csv', 'source_split', 'row_index_in_source_csv', 'relative_path', 'absolute_path', 'original_expression', 'locked_label', 'face_x', 'face_y', 'face_width', 'face_height', 'valence', 'arousal', 'image_exists', 'file_size', 'extension', 'sha256', 'md5']
+      row 1: ['AFFNET_8CLASS_VAL_00000001', 'AffectNet', '8class', 'val', '1', 'FER_RAW/AffectNet_raw/validation.csv', 'val', '1', '459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg', '7', '7', '147', '147', '981', '981', '-0.65331', '0.65331', '1', '297653', 'jpg', 'ca19d0845f5d67acbc9fe46baac18691c8555d16089eb31591fd89036ad64179', 'bbe72eeff87774d14654791fa5d6e95c']
+      row 2: ['AFFNET_8CLASS_VAL_00000002', 'AffectNet', '8class', 'val', '2', 'FER_RAW/AffectNet_raw/validation.csv', 'val', '2', '680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '0', '0', '99', '99', '666', '666', '-0.176846', '-0.0776398', '1', '209166', 'jpg', '3245e4d93e9abccfc3c0bcbfee29109cdfa9a821f14da40fac5e21d9167b4e58', '5d4bd57d06785b54c1a45de810df95e0']
+      row 3: ['AFFNET_8CLASS_VAL_00000003', 'AffectNet', '8class', 'val', '3', 'FER_RAW/AffectNet_raw/validation.csv', 'val', '3', '1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '0', '0', '16', '16', '133', '133', '-0.367789', '0.183895', '1', '12224', 'jpg', 'c2a1c1d25109f08dc028b87f56f3ff3bf6c1231dd7f5d4b1d358408431b6c4dc', '0dd328013b3a3dfd39871fad1cfa36d4']
+
+[007] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_8class_val_missing_images.txt
+      size: 0 bytes
+      format: text
+
+[008] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_manifest_summary.json
+      size: 4758 bytes
+      format: json_object
+      keys: ['base_path', 'created_at', 'dataset', 'duplicate_raw_paths_count', 'image_root', 'locked_dir', 'locked_protocols', 'protocol_note', 'raw_csv_counts_excluding_header', 'raw_dir']
+
+[009] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_manifest_file_sha256.tsv
+      size: 657 bytes
+      format: tsv
+      header/first row: ['01801672feb34bfebca860a46e02a3acc3997bd6243cc1e10454385acd34912c', 'DATASET_AUDITS/affectnet/affectnet_locked_7class_train_manifest.csv']
+      row 1: ['0b01b24a46e19de750d49909c0f7c7662a4740e22b59bde61ae43de271799905', 'DATASET_AUDITS/affectnet/affectnet_locked_7class_val_manifest.csv']
+      row 2: ['69e31d3686c496156238679b54301d62577b69a3d8f21416730fae2f28c39715', 'DATASET_AUDITS/affectnet/affectnet_locked_8class_train_manifest.csv']
+      row 3: ['64c4d8b072b90c0b26530876217a94273668622969937f528847a87ee5981f27', 'DATASET_AUDITS/affectnet/affectnet_locked_8class_val_manifest.csv']
+
+[010] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_train_label_mismatches_between_7class_and_8class_non7.tsv
+      size: 40 bytes
+      format: tsv
+      header/first row: ['relative_path', 'label_7class', 'label_8class']
+
+[011] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_train_paths_only_in_7class_not_8class_non7.txt
+      size: 4107 bytes
+      format: text
+      line 1: '1001/8963687d1357a9c8297a875117a32bf8ed4a168370b9dfdd7ce29193.jpg'
+      line 2: '1007/6114209ca610153a4ba19a9b18abcd57be6de937e4576f7f01196093.jpg'
+      line 3: '1007/e35b552e7e5b985ed4721b793a0ca57e49acbe83c9cbfdd8fa0ac76f.jpg'
+      line 4: '1012/b75114004d4437913c8ffdcc7b966e29ef8744691bbc4f9bbf359c62.jpg'
+
+[012] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_train_paths_only_in_8class_non7_not_7class.txt
+      size: 0 bytes
+      format: text
+
+[013] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_val_label_mismatches_between_7class_and_8class_non7.tsv
+      size: 40 bytes
+      format: tsv
+      header/first row: ['relative_path', 'label_7class', 'label_8class']
+
+[014] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_val_paths_only_in_7class_not_8class_non7.txt
+      size: 0 bytes
+      format: text
+
+[015] /home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_val_paths_only_in_8class_non7_not_7class.txt
+      size: 0 bytes
+      format: text
+
+[016] /home/hifza/Datasets/DATASET_AUDITS/cross_dataset/cross_dataset_perceptual_hash_manifest.csv
+      size: 178700580 bytes
+      format: csv
+      header/first row: ['row_id', 'dataset', 'protocol', 'split', 'split_role', 'split_id', 'label', 'relative_path', 'absolute_path', 'image_name', 'sha256', 'file_size', 'width', 'height', 'dhash64_hex', 'ahash64_hex', 'manifest']
+      row 1: ['1', 'AffectNet', 'AffectNet_LOCKED_v1.0_7class', 'train', 'train', 'AFFNET_7CLASS_TRAIN_00000001', '1', '689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '', '733bf8764546af7bf57fe787428b64941ecd1c55c9305f7374d0dda53cfe1c7e', '274454', '', '', '0c938f0b3535318f', 'c6c1c1c18080d9e3', 'DATASET_AUDITS/affectnet/affectnet_locked_7class_train_manifest.csv']
+      row 2: ['2', 'AffectNet', 'AffectNet_LOCKED_v1.0_7class', 'train', 'train', 'AFFNET_7CLASS_TRAIN_00000002', '0', '392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '', 'c7e45e1dad32bf4559a8a37fc198a8998f18520d1663d4d3460aabf7b51c56d3', '11427', '', '', 'd8397878747400d7', '1c1cbebe3e000000', 'DATASET_AUDITS/affectnet/affectnet_locked_7class_train_manifest.csv']
+      row 3: ['3', 'AffectNet', 'AffectNet_LOCKED_v1.0_7class', 'train', 'train', 'AFFNET_7CLASS_TRAIN_00000003', '0', '468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '', '5aaa12620245cb0cb01ba7c896039b344c8825c17f60b44c46c319dc3c438b99', '20617', '', '', '24776bccb3d751fb', '02033d7e590b3d09', 'DATASET_AUDITS/affectnet/affectnet_locked_7class_train_manifest.csv']
+
+[017] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_duplicate_metadata_keys.txt
+      size: 364151 bytes
+      format: text
+      line 1: 'train\tangry_american_275.jpg'
+      line 2: 'train\tfighting_expression_680.jpg'
+      line 3: 'train\tfierce_asian_560.jpg'
+      line 4: 'train\tastound_expression_400.jpg'
+
+[018] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_manifest_sha256.tsv
+      size: 475 bytes
+      format: tsv
+      header/first row: ['e7accfe0eb7a8af8858270b4e357db731cdec072606cb06e9cac8f2e8023657c', 'DATASET_AUDITS/expw/expw_locked_v1_label_maps.json']
+      row 1: ['b6736201ce3e3a6f539fdf77e61e4d3babd454a86b7308b6da94c354b3dc8eb6', 'DATASET_AUDITS/expw/expw_locked_v1_manifest_summary.json']
+      row 2: ['2d26b829b576b9b6baf76f7c49c93a31b95f7b69e39b14f6c1684179d83062ff', 'DATASET_AUDITS/expw/expw_locked_v1_test_manifest.csv']
+      row 3: ['823170b141abc038b4b4b95996b29d535467f6ed42aa14c80d7c556b7a221f5f', 'DATASET_AUDITS/expw/expw_locked_v1_train_manifest.csv']
+
+[019] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_manifest_summary.json
+      size: 3174 bytes
+      format: json_object
+      keys: ['base_path', 'created_at', 'current_cleaned_image_store', 'current_locked_path', 'dataset', 'future_formal_locked_path', 'imagefolder_alpha_order_warning', 'metadata_duplicate_clean_basename_count', 'metadata_join_key', 'note', 'project_name_to_label', 'protocol_name', 'splits']
+
+[020] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_test_invalid_images.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[021] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_test_label_mismatches.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[022] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_test_manifest.csv
+      size: 6963443 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'is_symlink', 'symlink_target', 'resolved_target_path', 'target_exists', 'metadata_found', 'metadata_file', 'metadata_row_index', 'metadata_image_name', 'metadata_stem', 'metadata_face_id', 'metadata_key', 'metadata_top', 'metadata_left', 'metadata_right', 'metadata_bottom', 'metadata_confidence', 'metadata_label_id', 'metadata_label_name', 'metadata_clean_path_original', 'metadata_clean_path_original_prefix_status', 'metadata_clean_path_current', 'metadata_clean_path_current_exists', 'metadata_split', 'label_consistent_folder_vs_metadata', 'symlink_target_matches_metadata_current_path', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['EXPW_TEST_00000001', 'ExpW', 'ExpW_LOCKED_v1.0', 'test', '1', 'afraid_yang_88_0.png', 'test/angry/afraid_yang_88_0.png', '/home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/afraid_yang_88_0.png', 'angry', '6', 'angry', '0', '1', '/home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png', '1', '1', 'FER_locked/ExpW_7class/metadata/expw_test.csv', '247', 'afraid_yang_88.jpg', 'afraid_yang_88', '0', 'afraid_yang_88_0', '47', '79', '174', '142', '85.948', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_yang_88_0.png', 'old_cleaned_prefix', '/home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png', '1', 'test', '1', '1', '1', '1', '48', '48', 'RGB', 'PNG', '5379', 'png', '759f766c81d6aef4bc8f211836b8183c665ffe538d9bf81bd69e6b2fcf10a437', '75d0c7be121c80e69b6ca78adc6ef78d', '']
+      row 2: ['EXPW_TEST_00000002', 'ExpW', 'ExpW_LOCKED_v1.0', 'test', '2', 'amazed_asian_278_0.png', 'test/angry/amazed_asian_278_0.png', '/home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_asian_278_0.png', 'angry', '6', 'angry', '0', '1', '/home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png', '1', '1', 'FER_locked/ExpW_7class/metadata/expw_test.csv', '235', 'amazed_asian_278.jpg', 'amazed_asian_278', '0', 'amazed_asian_278_0', '24', '72', '120', '72', '59.3789', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/amazed_asian_278_0.png', 'old_cleaned_prefix', '/home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png', '1', 'test', '1', '1', '1', '1', '48', '48', 'RGB', 'PNG', '5858', 'png', 'b0c556a5253fb780d3512dac84a5b27bcd65d4fdf5fa3d1b6e60bce37d82ab76', '9021733bcbc169835ddc2700f1b498ad', '']
+      row 3: ['EXPW_TEST_00000003', 'ExpW', 'ExpW_LOCKED_v1.0', 'test', '3', 'amazed_chinese_253_0.png', 'test/angry/amazed_chinese_253_0.png', '/home/hifza/Datasets/FER_locked/ExpW_7class/test/angry/amazed_chinese_253_0.png', 'angry', '6', 'angry', '0', '1', '/home/hifza/Datasets/ExpwCleaned/amazed_chinese_253_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_chinese_253_0.png', '1', '1', 'FER_locked/ExpW_7class/metadata/expw_test.csv', '304', 'amazed_chinese_253.jpg', 'amazed_chinese_253', '0', 'amazed_chinese_253_0', '193', '514', '900', '579', '51.6767', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/amazed_chinese_253_0.png', 'old_cleaned_prefix', '/home/hifza/Datasets/ExpwCleaned/amazed_chinese_253_0.png', '1', 'test', '1', '1', '1', '1', '48', '48', 'RGB', 'PNG', '5257', 'png', '00235177092d04735431f5812ea1d4adda6afbe5f0a954d2312c4bba70c698f8', 'd04b7278337405be9a70591c82038ba4', '']
+
+[023] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_test_missing_metadata.txt
+      size: 0 bytes
+      format: text
+
+[024] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_test_path_mismatches.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[025] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_invalid_images.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[026] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_label_mismatches.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[027] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_manifest.csv
+      size: 49736244 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'is_symlink', 'symlink_target', 'resolved_target_path', 'target_exists', 'metadata_found', 'metadata_file', 'metadata_row_index', 'metadata_image_name', 'metadata_stem', 'metadata_face_id', 'metadata_key', 'metadata_top', 'metadata_left', 'metadata_right', 'metadata_bottom', 'metadata_confidence', 'metadata_label_id', 'metadata_label_name', 'metadata_clean_path_original', 'metadata_clean_path_original_prefix_status', 'metadata_clean_path_current', 'metadata_clean_path_current_exists', 'metadata_split', 'label_consistent_folder_vs_metadata', 'symlink_target_matches_metadata_current_path', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['EXPW_TRAIN_00000001', 'ExpW', 'ExpW_LOCKED_v1.0', 'train', '1', 'afraid_black_76_0.png', 'train/angry/afraid_black_76_0.png', '/home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_black_76_0.png', 'angry', '6', 'angry', '0', '1', '/home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png', '1', '1', 'FER_locked/ExpW_7class/metadata/expw_train.csv', '1799', 'afraid_black_76.jpg', 'afraid_black_76', '0', 'afraid_black_76_0', '55', '244', '377', '188', '75.3854', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_black_76_0.png', 'old_cleaned_prefix', '/home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png', '1', 'train', '1', '1', '1', '1', '48', '48', 'RGB', 'PNG', '5510', 'png', 'e2f64014d7cf20403d8778342e0063b437fe3d8805b943ee2be2fd13280bcbae', '00debca65828fe3a78e9d32cd2151776', '']
+      row 2: ['EXPW_TRAIN_00000002', 'ExpW', 'ExpW_LOCKED_v1.0', 'train', '2', 'afraid_manager_398_0.png', 'train/angry/afraid_manager_398_0.png', '/home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_manager_398_0.png', 'angry', '6', 'angry', '0', '1', '/home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png', '1', '1', 'FER_locked/ExpW_7class/metadata/expw_train.csv', '612', 'afraid_manager_398.jpg', 'afraid_manager_398', '0', 'afraid_manager_398_0', '18', '311', '424', '131', '85.8589', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_manager_398_0.png', 'old_cleaned_prefix', '/home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png', '1', 'train', '1', '1', '1', '1', '48', '48', 'RGB', 'PNG', '5461', 'png', 'a4e67d975a716b64866d22feebcd73822c940ba68f76fe193baf4306b80fbee7', '9e540625724ded826bb4279a0883072a', '']
+      row 3: ['EXPW_TRAIN_00000003', 'ExpW', 'ExpW_LOCKED_v1.0', 'train', '3', 'afraid_woman_295_0.png', 'train/angry/afraid_woman_295_0.png', '/home/hifza/Datasets/FER_locked/ExpW_7class/train/angry/afraid_woman_295_0.png', 'angry', '6', 'angry', '0', '1', '/home/hifza/Datasets/ExpwCleaned/afraid_woman_295_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_woman_295_0.png', '1', '1', 'FER_locked/ExpW_7class/metadata/expw_train.csv', '912', 'afraid_woman_295.jpg', 'afraid_woman_295', '0', 'afraid_woman_295_0', '11', '308', '444', '147', '87.5403', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/afraid_woman_295_0.png', 'old_cleaned_prefix', '/home/hifza/Datasets/ExpwCleaned/afraid_woman_295_0.png', '1', 'train', '1', '1', '1', '1', '48', '48', 'RGB', 'PNG', '5230', 'png', 'c8fbe04ec760b0a65ca7fc2d9575cd5a569637953e2186ade3425c061f81a1e9', '8137249b1cad01d4453f44abb0258412', '']
+
+[028] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_missing_metadata.txt
+      size: 0 bytes
+      format: text
+
+[029] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_path_mismatches.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[030] /home/hifza/Datasets/DATASET_AUDITS/expw/expw_metadata_join_diagnosis.txt
+      size: 5438 bytes
+      format: text
+      line 1: 'EXPW METADATA JOIN DIAGNOSIS'
+      line 2: '2026-07-30T01:03:51+08:00'
+      line 3: ''
+      line 4: '===== SAMPLE LOCKED SYMLINKS ====='
+
+[031] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_manifest_sha256.tsv
+      size: 622 bytes
+      format: tsv
+      header/first row: ['e7accfe0eb7a8af8858270b4e357db731cdec072606cb06e9cac8f2e8023657c', 'DATASET_AUDITS/fer2013/fer2013_locked_v1_label_maps.json']
+      row 1: ['346899f4720e0b1bf5b8afe1d41bab1a96dba20e1b8c1f9666a4250a13f742aa', 'DATASET_AUDITS/fer2013/fer2013_locked_v1_manifest_summary.json']
+      row 2: ['d9badb9b120eaa5fa408b320e614bbbec70372f174872552f3d6248acf161e43', 'DATASET_AUDITS/fer2013/fer2013_locked_v1_test_manifest.csv']
+      row 3: ['aa52cb8745560180ad1d1bc0d93eeee29a2fe38c1b9c213a9bef81cc5e95d8ce', 'DATASET_AUDITS/fer2013/fer2013_locked_v1_train_manifest.csv']
+
+[032] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_manifest_summary.json
+      size: 3026 bytes
+      format: json_object
+      keys: ['base_path', 'created_at', 'current_locked_path', 'dataset', 'future_formal_path', 'imagefolder_alpha_order_warning', 'note', 'project_name_to_label', 'protocol_name', 'splits']
+
+[033] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_test_invalid_images.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[034] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_test_manifest.csv
+      size: 1210505 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['FER2013_TEST_00000001', 'FER2013', 'FER2013_LOCKED_v1.0', 'test', '1', 'PublicTest_10116449.jpg', 'test/angry/PublicTest_10116449.jpg', '/home/hifza/Datasets/FER_locked/xFER2013/test/angry/PublicTest_10116449.jpg', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'L', 'JPEG', '1343', 'jpg', 'f7a286a070162147bcb5c295c67821aa2062c13d6b73364443bf379ecf9cbf2e', '3a23bf1afdc59a6f380d0c8db2e63de2', '']
+      row 2: ['FER2013_TEST_00000002', 'FER2013', 'FER2013_LOCKED_v1.0', 'test', '2', 'PublicTest_10813312.jpg', 'test/angry/PublicTest_10813312.jpg', '/home/hifza/Datasets/FER_locked/xFER2013/test/angry/PublicTest_10813312.jpg', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'L', 'JPEG', '1665', 'jpg', 'd8b68abcb105a124203a30e42e563e7cd7c2a7fc0403b97be954daa6102da1b0', '7fd0da27639ec8ef04c97a07d14ba17e', '']
+      row 3: ['FER2013_TEST_00000003', 'FER2013', 'FER2013_LOCKED_v1.0', 'test', '3', 'PublicTest_11521746.jpg', 'test/angry/PublicTest_11521746.jpg', '/home/hifza/Datasets/FER_locked/xFER2013/test/angry/PublicTest_11521746.jpg', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'L', 'JPEG', '1730', 'jpg', 'ff4b422a6328f2b05a0ec722ddab86b5157721e0197f660093da89dba51187a2', 'edb13bd1a69741902d1fbc10462b4637', '']
+
+[035] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_train_invalid_images.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[036] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_train_manifest.csv
+      size: 13209956 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['FER2013_TRAIN_00000001', 'FER2013', 'FER2013_LOCKED_v1.0', 'train', '1', 'train_10006_angry.png', 'train/angry/train_10006_angry.png', '/home/hifza/Datasets/FER_locked/xFER2013/train/angry/train_10006_angry.png', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'RGB', 'PNG', '3902', 'png', '60b07f7ae3ed97456ef5d96c2c52099dec3523684d913d87f3e9c063386e7d21', '21fb1651ad79c53b8dc750a760d2f893', '']
+      row 2: ['FER2013_TRAIN_00000002', 'FER2013', 'FER2013_LOCKED_v1.0', 'train', '2', 'train_1000_angry.png', 'train/angry/train_1000_angry.png', '/home/hifza/Datasets/FER_locked/xFER2013/train/angry/train_1000_angry.png', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'RGB', 'PNG', '3811', 'png', '398a18adf8efeab07338b568ffc4e91b44c26b6c392fb3417dfc26f27f427b05', 'f9dc6c46a12e788ebe835ccaabbf6eb5', '']
+      row 3: ['FER2013_TRAIN_00000003', 'FER2013', 'FER2013_LOCKED_v1.0', 'train', '3', 'train_10019_angry.png', 'train/angry/train_10019_angry.png', '/home/hifza/Datasets/FER_locked/xFER2013/train/angry/train_10019_angry.png', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'RGB', 'PNG', '3996', 'png', 'b2bc325fbf8eef75d7ff35f9c8928678354613d118fc3c03bb111d5a8f2cb424', '0072ab8b525d7f0a1dab6554ef48da54', '']
+
+[037] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_val_invalid_images.tsv
+      size: 0 bytes
+      format: tsv
+      header/first row: []
+
+[038] /home/hifza/Datasets/DATASET_AUDITS/fer2013/fer2013_locked_v1_val_manifest.csv
+      size: 1207455 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'row_index', 'image_name', 'relative_path', 'absolute_path', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['FER2013_VAL_00000001', 'FER2013', 'FER2013_LOCKED_v1.0', 'val', '1', 'PrivateTest_10131363.jpg', 'val/angry/PrivateTest_10131363.jpg', '/home/hifza/Datasets/FER_locked/xFER2013/val/angry/PrivateTest_10131363.jpg', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'L', 'JPEG', '1722', 'jpg', '4e24073453fe81e1427ae231495e4db0adeb21edd2ace840835462745091c91a', '321cb54dfc46af8238131a4457a98661', '']
+      row 2: ['FER2013_VAL_00000002', 'FER2013', 'FER2013_LOCKED_v1.0', 'val', '2', 'PrivateTest_10304478.jpg', 'val/angry/PrivateTest_10304478.jpg', '/home/hifza/Datasets/FER_locked/xFER2013/val/angry/PrivateTest_10304478.jpg', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'L', 'JPEG', '1686', 'jpg', 'fd6857992ced9cb6b6ab61b0b3b8e11c969e1231f317234d02063df11eafa829', '12ec84cc6b6127debe78bbc924ea43e4', '']
+      row 3: ['FER2013_VAL_00000003', 'FER2013', 'FER2013_LOCKED_v1.0', 'val', '3', 'PrivateTest_1054527.jpg', 'val/angry/PrivateTest_1054527.jpg', '/home/hifza/Datasets/FER_locked/xFER2013/val/angry/PrivateTest_1054527.jpg', 'angry', '6', 'angry', '0', '1', '1', '48', '48', 'L', 'JPEG', '1257', 'jpg', '532a339f0a3b17866da2931260afe1db1af80051df3aaef79f078859d16e6fa0', 'b5a427ce3f5348e6c1b67a1f1b89ee2d', '']
+
+[039] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_manifest_sha256.tsv
+      size: 483 bytes
+      format: tsv
+      header/first row: ['0e6d01933a543e414fd759d812f6e55ad4102f6e5ac9a22d0361ddab021aca87', 'DATASET_AUDITS/rafdb/rafdb_locked_v1_label_maps.json']
+      row 1: ['c8e5a96e43129fb45b43cded2c039f48667f4c2ca0cb36078d8d6421d4fe1769', 'DATASET_AUDITS/rafdb/rafdb_locked_v1_manifest_summary.json']
+      row 2: ['020d78ca33b62fb96d4497d4e47b9f7bdee5ef81f81f2b92a0da88823f8f3993', 'DATASET_AUDITS/rafdb/rafdb_locked_v1_test_manifest.csv']
+      row 3: ['d0f783606a1047cda7faca3b28f04f57bc0643c09e7e3b574349ac8849d5352e', 'DATASET_AUDITS/rafdb/rafdb_locked_v1_train_manifest.csv']
+
+[040] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_manifest_summary.json
+      size: 2747 bytes
+      format: json_object
+      keys: ['base_path', 'created_at', 'current_locked_path', 'dataset', 'future_formal_path', 'image_root', 'imagefolder_alpha_order_warning', 'note', 'project_name_to_label', 'protocol_name', 'rafdb_csv_label_to_name', 'splits']
+
+[041] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_test_label_mismatches.txt
+      size: 0 bytes
+      format: text
+
+[042] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_test_manifest.csv
+      size: 1216203 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'csv_file', 'csv_row_index', 'image_name', 'relative_path', 'absolute_path', 'rafdb_csv_label', 'rafdb_csv_label_name', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'label_consistent', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['RAFDB_TEST_00000001', 'RAF-DB', 'RAFDB_LOCKED_v1.0', 'test', 'FER_locked/New_RAFDB/test_labels.csv', '1', 'test_0001_aligned.jpg', 'DATASET/test/sad/test_0001_aligned.jpg', '/home/hifza/Datasets/FER_locked/New_RAFDB/DATASET/test/sad/test_0001_aligned.jpg', '5', 'sad', 'sad', '2', 'sad', '5', '1', '1', '1', '100', '100', 'RGB', 'JPEG', '3036', 'jpg', '299363bd3fefcb7041089c1fbe2d8f37820a6e8027d6ef3317f2fdedbfa5c745', 'a2ac887044c2a22dec146d3f6c599d8b', '']
+      row 2: ['RAFDB_TEST_00000002', 'RAF-DB', 'RAFDB_LOCKED_v1.0', 'test', 'FER_locked/New_RAFDB/test_labels.csv', '2', 'test_0002_aligned.jpg', 'DATASET/test/surprise/test_0002_aligned.jpg', '/home/hifza/Datasets/FER_locked/New_RAFDB/DATASET/test/surprise/test_0002_aligned.jpg', '1', 'surprise', 'surprise', '3', 'surprise', '6', '1', '1', '1', '100', '100', 'RGB', 'JPEG', '2755', 'jpg', '35ada05a435009dcd33f83749979e967420c86d8bde046beaf3a91ad904efd5f', '3fd55f175b263de8698038569103c155', '']
+      row 3: ['RAFDB_TEST_00000003', 'RAF-DB', 'RAFDB_LOCKED_v1.0', 'test', 'FER_locked/New_RAFDB/test_labels.csv', '3', 'test_0003_aligned.jpg', 'DATASET/test/happy/test_0003_aligned.jpg', '/home/hifza/Datasets/FER_locked/New_RAFDB/DATASET/test/happy/test_0003_aligned.jpg', '4', 'happy', 'happy', '1', 'happy', '3', '1', '1', '1', '100', '100', 'RGB', 'JPEG', '2350', 'jpg', '45bb501ec30e2eab78aaf4d128be0b75ca9f1ff15c8bcdbb0a5421f2300a261c', '4a9b5931c5b0ad61ff3dd382276d74f0', '']
+
+[043] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_test_missing_images.txt
+      size: 0 bytes
+      format: text
+
+[044] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_train_label_mismatches.txt
+      size: 0 bytes
+      format: text
+
+[045] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_train_manifest.csv
+      size: 5001787 bytes
+      format: csv
+      header/first row: ['split_id', 'dataset', 'protocol', 'split', 'csv_file', 'csv_row_index', 'image_name', 'relative_path', 'absolute_path', 'rafdb_csv_label', 'rafdb_csv_label_name', 'folder_class_name', 'project_unified_label', 'project_unified_label_name', 'imagefolder_alpha_label', 'label_consistent', 'image_exists', 'image_valid', 'width', 'height', 'mode', 'format', 'file_size', 'extension', 'sha256', 'md5', 'image_error']
+      row 1: ['RAFDB_TRAIN_00000001', 'RAF-DB', 'RAFDB_LOCKED_v1.0', 'train', 'FER_locked/New_RAFDB/train_labels.csv', '1', 'train_00001_aligned.jpg', 'DATASET/train/sad/train_00001_aligned.jpg', '/home/hifza/Datasets/FER_locked/New_RAFDB/DATASET/train/sad/train_00001_aligned.jpg', '5', 'sad', 'sad', '2', 'sad', '5', '1', '1', '1', '100', '100', 'RGB', 'JPEG', '2921', 'jpg', '33c45f738750b5f71ce22a28a10b76279ee1d01989ce30379fc86b5be62df7d9', 'ab37c8d772420b53e953ddf807d23320', '']
+      row 2: ['RAFDB_TRAIN_00000002', 'RAF-DB', 'RAFDB_LOCKED_v1.0', 'train', 'FER_locked/New_RAFDB/train_labels.csv', '2', 'train_00002_aligned.jpg', 'DATASET/train/sad/train_00002_aligned.jpg', '/home/hifza/Datasets/FER_locked/New_RAFDB/DATASET/train/sad/train_00002_aligned.jpg', '5', 'sad', 'sad', '2', 'sad', '5', '1', '1', '1', '100', '100', 'RGB', 'JPEG', '3853', 'jpg', 'cec80945fbc1344e711e4c5961859f04ba3a978e5dcfa6e17f475de3fb06e372', '3e89aa556000d3224d82beaf19b0cd30', '']
+      row 3: ['RAFDB_TRAIN_00000003', 'RAF-DB', 'RAFDB_LOCKED_v1.0', 'train', 'FER_locked/New_RAFDB/train_labels.csv', '3', 'train_00003_aligned.jpg', 'DATASET/train/happy/train_00003_aligned.jpg', '/home/hifza/Datasets/FER_locked/New_RAFDB/DATASET/train/happy/train_00003_aligned.jpg', '4', 'happy', 'happy', '1', 'happy', '3', '1', '1', '1', '100', '100', 'RGB', 'JPEG', '2897', 'jpg', '58ded0df09ae58fe0bb247a5b8d7a7d61fed2159480fbcfa3a47e9d6803c11a5', '1ae40769611f8087b727faf284d56018', '']
+
+[046] /home/hifza/Datasets/DATASET_AUDITS/rafdb/rafdb_locked_v1_train_missing_images.txt
+      size: 0 bytes
+      format: text
+
+[047] /home/hifza/Datasets/Drowsy_Datasets/YawDD_Binary/metadata/yawdd_test.csv
+      size: 9190 bytes
+      format: csv
+      header/first row: ['video_path', 'file_name', 'subject_id', 'subject_desc', 'group', 'state', 'binary_label', 'subject_key', 'split']
+      row 1: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/12-FemaleNoGlasses-Normal.avi', '12-FemaleNoGlasses-Normal.avi', '12', 'FemaleNoGlasses', 'female', 'normal', 'nondrowsy', 'female:12', 'test']
+      row 2: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/12-FemaleNoGlasses-Talking.avi', '12-FemaleNoGlasses-Talking.avi', '12', 'FemaleNoGlasses', 'female', 'talking', 'nondrowsy', 'female:12', 'test']
+      row 3: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/12-FemaleNoGlasses-Yawning.avi', '12-FemaleNoGlasses-Yawning.avi', '12', 'FemaleNoGlasses', 'female', 'yawning', 'drowsy', 'female:12', 'test']
+
+[048] /home/hifza/Datasets/Drowsy_Datasets/YawDD_Binary/metadata/yawdd_train.csv
+      size: 45729 bytes
+      format: csv
+      header/first row: ['video_path', 'file_name', 'subject_id', 'subject_desc', 'group', 'state', 'binary_label', 'subject_key', 'split']
+      row 1: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/10-FemaleNoGlasses-Normal.avi', '10-FemaleNoGlasses-Normal.avi', '10', 'FemaleNoGlasses', 'female', 'normal', 'nondrowsy', 'female:10', 'train']
+      row 2: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/10-FemaleNoGlasses-Talking.avi', '10-FemaleNoGlasses-Talking.avi', '10', 'FemaleNoGlasses', 'female', 'talking', 'nondrowsy', 'female:10', 'train']
+      row 3: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/10-FemaleNoGlasses-Yawning.avi', '10-FemaleNoGlasses-Yawning.avi', '10', 'FemaleNoGlasses', 'female', 'yawning', 'drowsy', 'female:10', 'train']
+
+[049] /home/hifza/Datasets/Drowsy_Datasets/YawDD_Binary/metadata/yawdd_val.csv
+      size: 8877 bytes
+      format: csv
+      header/first row: ['video_path', 'file_name', 'subject_id', 'subject_desc', 'group', 'state', 'binary_label', 'subject_key', 'split']
+      row 1: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/1-FemaleNoGlasses-Normal.avi', '1-FemaleNoGlasses-Normal.avi', '1', 'FemaleNoGlasses', 'female', 'normal', 'nondrowsy', 'female:1', 'val']
+      row 2: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/1-FemaleNoGlasses-Talking.avi', '1-FemaleNoGlasses-Talking.avi', '1', 'FemaleNoGlasses', 'female', 'talking', 'nondrowsy', 'female:1', 'val']
+      row 3: ['/home/hifza/datasets_project/Datasets/YawDD/YawDD dataset/Mirror/Female_mirror/1-FemaleNoGlasses-Yawning.avi', '1-FemaleNoGlasses-Yawning.avi', '1', 'FemaleNoGlasses', 'female', 'yawning', 'drowsy', 'female:1', 'val']
+
+[050] /home/hifza/Datasets/FER_RAW/AffectNet_raw/training.csv
+      size: 423424639 bytes
+      format: csv
+      header/first row: ['subDirectory_filePath', 'face_x', 'face_y', 'face_width', 'face_height', 'facial_landmarks', 'expression', 'valence', 'arousal']
+      row 1: ['689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '134', '134', '899', '899', '181.64;530.91;188.32;627.82;195.1;723.37;205.24;819.26;235.82;911.05;295.18;982.18;376.29;1042.33;471.12;1086.0;580.62;1095.39;686.25;1084.29;767.62;1040.37;835.76;980.69;881.37;900.39;898.21;810.86;903.09;718.35;909.41;632.04;912.71;557.24;272.31;455.02;324.2;399.25;397.75;381.28;475.46;391.38;548.4;415.29;666.88;423.52;732.98;404.65;799.61;401.4;857.29;423.11;888.86;473.73;607.14;483.05;608.91;537.83;609.27;593.64;611.04;654.61;515.31;694.98;556.72;713.3;599.07;730.13;638.32;719.39;673.94;709.59;368.89;495.52;407.82;474.54;450.23;475.29;487.48;500.47;448.86;503.7;406.67;503.2;696.84;509.42;739.53;489.14;780.68;494.3;812.04;518.24;780.27;524.1;739.38;520.31;432.72;828.9;495.08;802.44;553.6;792.73;594.12;805.31;632.55;800.26;685.77;814.54;726.14;843.06;682.25;865.78;628.51;873.12;588.43;874.66;549.8;870.79;489.27;854.55;453.19;831.06;551.34;821.61;592.47;828.18;631.76;827.79;706.12;842.32;629.81;841.72;590.19;844.72;550.35;838.36', '1', '0.785714', '-0.0555556']
+      row 2: ['392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '20', '20', '137', '137', '28.82;77.52;29.12;93.25;31.04;108.51;33.03;123.68;37.85;137.19;47.23;149.01;59.51;156.98;73.56;162.72;89.08;164.07;103.89;162.03;116.64;155.81;127.58;146.22;134.71;134.71;138.3;121.11;140.45;107.96;141.98;94.03;143.29;80.19;39.17;61.93;47.75;55.79;59.58;53.14;71.09;54.66;80.75;59.58;97.78;60.21;108.3;56.24;119.43;56.07;128.97;60.01;135.33;67.37;90.4;72.37;90.56;81.4;90.59;90.43;90.62;99.87;77.67;109.58;83.68;110.88;89.59;112.38;94.99;111.14;99.8;110.51;51.88;73.6;57.96;69.45;65.7;69.79;72.68;75.35;65.36;76.74;57.59;76.63;102.6;76.47;108.93;71.24;116.49;71.52;122.26;76.27;116.89;78.34;109.29;78.05;65.81;129.49;74.74;125.1;83.12;123.13;88.39;124.59;94.57;123.29;101.95;125.85;108.73;130.06;102.26;135.64;94.98;137.57;88.74;138.01;83.08;137.27;75.25;134.78;69.46;129.28;83.0;128.36;88.35;129.03;94.49;128.56;105.29;130.48;94.84;130.82;88.62;130.87;83.29;130.25', '0', '-0.0172533', '0.00431332']
+      row 3: ['468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '11', '11', '176', '176', '30.52;87.33;32.55;106.43;36.94;125.81;43.06;143.98;51.76;159.69;63.04;173.25;76.42;183.48;90.11;191.64;106.75;193.6;123.55;190.1;140.4;182.68;155.93;170.89;169.12;156.62;178.22;138.84;182.51;118.97;184.9;99.91;184.29;78.53;36.77;67.33;45.4;59.75;57.42;57.05;70.29;57.74;82.47;62.52;108.99;60.5;123.94;54.67;139.22;52.21;154.36;54.66;167.39;61.34;97.53;82.31;97.86;93.92;98.14;105.52;98.65;117.38;86.56;130.68;93.16;131.46;99.89;132.03;107.16;130.43;114.23;128.97;48.48;85.94;57.3;80.09;68.85;79.44;78.4;87.6;68.86;90.06;57.22;90.49;121.08;84.94;129.91;75.94;141.88;74.7;152.16;79.49;144.03;84.99;132.37;86.49;74.7;157.79;84.55;150.54;95.07;146.17;100.64;147.88;107.97;145.34;119.89;148.74;131.08;153.38;121.26;162.46;110.7;169.12;102.73;170.3;95.54;169.72;85.22;166.04;79.38;157.13;95.06;155.85;101.29;156.35;108.62;155.12;126.2;154.04;109.3;156.08;101.84;157.55;95.68;157.08', '0', '0.174603', '0.00793651']
+
+[051] /home/hifza/Datasets/FER_RAW/AffectNet_raw/validation.csv
+      size: 5619338 bytes
+      format: csv
+      header/first row: ['subDirectory_filePath', 'face_x', 'face_y', 'face_width', 'face_height', 'facial_landmarks', 'expression', 'valence', 'arousal']
+      row 1: ['459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg', '147', '147', '981', '981', '233.58;512.99;246.97;623.96;262.53;733.87;285.73;835.65;323.55;929.05;384.64;1004.79;457.99;1067.66;541.9;1115.15;641.09;1124.37;737.78;1108.92;824.35;1057.97;903.48;994.09;963.44;917.36;997.55;824.74;1012.7;726.52;1020.11;621.25;1029.42;513.17;306.28;493.3;356.76;451.9;429.01;436.92;500.02;441.97;568.39;460.77;686.37;457.19;761.71;436.15;832.29;427.6;907.83;436.37;966.87;475.83;632.06;534.48;631.63;601.86;630.63;669.31;629.04;738.54;552.2;779.9;592.07;791.95;634.41;801.91;671.67;790.96;710.2;778.93;390.01;546.56;437.18;521.17;493.58;520.68;540.03;552.76;491.55;567.0;433.65;569.42;730.41;551.23;781.69;517.25;836.04;518.89;881.58;542.46;841.57;564.36;786.02;566.77;508.7;901.15;565.61;880.21;607.91;861.77;639.04;871.25;674.16;857.5;724.15;871.77;781.12;884.05;729.22;921.0;686.45;938.57;647.33;944.37;613.44;942.0;570.07;930.24;534.49;902.59;609.47;900.99;640.74;903.86;678.18;896.07;757.09;889.7;680.59;882.68;643.13;889.64;611.85;886.24', '7', '-0.65331', '0.65331']
+      row 2: ['680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '99', '99', '666', '666', '98.98;341.86;107.43;422.6;123.41;503.32;144.97;576.49;181.83;644.03;240.47;697.71;306.51;739.33;371.4;768.9;434.85;778.84;497.89;769.0;558.81;736.54;616.66;695.45;672.04;647.36;706.96;583.28;727.57;508.61;742.76;425.31;747.91;335.2;148.55;301.04;196.63;269.76;256.63;266.58;320.72;276.26;381.89;296.77;485.2;292.64;552.23;274.04;614.83;263.06;674.38;271.18;714.09;309.06;435.4;354.1;435.78;397.71;436.06;440.09;436.71;485.23;374.3;531.12;404.91;534.3;435.27;536.86;466.8;534.07;496.01;530.23;226.34;358.82;269.26;337.85;317.35;339.62;351.55;369.76;312.8;379.0;262.79;379.19;513.86;366.46;553.65;334.68;599.35;335.69;636.77;355.02;604.95;374.3;557.08;376.92;348.28;630.47;384.07;610.58;420.46;596.25;439.39;602.51;460.68;596.15;493.32;615.09;528.41;634.01;493.69;660.43;462.86;671.47;438.99;673.38;418.89;670.18;384.25;660.47;367.72;628.56;419.52;619.04;438.56;621.23;460.33;619.21;510.13;632.61;460.83;630.67;438.86;631.05;419.5;627.07', '0', '-0.176846', '-0.0776398']
+      row 3: ['1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '16', '16', '133', '133', '42.69;79.9;42.94;90.59;43.83;101.27;44.2;112.54;45.77;122.95;50.62;132.58;58.4;141.2;68.34;147.37;79.97;149.9;93.51;149.7;106.75;145.73;118.22;140.06;126.91;131.75;131.63;120.37;133.56;107.89;135.56;95.49;137.05;82.76;48.97;69.04;54.05;62.48;62.59;59.76;71.11;60.59;78.86;63.79;91.59;64.13;99.73;60.57;109.19;60.11;118.4;62.88;124.59;69.39;84.78;70.65;83.92;77.62;82.98;84.56;81.9;91.87;74.42;99.0;78.37;100.28;82.64;101.58;87.45;100.17;91.95;99.18;58.44;74.18;62.97;71.06;68.21;70.8;72.97;74.23;68.04;75.06;63.14;75.19;98.77;74.93;104.43;71.89;109.96;72.45;114.32;75.95;109.88;76.92;104.35;76.52;66.54;116.71;71.88;112.55;78.05;110.68;82.45;112.07;87.69;111.17;94.86;113.8;101.95;117.94;94.94;121.62;88.16;122.73;82.71;122.92;77.87;122.42;71.83;121.2;69.13;116.72;77.94;114.79;82.37;115.16;87.71;114.98;99.22;117.81;88.14;117.8;82.74;117.71;78.14;117.17', '0', '-0.367789', '0.183895']
+
+[052] /home/hifza/Datasets/FER_RAW/ExpW_Raw/expw_raw_metadata.csv
+      size: 6968270 bytes
+      format: csv
+      header/first row: ['image_name', 'stem', 'face_id', 'top', 'left', 'right', 'bottom', 'confidence', 'label_id', 'label_name']
+      row 1: ['angry_actor_104.jpg', 'angry_actor_104', '0', '28', '113', '226', '141', '22.9362', '0', 'angry']
+      row 2: ['angry_actor_109.jpg', 'angry_actor_109', '0', '31', '157', '345', '219', '50.3056', '0', 'angry']
+      row 3: ['angry_actor_120.jpg', 'angry_actor_120', '1', '53', '53', '372', '372', '13.9434', '2', 'fear']
+
+[053] /home/hifza/Datasets/FER_RAW/New_RAFDB/test_labels.csv
+      size: 76713 bytes
+      format: csv
+      header/first row: ['image', 'label']
+      row 1: ['test_0001_aligned.jpg', '5']
+      row 2: ['test_0002_aligned.jpg', '1']
+      row 3: ['test_0003_aligned.jpg', '4']
+
+[054] /home/hifza/Datasets/FER_RAW/New_RAFDB/train_labels.csv
+      size: 331330 bytes
+      format: csv
+      header/first row: ['image', 'label']
+      row 1: ['train_00001_aligned.jpg', '5']
+      row 2: ['train_00002_aligned.jpg', '5']
+      row 3: ['train_00003_aligned.jpg', '4']
+
+[055] /home/hifza/Datasets/FER_locked/AffectNet/train_7class.csv
+      size: 18819538 bytes
+      format: csv
+      header/first row: ['path', 'label']
+      row 1: ['689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '1']
+      row 2: ['392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '0']
+      row 3: ['468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '0']
+
+[056] /home/hifza/Datasets/FER_locked/AffectNet/train_8class.csv
+      size: 19065434 bytes
+      format: csv
+      header/first row: ['path', 'label']
+      row 1: ['689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg', '1']
+      row 2: ['392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg', '0']
+      row 3: ['468/21772b68dc8c2a11678c8739eca33adb6ccc658600e4da2224080603.jpg', '0']
+
+[057] /home/hifza/Datasets/FER_locked/AffectNet/val_7class.csv
+      size: 237920 bytes
+      format: csv
+      header/first row: ['path', 'label']
+      row 1: ['680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '0']
+      row 2: ['1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '0']
+      row 3: ['887/49e4872adc501d5e69b8898930bbd4f4e037022874b38881c6058aca.JPG', '4']
+
+[058] /home/hifza/Datasets/FER_locked/AffectNet/val_8class.csv
+      size: 271997 bytes
+      format: csv
+      header/first row: ['path', 'label']
+      row 1: ['459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg', '7']
+      row 2: ['680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg', '0']
+      row 3: ['1042/83dac9d7eec7fb0bfef79b4d35ddc69a6f7fb458d3bffc4e78f33ad9.jpg', '0']
+
+[059] /home/hifza/Datasets/FER_locked/ExpW/metadata/expw_test.csv
+      size: 1598528 bytes
+      format: csv
+      header/first row: ['image_name', 'stem', 'face_id', 'key', 'top', 'left', 'right', 'bottom', 'confidence', 'label_id', 'label_name', 'clean_path', 'split']
+      row 1: ['mad_black_90.jpg', 'mad_black_90', '0', 'mad_black_90_0', '0', '38', '153', '115', '60.3236', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/mad_black_90_0.png', 'test']
+      row 2: ['awe_chinese_400.jpg', 'awe_chinese_400', '0', 'awe_chinese_400_0', '56', '141', '254', '169', '64.1771', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/awe_chinese_400_0.png', 'test']
+      row 3: ['angry_american_275.jpg', 'angry_american_275', '6', 'angry_american_275_6', '255', '90', '158', '323', '41.8297', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/angry_american_275_6.png', 'test']
+
+[060] /home/hifza/Datasets/FER_locked/ExpW/metadata/expw_train.csv
+      size: 11368840 bytes
+      format: csv
+      header/first row: ['image_name', 'stem', 'face_id', 'key', 'top', 'left', 'right', 'bottom', 'confidence', 'label_id', 'label_name', 'clean_path', 'split']
+      row 1: ['shocked_expression_4.jpg', 'shocked_expression_4', '0', 'shocked_expression_4_0', '78', '111', '245', '212', '70.8193', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/shocked_expression_4_0.png', 'train']
+      row 2: ['angry_grandmother_283.jpg', 'angry_grandmother_283', '0', 'angry_grandmother_283_0', '34', '149', '287', '172', '52.5672', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/angry_grandmother_283_0.png', 'train']
+      row 3: ['fighting_mother_3.jpg', 'fighting_mother_3', '1', 'fighting_mother_3_1', '79', '209', '256', '126', '45.4875', '0', 'angry', '/home/hifza/datasets_project/Datasets/ExpwCleaned/fighting_mother_3_1.png', 'train']
+
+[061] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v1/protocol_metadata.json
+      size: 2243 bytes
+      format: json_object
+      keys: ['class_order', 'class_to_label', 'created_at', 'data_root', 'dataset', 'development_train_samples', 'exact_sha256_overlap', 'final_test_samples', 'manifests', 'original_train_samples', 'path_policy', 'protocol', 'test_policy', 'validation_creation', 'validation_samples']
+
+[062] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v1/test.csv
+      size: 2281146 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'row_index', 'source_split_id', 'relative_path', 'current_absolute_path', 'image_name', 'label', 'class_name', 'sha256', 'source_manifest_row_index']
+      row 1: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'test', '0', 'EXPW_TEST_00000001', 'test/angry/afraid_yang_88_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png', 'afraid_yang_88_0.png', '6', 'angry', '759f766c81d6aef4bc8f211836b8183c665ffe538d9bf81bd69e6b2fcf10a437', '1']
+      row 2: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'test', '1', 'EXPW_TEST_00000002', 'test/angry/amazed_asian_278_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png', 'amazed_asian_278_0.png', '6', 'angry', 'b0c556a5253fb780d3512dac84a5b27bcd65d4fdf5fa3d1b6e60bce37d82ab76', '2']
+      row 3: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'test', '2', 'EXPW_TEST_00000003', 'test/angry/amazed_chinese_253_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_chinese_253_0.png', 'amazed_chinese_253_0.png', '6', 'angry', '00235177092d04735431f5812ea1d4adda6afbe5f0a954d2312c4bba70c698f8', '3']
+
+[063] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v1/train.csv
+      size: 14796558 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'row_index', 'source_split_id', 'relative_path', 'current_absolute_path', 'image_name', 'label', 'class_name', 'sha256', 'source_manifest_row_index']
+      row 1: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'train', '0', 'EXPW_TRAIN_00000001', 'train/angry/afraid_black_76_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png', 'afraid_black_76_0.png', '6', 'angry', 'e2f64014d7cf20403d8778342e0063b437fe3d8805b943ee2be2fd13280bcbae', '1']
+      row 2: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'train', '1', 'EXPW_TRAIN_00000002', 'train/angry/afraid_manager_398_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png', 'afraid_manager_398_0.png', '6', 'angry', 'a4e67d975a716b64866d22feebcd73822c940ba68f76fe193baf4306b80fbee7', '2']
+      row 3: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'train', '2', 'EXPW_TRAIN_00000003', 'train/angry/afraid_woman_295_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_woman_295_0.png', 'afraid_woman_295_0.png', '6', 'angry', 'c8fbe04ec760b0a65ca7fc2d9575cd5a569637953e2186ade3425c061f81a1e9', '3']
+
+[064] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v1/val.csv
+      size: 1624854 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'row_index', 'source_split_id', 'relative_path', 'current_absolute_path', 'image_name', 'label', 'class_name', 'sha256', 'source_manifest_row_index']
+      row 1: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'val', '0', 'EXPW_TRAIN_00000005', 'train/angry/amazed_actor_144_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_actor_144_0.png', 'amazed_actor_144_0.png', '6', 'angry', 'cc9601ba72cd950687b88532ba2492c0201a32ee73561e47a1be30d6e93429a0', '5']
+      row 2: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'val', '1', 'EXPW_TRAIN_00000007', 'train/angry/amazed_actor_245_1.png', '/home/hifza/Datasets/ExpwCleaned/amazed_actor_245_1.png', 'amazed_actor_245_1.png', '6', 'angry', '3fdbc3c1de5cf1283b8119408bcbe1fa922dc790f81338fc2e85435dd2775a80', '7']
+      row 3: ['ExpW', 'ExpW_BENCHMARK_v1.0', 'val', '2', 'EXPW_TRAIN_00000018', 'train/angry/amazed_american_936_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_american_936_0.png', 'amazed_american_936_0.png', '6', 'angry', '6d80e404c7385fbf7ac50f2684343f055df10ef0b3c2ef6d347f0bea4e6dacd8', '18']
+
+[065] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/protocol_metadata.json
+      size: 2224 bytes
+      format: json_object
+      keys: ['class_order', 'created_at', 'cross_split_overlap', 'data_root', 'dataset', 'development_train_samples', 'final_test_samples', 'leakage_clean_development_pool', 'leakage_policy', 'manifests', 'protocol', 'removed_test_overlap_rows', 'removed_test_overlap_unique_sha256', 'source_training_samples', 'test_policy', 'validation_creation', 'validation_samples']
+
+[066] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/removed_test_overlap_rows.csv
+      size: 2874 bytes
+      format: csv
+      header/first row: ['split_id', 'relative_path', 'project_unified_label', 'project_unified_label_name', 'sha256']
+      row 1: ['EXPW_TRAIN_00000107', 'train/angry/amazed_president_454_0.png', '6', 'angry', '0c7712074f79a62ae9bda59ce481075e332f9d5a20b2c631955f73e95b242563']
+      row 2: ['EXPW_TRAIN_00001584', 'train/angry/awe_soldier_686_4.png', '6', 'angry', '6eb65dc76eec8273563ae070c597c2ed7f2e227341ea9c516fe2c8275612d8f5']
+      row 3: ['EXPW_TRAIN_00003772', 'train/disgust/awe_programmer_733_0.png', '5', 'disgust', '196818c8377991e422d622cd18ef6944271bde25ddbd10c87e96a3ff6396d2e2']
+
+[067] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/test.csv
+      size: 2281146 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'row_index', 'source_split_id', 'relative_path', 'current_absolute_path', 'image_name', 'label', 'class_name', 'sha256', 'source_manifest_row_index']
+      row 1: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'test', '0', 'EXPW_TEST_00000001', 'test/angry/afraid_yang_88_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png', 'afraid_yang_88_0.png', '6', 'angry', '759f766c81d6aef4bc8f211836b8183c665ffe538d9bf81bd69e6b2fcf10a437', '1']
+      row 2: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'test', '1', 'EXPW_TEST_00000002', 'test/angry/amazed_asian_278_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_asian_278_0.png', 'amazed_asian_278_0.png', '6', 'angry', 'b0c556a5253fb780d3512dac84a5b27bcd65d4fdf5fa3d1b6e60bce37d82ab76', '2']
+      row 3: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'test', '2', 'EXPW_TEST_00000003', 'test/angry/amazed_chinese_253_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_chinese_253_0.png', 'amazed_chinese_253_0.png', '6', 'angry', '00235177092d04735431f5812ea1d4adda6afbe5f0a954d2312c4bba70c698f8', '3']
+
+[068] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/train.csv
+      size: 14790940 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'row_index', 'source_split_id', 'relative_path', 'current_absolute_path', 'image_name', 'label', 'class_name', 'sha256', 'source_manifest_row_index']
+      row 1: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'train', '0', 'EXPW_TRAIN_00000001', 'train/angry/afraid_black_76_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png', 'afraid_black_76_0.png', '6', 'angry', 'e2f64014d7cf20403d8778342e0063b437fe3d8805b943ee2be2fd13280bcbae', '1']
+      row 2: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'train', '1', 'EXPW_TRAIN_00000002', 'train/angry/afraid_manager_398_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_manager_398_0.png', 'afraid_manager_398_0.png', '6', 'angry', 'a4e67d975a716b64866d22feebcd73822c940ba68f76fe193baf4306b80fbee7', '2']
+      row 3: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'train', '2', 'EXPW_TRAIN_00000003', 'train/angry/afraid_woman_295_0.png', '/home/hifza/Datasets/ExpwCleaned/afraid_woman_295_0.png', 'afraid_woman_295_0.png', '6', 'angry', 'c8fbe04ec760b0a65ca7fc2d9575cd5a569637953e2186ade3425c061f81a1e9', '3']
+
+[069] /home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/val.csv
+      size: 1624944 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'row_index', 'source_split_id', 'relative_path', 'current_absolute_path', 'image_name', 'label', 'class_name', 'sha256', 'source_manifest_row_index']
+      row 1: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'val', '0', 'EXPW_TRAIN_00000010', 'train/angry/amazed_actor_797_2.png', '/home/hifza/Datasets/ExpwCleaned/amazed_actor_797_2.png', 'amazed_actor_797_2.png', '6', 'angry', 'd95fbfa1f05532b79557a9c1e8afae935758cd7e14d7a0c007e3f95dc7058693', '10']
+      row 2: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'val', '1', 'EXPW_TRAIN_00000015', 'train/angry/amazed_american_77_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_american_77_0.png', 'amazed_american_77_0.png', '6', 'angry', '09d922a4eb7530f298428ba3a87908145e056b9a44ea6d76f8de43aca4f50c3f', '15']
+      row 3: ['ExpW', 'ExpW_BENCHMARK_v2.0', 'val', '2', 'EXPW_TRAIN_00000020', 'train/angry/amazed_black_125_0.png', '/home/hifza/Datasets/ExpwCleaned/amazed_black_125_0.png', 'amazed_black_125_0.png', '6', 'angry', 'e6acd55f1f84ee9c4f5b0c14132b060b15f30b20de325403c5bc4aa762eb58a3', '20']
+
+[070] /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/protocol_metadata.json
+      size: 2809 bytes
+      format: json_object
+      keys: ['audit', 'canonical_total_samples', 'class_order', 'class_to_label', 'created_at', 'dataset', 'image_specification', 'legacy_dataset_separation', 'manifests', 'protocol_name', 'source_archive', 'splits']
+
+[071] /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/test.csv
+      size: 1256691 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'original_split', 'row_index', 'path', 'image', 'label', 'class_name', 'width', 'height', 'mode', 'format', 'extension', 'file_size', 'sha256', 'pixel_sha256', 'source_path']
+      row 1: ['FER2013', 'FER2013_CANONICAL_v1.0', 'test', 'PrivateTest', '0', 'test/neutral/PrivateTest_10086748.jpg', 'PrivateTest_10086748.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1224', 'e2e0687bc35f5aee9946f1ae0cbc298f03eadccf8a4aec426fca71cdbb6830e2', 'c3f9ce069aa4263b05624c396e0c5d7c21c7110d6f55d966f6ff071a4a8468ae', '/home/hifza/Datasets/FER_locked/FER2013/val/neutral/PrivateTest_10086748.jpg']
+      row 2: ['FER2013', 'FER2013_CANONICAL_v1.0', 'test', 'PrivateTest', '1', 'test/neutral/PrivateTest_10767287.jpg', 'PrivateTest_10767287.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1759', '5c231ac5c8d77697b52c82694ac8ff0445ff48d66dc84aa342c084c71fb4cc82', 'b8007de5db155cf47bfd547bb6709f0bcc87f509430ae916fa53f1ea71f73470', '/home/hifza/Datasets/FER_locked/FER2013/val/neutral/PrivateTest_10767287.jpg']
+      row 3: ['FER2013', 'FER2013_CANONICAL_v1.0', 'test', 'PrivateTest', '2', 'test/neutral/PrivateTest_11123843.jpg', 'PrivateTest_11123843.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1256', '69a786b2076957227fc1fd0726310daa0e87b687f553b58c73b5123bf9d93bc0', 'a7be97ebc77283beb03913980295302903e62d5ed91ee5a7706df97bfc669df2', '/home/hifza/Datasets/FER_locked/FER2013/val/neutral/PrivateTest_11123843.jpg']
+
+[072] /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/train.csv
+      size: 10477995 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'original_split', 'row_index', 'path', 'image', 'label', 'class_name', 'width', 'height', 'mode', 'format', 'extension', 'file_size', 'sha256', 'pixel_sha256', 'source_path']
+      row 1: ['FER2013', 'FER2013_CANONICAL_v1.0', 'train', 'Training', '0', 'train/neutral/Training_10002154.jpg', 'Training_10002154.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1769', '2eb1d6e87dc69427131b90e04b76d69aa819c323f4e607cad8f769c5f5120186', '731a86bf084d5a0b7c89895d11aad407a29de71974e7b08d06de03bdcc89d019', '/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/neutral/Training_10002154.jpg']
+      row 2: ['FER2013', 'FER2013_CANONICAL_v1.0', 'train', 'Training', '1', 'train/neutral/Training_10031781.jpg', 'Training_10031781.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1452', 'f31c602959dbb467a220c65690cdc4ad35490fa33835a8d665810f7f49bf5262', '182113b3e1c449b8222b34eacdc51da7b8c55d8a93bc03af84e130d881f55d56', '/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/neutral/Training_10031781.jpg']
+      row 3: ['FER2013', 'FER2013_CANONICAL_v1.0', 'train', 'Training', '2', 'train/neutral/Training_10055498.jpg', 'Training_10055498.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1629', '6d403abf10bec9472175a6e398951bbf63c5790ee018baa53c69db8aeef69e5d', '82d9343f335a451aed9b71133111b9426bbb0b4a023fbad4b9ca11513771ae5b', '/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/train/neutral/Training_10055498.jpg']
+
+[073] /home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/val.csv
+      size: 1238332 bytes
+      format: csv
+      header/first row: ['dataset', 'protocol', 'split', 'original_split', 'row_index', 'path', 'image', 'label', 'class_name', 'width', 'height', 'mode', 'format', 'extension', 'file_size', 'sha256', 'pixel_sha256', 'source_path']
+      row 1: ['FER2013', 'FER2013_CANONICAL_v1.0', 'val', 'PublicTest', '0', 'val/neutral/PublicTest_10014592.jpg', 'PublicTest_10014592.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1840', 'eeafff60dc64202a167d26b42fb0101005476a152fb484d1fd01b4b1ad96f39f', 'f8f547aba74886a072bb4560daa790dabf185f86a21583b98e19436294dc0f41', '/home/hifza/Datasets/FER_locked/FER2013/test/neutral/PublicTest_10014592.jpg']
+      row 2: ['FER2013', 'FER2013_CANONICAL_v1.0', 'val', 'PublicTest', '1', 'val/neutral/PublicTest_10262886.jpg', 'PublicTest_10262886.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1473', '3a96cbfba89e5d17b91fac42da6a39ac6513b42ab19a39584ea43b09c8bc308a', '59e53f679745b3e80b39a51f94e9aab7c630cbab6b46796164d902bf11aadf94', '/home/hifza/Datasets/FER_locked/FER2013/test/neutral/PublicTest_10262886.jpg']
+      row 3: ['FER2013', 'FER2013_CANONICAL_v1.0', 'val', 'PublicTest', '2', 'val/neutral/PublicTest_10549803.jpg', 'PublicTest_10549803.jpg', '0', 'neutral', '48', '48', 'L', 'JPEG', '.jpg', '1715', '56f90ef1388579ec856a1f6bca1ebdd8175957fefd9c14fd48716de1a93eb458', '2a2fc111db0435a069413e1acfafec1565a4dc1b88959be2f99e3277fdcd6f40', '/home/hifza/Datasets/FER_locked/FER2013/test/neutral/PublicTest_10549803.jpg']
+
+[074] /home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/protocol_metadata.json
+      size: 1062 bytes
+      format: json_object
+      keys: ['checkpoint_selection_split', 'class_order', 'hashes', 'model_training_seeds', 'native_to_unified', 'primary_checkpoint_metric', 'protocol_name', 'protocol_note', 'secondary_checkpoint_metric', 'test_samples', 'training_samples']
+
+[075] /home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/test.csv
+      size: 232324 bytes
+      format: csv
+      header/first row: ['split', 'path', 'image', 'label', 'native_label', 'class_name', 'source_index']
+      row 1: ['test', 'test/sad/test_0001_aligned.jpg', 'test_0001_aligned.jpg', '2', '5', 'sad', '0']
+      row 2: ['test', 'test/surprise/test_0002_aligned.jpg', 'test_0002_aligned.jpg', '3', '1', 'surprise', '1']
+      row 3: ['test', 'test/happy/test_0003_aligned.jpg', 'test_0003_aligned.jpg', '1', '4', 'happy', '2']
+
+[076] /home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/train.csv
+      size: 1007386 bytes
+      format: csv
+      header/first row: ['split', 'path', 'image', 'label', 'native_label', 'class_name', 'source_index']
+      row 1: ['train', 'train/sad/train_00001_aligned.jpg', 'train_00001_aligned.jpg', '2', '5', 'sad', '0']
+      row 2: ['train', 'train/sad/train_00002_aligned.jpg', 'train_00002_aligned.jpg', '2', '5', 'sad', '1']
+      row 3: ['train', 'train/happy/train_00003_aligned.jpg', 'train_00003_aligned.jpg', '1', '4', 'happy', '2']
+
+[077] /home/hifza/Datasets/FER_locked/RAFDB/test_labels.csv
+      size: 76713 bytes
+      format: csv
+      header/first row: ['image', 'label']
+      row 1: ['test_0001_aligned.jpg', '5']
+      row 2: ['test_0002_aligned.jpg', '1']
+      row 3: ['test_0003_aligned.jpg', '4']
+
+[078] /home/hifza/Datasets/FER_locked/RAFDB/train_labels.csv
+      size: 331330 bytes
+      format: csv
+      header/first row: ['image', 'label']
+      row 1: ['train_00001_aligned.jpg', '5']
+      row 2: ['train_00002_aligned.jpg', '5']
+      row 3: ['train_00003_aligned.jpg', '4']
+
+JSON report: /home/hifza/RRL_FER/audits/phase3/phase3b_manifest_inventory.json
+Text report: /home/hifza/RRL_FER/audits/phase3b_manifest_inventory.txt

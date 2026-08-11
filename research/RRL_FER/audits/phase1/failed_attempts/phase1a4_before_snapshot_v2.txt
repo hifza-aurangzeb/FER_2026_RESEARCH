@@ -1,0 +1,11 @@
+===== RRL-FER PHASE 1A.4 CORRECTED DEPENDENCY AUDIT =====
+Snapshot: /home/hifza/RRL_FER/third_party/posterv2_locked_v2
+
+Missing required files:
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_7cls.py
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_8cls.py
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/vit_model.py
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/vit_model_8.py
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/mobilefacenet.py
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/ir50.py
+  /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/pretrained_loader.py

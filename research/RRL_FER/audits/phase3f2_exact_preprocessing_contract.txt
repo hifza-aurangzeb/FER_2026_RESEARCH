@@ -1,0 +1,704 @@
+===== PHASE 3F.2 EXACT POSTER++ PREPROCESSING CONTRACT =====
+
+===== FRAMEWORK DEFAULTS =====
+python: 3.9.25
+torch: 2.1.2+cu118
+torchvision: 0.16.2+cu118
+resize_signature: (size, interpolation=<InterpolationMode.BILINEAR: 'bilinear'>, max_size=None, antialias='warn')
+resize_default_interpolation: BILINEAR
+resize_antialias_attribute: warn
+horizontal_flip_signature: (p=0.5)
+random_erasing_signature: (p=0.5, scale=(0.02, 0.33), ratio=(0.3, 3.3), value=0, inplace=False)
+random_erasing_default_probability: 0.5
+random_erasing_default_scale: [0.02, 0.33]
+random_erasing_default_ratio: [0.3, 3.3]
+random_erasing_default_value: 0
+random_erasing_default_inplace: False
+
+========================================================================================
+DATASET: affectnet7
+========================================================================================
+training source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py
+training SHA-256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+dataset source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/affectnet_manifest.py
+dataset SHA-256: 5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1
+
+----- TRANSFORM FUNCTIONS -----
+[FUNCTION] build_transforms lines 116-140
+def build_transforms():
+    train_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=1.0,
+            scale=(0.05, 0.05),
+        ),
+    ])
+
+    val_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+
+    return train_transform, val_transform
+
+Ordered transform calls:
+  line 117: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=1.0,
+            scale=(0.05, 0.05),
+        ),
+    ])
+  line 118: transforms.Resize((224, 224))
+  line 119: transforms.RandomHorizontalFlip()
+  line 120: transforms.ToTensor()
+  line 121: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+  line 125: transforms.RandomErasing(
+            p=1.0,
+            scale=(0.05, 0.05),
+        )
+  line 131: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+  line 132: transforms.Resize((224, 224))
+  line 133: transforms.ToTensor()
+  line 134: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+
+----- DATASET IMAGE-LOADING CONTEXTS -----
+[CONTEXT] lines 29-38
+00029:         validate_paths: bool = False,
+00030:     ) -> None:
+00031:         self.manifest_csv = Path(manifest_csv)
+00032:         self.image_root = Path(image_root)
+00033:         self.transform = transform
+00034: 
+00035:         if not self.manifest_csv.is_file():
+00036:             raise FileNotFoundError(
+00037:                 f"Manifest does not exist: {self.manifest_csv}"
+00038:             )
+
+[CONTEXT] lines 105-114
+00105:         image_path = self.paths[index]
+00106:         label = self.targets[index]
+00107: 
+00108:         try:
+00109:             with Image.open(image_path) as image:
+00110:                 image = image.convert("RGB").copy()
+00111:         except Exception as exc:
+00112:             raise RuntimeError(
+00113:                 f"Failed to decode image: {image_path}"
+00114:             ) from exc
+
+[CONTEXT] lines 106-115
+00106:         label = self.targets[index]
+00107: 
+00108:         try:
+00109:             with Image.open(image_path) as image:
+00110:                 image = image.convert("RGB").copy()
+00111:         except Exception as exc:
+00112:             raise RuntimeError(
+00113:                 f"Failed to decode image: {image_path}"
+00114:             ) from exc
+00115: 
+
+[CONTEXT] lines 112-121
+00112:             raise RuntimeError(
+00113:                 f"Failed to decode image: {image_path}"
+00114:             ) from exc
+00115: 
+00116:         if self.transform is not None:
+00117:             image = self.transform(image)
+00118: 
+00119:         return {
+00120:             "image": image,
+00121:             "label": torch.tensor(label, dtype=torch.long),
+
+[CONTEXT] lines 113-122
+00113:                 f"Failed to decode image: {image_path}"
+00114:             ) from exc
+00115: 
+00116:         if self.transform is not None:
+00117:             image = self.transform(image)
+00118: 
+00119:         return {
+00120:             "image": image,
+00121:             "label": torch.tensor(label, dtype=torch.long),
+00122:             "path": str(image_path),
+
+========================================================================================
+DATASET: affectnet8
+========================================================================================
+training source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py
+training SHA-256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+dataset source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/affectnet8_manifest.py
+dataset SHA-256: 3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6
+
+----- TRANSFORM FUNCTIONS -----
+[FUNCTION] build_transforms lines 116-140
+def build_transforms():
+    train_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=1.0,
+            scale=(0.05, 0.05),
+        ),
+    ])
+
+    val_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+
+    return train_transform, val_transform
+
+Ordered transform calls:
+  line 117: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=1.0,
+            scale=(0.05, 0.05),
+        ),
+    ])
+  line 118: transforms.Resize((224, 224))
+  line 119: transforms.RandomHorizontalFlip()
+  line 120: transforms.ToTensor()
+  line 121: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+  line 125: transforms.RandomErasing(
+            p=1.0,
+            scale=(0.05, 0.05),
+        )
+  line 131: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+  line 132: transforms.Resize((224, 224))
+  line 133: transforms.ToTensor()
+  line 134: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+
+----- DATASET IMAGE-LOADING CONTEXTS -----
+[CONTEXT] lines 30-39
+00030:         validate_paths: bool = False,
+00031:     ) -> None:
+00032:         self.manifest_csv = Path(manifest_csv)
+00033:         self.image_root = Path(image_root)
+00034:         self.transform = transform
+00035: 
+00036:         if not self.manifest_csv.is_file():
+00037:             raise FileNotFoundError(
+00038:                 f"Manifest does not exist: {self.manifest_csv}"
+00039:             )
+
+[CONTEXT] lines 148-157
+00148:         image_path = self.paths[index]
+00149:         label = self.targets[index]
+00150: 
+00151:         try:
+00152:             with Image.open(image_path) as image:
+00153:                 image = image.convert("RGB").copy()
+00154:         except Exception as exc:
+00155:             raise RuntimeError(
+00156:                 "Failed to decode AffectNet-8 image: "
+00157:                 f"{image_path}"
+
+[CONTEXT] lines 149-158
+00149:         label = self.targets[index]
+00150: 
+00151:         try:
+00152:             with Image.open(image_path) as image:
+00153:                 image = image.convert("RGB").copy()
+00154:         except Exception as exc:
+00155:             raise RuntimeError(
+00156:                 "Failed to decode AffectNet-8 image: "
+00157:                 f"{image_path}"
+00158:             ) from exc
+
+[CONTEXT] lines 156-165
+00156:                 "Failed to decode AffectNet-8 image: "
+00157:                 f"{image_path}"
+00158:             ) from exc
+00159: 
+00160:         if self.transform is not None:
+00161:             image = self.transform(image)
+00162: 
+00163:         return {
+00164:             "image": image,
+00165:             "label": torch.tensor(
+
+[CONTEXT] lines 157-166
+00157:                 f"{image_path}"
+00158:             ) from exc
+00159: 
+00160:         if self.transform is not None:
+00161:             image = self.transform(image)
+00162: 
+00163:         return {
+00164:             "image": image,
+00165:             "label": torch.tensor(
+00166:                 label,
+
+========================================================================================
+DATASET: rafdb
+========================================================================================
+training source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py
+training SHA-256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+dataset source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/rafdb_manifest.py
+dataset SHA-256: d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e
+
+----- TRANSFORM FUNCTIONS -----
+[FUNCTION] build_transforms lines 114-138
+def build_transforms():
+    train_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        ),
+    ])
+
+    test_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+
+    return train_transform, test_transform
+
+Ordered transform calls:
+  line 115: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        ),
+    ])
+  line 116: transforms.Resize((224, 224))
+  line 117: transforms.RandomHorizontalFlip()
+  line 118: transforms.ToTensor()
+  line 119: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+  line 123: transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        )
+  line 129: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+  line 130: transforms.Resize((224, 224))
+  line 131: transforms.ToTensor()
+  line 132: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+
+----- DATASET IMAGE-LOADING CONTEXTS -----
+[CONTEXT] lines 29-38
+00029:         validate_paths: bool = False,
+00030:     ) -> None:
+00031:         self.manifest_csv = Path(manifest_csv)
+00032:         self.image_root = Path(image_root)
+00033:         self.transform = transform
+00034: 
+00035:         if not self.manifest_csv.is_file():
+00036:             raise FileNotFoundError(
+00037:                 f"Manifest does not exist: {self.manifest_csv}"
+00038:             )
+
+[CONTEXT] lines 120-129
+00120:         image_path = self.paths[index]
+00121:         label = self.targets[index]
+00122: 
+00123:         try:
+00124:             with Image.open(image_path) as image:
+00125:                 image = image.convert("RGB").copy()
+00126:         except Exception as exc:
+00127:             raise RuntimeError(
+00128:                 f"Failed to decode RAF-DB image: {image_path}"
+00129:             ) from exc
+
+[CONTEXT] lines 121-130
+00121:         label = self.targets[index]
+00122: 
+00123:         try:
+00124:             with Image.open(image_path) as image:
+00125:                 image = image.convert("RGB").copy()
+00126:         except Exception as exc:
+00127:             raise RuntimeError(
+00128:                 f"Failed to decode RAF-DB image: {image_path}"
+00129:             ) from exc
+00130: 
+
+[CONTEXT] lines 127-136
+00127:             raise RuntimeError(
+00128:                 f"Failed to decode RAF-DB image: {image_path}"
+00129:             ) from exc
+00130: 
+00131:         if self.transform is not None:
+00132:             image = self.transform(image)
+00133: 
+00134:         return {
+00135:             "image": image,
+00136:             "label": torch.tensor(label, dtype=torch.long),
+
+[CONTEXT] lines 128-137
+00128:                 f"Failed to decode RAF-DB image: {image_path}"
+00129:             ) from exc
+00130: 
+00131:         if self.transform is not None:
+00132:             image = self.transform(image)
+00133: 
+00134:         return {
+00135:             "image": image,
+00136:             "label": torch.tensor(label, dtype=torch.long),
+00137:             "path": str(image_path),
+
+========================================================================================
+DATASET: fer2013
+========================================================================================
+training source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py
+training SHA-256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+dataset source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/fer2013_manifest.py
+dataset SHA-256: cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110
+
+----- TRANSFORM FUNCTIONS -----
+[FUNCTION] build_transforms lines 114-138
+def build_transforms():
+    train_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        ),
+    ])
+
+    test_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+
+    return train_transform, test_transform
+
+Ordered transform calls:
+  line 115: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        ),
+    ])
+  line 116: transforms.Resize((224, 224))
+  line 117: transforms.RandomHorizontalFlip()
+  line 118: transforms.ToTensor()
+  line 119: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+  line 123: transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        )
+  line 129: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+  line 130: transforms.Resize((224, 224))
+  line 131: transforms.ToTensor()
+  line 132: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+
+----- DATASET IMAGE-LOADING CONTEXTS -----
+[CONTEXT] lines 29-38
+00029:         validate_paths: bool = False,
+00030:     ) -> None:
+00031:         self.manifest_csv = Path(manifest_csv)
+00032:         self.image_root = Path(image_root)
+00033:         self.transform = transform
+00034: 
+00035:         if not self.manifest_csv.is_file():
+00036:             raise FileNotFoundError(
+00037:                 f"Manifest does not exist: {self.manifest_csv}"
+00038:             )
+
+[CONTEXT] lines 161-170
+00161:         image_path = self.paths[index]
+00162:         label = self.targets[index]
+00163: 
+00164:         try:
+00165:             with Image.open(image_path) as image:
+00166:                 # FER2013 is grayscale, but POSTER V2
+00167:                 # expects three-channel RGB input.
+00168:                 image = image.convert("RGB").copy()
+00169:         except Exception as exc:
+00170:             raise RuntimeError(
+
+[CONTEXT] lines 164-173
+00164:         try:
+00165:             with Image.open(image_path) as image:
+00166:                 # FER2013 is grayscale, but POSTER V2
+00167:                 # expects three-channel RGB input.
+00168:                 image = image.convert("RGB").copy()
+00169:         except Exception as exc:
+00170:             raise RuntimeError(
+00171:                 "Failed to decode FER2013 image: "
+00172:                 f"{image_path}"
+00173:             ) from exc
+
+[CONTEXT] lines 171-180
+00171:                 "Failed to decode FER2013 image: "
+00172:                 f"{image_path}"
+00173:             ) from exc
+00174: 
+00175:         if self.transform is not None:
+00176:             image = self.transform(image)
+00177: 
+00178:         return {
+00179:             "image": image,
+00180:             "label": torch.tensor(
+
+[CONTEXT] lines 172-181
+00172:                 f"{image_path}"
+00173:             ) from exc
+00174: 
+00175:         if self.transform is not None:
+00176:             image = self.transform(image)
+00177: 
+00178:         return {
+00179:             "image": image,
+00180:             "label": torch.tensor(
+00181:                 label,
+
+========================================================================================
+DATASET: expw
+========================================================================================
+training source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py
+training SHA-256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+dataset source: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/expw_manifest.py
+dataset SHA-256: e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c
+
+----- TRANSFORM FUNCTIONS -----
+[FUNCTION] build_transforms lines 114-138
+def build_transforms():
+    train_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        ),
+    ])
+
+    test_transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+
+    return train_transform, test_transform
+
+Ordered transform calls:
+  line 115: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+        transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        ),
+    ])
+  line 116: transforms.Resize((224, 224))
+  line 117: transforms.RandomHorizontalFlip()
+  line 118: transforms.ToTensor()
+  line 119: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+  line 123: transforms.RandomErasing(
+            p=0.5,
+            scale=(0.02, 0.10),
+        )
+  line 129: transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        ),
+    ])
+  line 130: transforms.Resize((224, 224))
+  line 131: transforms.ToTensor()
+  line 132: transforms.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225],
+        )
+
+----- DATASET IMAGE-LOADING CONTEXTS -----
+[CONTEXT] lines 29-38
+00029:         validate_paths: bool = False,
+00030:     ) -> None:
+00031:         self.manifest_csv = Path(manifest_csv)
+00032:         self.image_root = Path(image_root)
+00033:         self.transform = transform
+00034: 
+00035:         if not self.manifest_csv.is_file():
+00036:             raise FileNotFoundError(
+00037:                 f"Manifest does not exist: "
+00038:                 f"{self.manifest_csv}"
+
+[CONTEXT] lines 152-161
+00152:     def __getitem__(self, index: int):
+00153:         image_path = self.paths[index]
+00154: 
+00155:         try:
+00156:             with Image.open(image_path) as image:
+00157:                 image = image.convert(
+00158:                     "RGB"
+00159:                 ).copy()
+00160:         except Exception as exc:
+00161:             raise RuntimeError(
+
+[CONTEXT] lines 153-162
+00153:         image_path = self.paths[index]
+00154: 
+00155:         try:
+00156:             with Image.open(image_path) as image:
+00157:                 image = image.convert(
+00158:                     "RGB"
+00159:                 ).copy()
+00160:         except Exception as exc:
+00161:             raise RuntimeError(
+00162:                 "Failed to decode ExpW image: "
+
+[CONTEXT] lines 162-171
+00162:                 "Failed to decode ExpW image: "
+00163:                 f"{image_path}"
+00164:             ) from exc
+00165: 
+00166:         if self.transform is not None:
+00167:             image = self.transform(image)
+00168: 
+00169:         return {
+00170:             "image": image,
+00171:             "label": torch.tensor(
+
+[CONTEXT] lines 163-172
+00163:                 f"{image_path}"
+00164:             ) from exc
+00165: 
+00166:         if self.transform is not None:
+00167:             image = self.transform(image)
+00168: 
+00169:         return {
+00170:             "image": image,
+00171:             "label": torch.tensor(
+00172:                 self.targets[index],
+
+========================================================================================
+FINAL STATUS: PASS

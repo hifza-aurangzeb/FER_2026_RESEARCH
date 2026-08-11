@@ -1,0 +1,2290 @@
+{
+  "elapsed_seconds": 8.694681578082964,
+  "registered_split_count": 12,
+  "splits": [
+    {
+      "dataset": "AffectNet",
+      "elapsed_seconds": 3.3896668711677194,
+      "key": "affectnet7",
+      "label_histogram": {
+        "0": 73405,
+        "1": 131194,
+        "2": 24103,
+        "3": 13654,
+        "4": 6048,
+        "5": 3657,
+        "6": 23805
+      },
+      "manifest_path": "/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_7class_train_manifest.csv",
+      "manifest_sha256": "01801672feb34bfebca860a46e02a3acc3997bd6243cc1e10454385acd34912c",
+      "manifest_size_bytes": 125268940,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "7class",
+      "record_count": 275866,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            1167,
+            1167
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            1167,
+            1167
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000001"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            177,
+            177
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg",
+          "record_index": 1,
+          "rgb_size": [
+            177,
+            177
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000002"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            773,
+            773
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/979/f675c6a88cdef99a6d8b0261741217a0319387fcf1571a174f99ac81.jpg",
+          "record_index": 4,
+          "rgb_size": [
+            773,
+            773
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000005"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            209,
+            209
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/1322/b9d25d05aeaa567ff7f8ae55ae7ee0efea38262ff875935b9578d0b2.jpg",
+          "record_index": 11,
+          "rgb_size": [
+            209,
+            209
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000012"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            844,
+            844
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/954/625ae7694cadf99d13e12f118a3162ada7958e7af4c1dd03e003fcb7.JPG",
+          "record_index": 18,
+          "rgb_size": [
+            844,
+            844
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000019"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            219,
+            219
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/648/35f0d8e4b85e84c76559a12b82405778a92fec0d475688e82f0bd156.jpg",
+          "record_index": 50,
+          "rgb_size": [
+            219,
+            219
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000051"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            497,
+            497
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/864/00fdd466836fec3e173f5c9d44fdf6305eae913c0be73c9e3b976689.jpg",
+          "record_index": 254,
+          "rgb_size": [
+            497,
+            497
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00000255"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            1372,
+            1372
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/852/2b2d2797e0668a605e4d7b4de9898d9e03cd050383835644fd0031af.jpg",
+          "record_index": 137933,
+          "rgb_size": [
+            1372,
+            1372
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00137934"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            247,
+            247
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/606/08e4e677c377461ec5400d74b4fd07dd6454cf2d7e8400d7874aa610.jpg",
+          "record_index": 275865,
+          "rgb_size": [
+            247,
+            247
+          ],
+          "sample_id": "AFFNET_7CLASS_TRAIN_00275866"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "dataset": "AffectNet",
+      "elapsed_seconds": 0.06080381711944938,
+      "key": "affectnet7",
+      "label_histogram": {
+        "0": 500,
+        "1": 500,
+        "2": 498,
+        "3": 498,
+        "4": 500,
+        "5": 498,
+        "6": 499
+      },
+      "manifest_path": "/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_7class_val_manifest.csv",
+      "manifest_sha256": "0b01b24a46e19de750d49909c0f7c7662a4740e22b59bde61ae43de271799905",
+      "manifest_size_bytes": 1558728,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "7class",
+      "record_count": 3493,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            864,
+            864
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            864,
+            864
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000001"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            678,
+            678
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/887/49e4872adc501d5e69b8898930bbd4f4e037022874b38881c6058aca.JPG",
+          "record_index": 2,
+          "rgb_size": [
+            678,
+            678
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000003"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            1286,
+            1286
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/398/f48738940564b9e3b0a8133adedc06642d50fdf46cea97da20572185.jpg",
+          "record_index": 4,
+          "rgb_size": [
+            1286,
+            1286
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000005"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            349,
+            349
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/967/e19dbf0be466873424844462d6c6371195436f11c20a9cc2bdb57829.jpg",
+          "record_index": 5,
+          "rgb_size": [
+            349,
+            349
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000006"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            187,
+            187
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/887/112568af14cc6f512975b24276d81b55080a9f8af223fe7666ce3805.jpg",
+          "record_index": 6,
+          "rgb_size": [
+            187,
+            187
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000007"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            647,
+            647
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/165/8e47f4d4ff8c99174ee99943d89074e2679d768e2366dafe4414eaea.jpg",
+          "record_index": 9,
+          "rgb_size": [
+            647,
+            647
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000010"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            378,
+            378
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/920/5a4ce4a6dc3f278260ca1d552e27a752c8e4cdfe01bf476350fff84a.jpg",
+          "record_index": 17,
+          "rgb_size": [
+            378,
+            378
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00000018"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            222,
+            222
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/985/5ef41f8095d049540d7afd9af6568f84d1381f781d980b56be5c0b3a.jpg",
+          "record_index": 1746,
+          "rgb_size": [
+            222,
+            222
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00001747"
+        },
+        {
+          "class_name": "",
+          "format": "PNG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            1008,
+            1008
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/417/8a553f8e144d055ee52f37a36025c157e2959ec39335dda491402754.png",
+          "record_index": 3492,
+          "rgb_size": [
+            1008,
+            1008
+          ],
+          "sample_id": "AFFNET_7CLASS_VAL_00003493"
+        }
+      ],
+      "split": "val"
+    },
+    {
+      "dataset": "AffectNet",
+      "elapsed_seconds": 3.1800189630594105,
+      "key": "affectnet8",
+      "label_histogram": {
+        "0": 73391,
+        "1": 131157,
+        "2": 24101,
+        "3": 13653,
+        "4": 6048,
+        "5": 3655,
+        "6": 23798,
+        "7": 3667
+      },
+      "manifest_path": "/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_8class_train_manifest.csv",
+      "manifest_sha256": "69e31d3686c496156238679b54301d62577b69a3d8f21416730fae2f28c39715",
+      "manifest_size_bytes": 126907694,
+      "missing_labels": [],
+      "num_classes": 8,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protocol": "8class",
+      "record_count": 279470,
+      "representative_sample_count": 10,
+      "representative_samples": [
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            1167,
+            1167
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/689/737db2483489148d783ef278f43f486c0a97e140fc4b6b61b84363ca.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            1167,
+            1167
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000001"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            177,
+            177
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/392/c4db2f9b7e4b422d14b6e038f0cdc3ecee239b55326e9181ee4520f9.jpg",
+          "record_index": 1,
+          "rgb_size": [
+            177,
+            177
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000002"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            773,
+            773
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/979/f675c6a88cdef99a6d8b0261741217a0319387fcf1571a174f99ac81.jpg",
+          "record_index": 4,
+          "rgb_size": [
+            773,
+            773
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000005"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            209,
+            209
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/1322/b9d25d05aeaa567ff7f8ae55ae7ee0efea38262ff875935b9578d0b2.jpg",
+          "record_index": 11,
+          "rgb_size": [
+            209,
+            209
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000012"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            844,
+            844
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/954/625ae7694cadf99d13e12f118a3162ada7958e7af4c1dd03e003fcb7.JPG",
+          "record_index": 18,
+          "rgb_size": [
+            844,
+            844
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000019"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            219,
+            219
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/648/35f0d8e4b85e84c76559a12b82405778a92fec0d475688e82f0bd156.jpg",
+          "record_index": 50,
+          "rgb_size": [
+            219,
+            219
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000051"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 7,
+          "original_mode": "RGB",
+          "original_size": [
+            470,
+            470
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/303/7bc1acac12bbc9876db252efc0249c5863c9de9b620eb8745c5d1202.jpg",
+          "record_index": 84,
+          "rgb_size": [
+            470,
+            470
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000085"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            497,
+            497
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/864/00fdd466836fec3e173f5c9d44fdf6305eae913c0be73c9e3b976689.jpg",
+          "record_index": 256,
+          "rgb_size": [
+            497,
+            497
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00000257"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            1014,
+            1014
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/327/bf64808e9d30a8fdac2462ccc881c5887b22f3825d2b0092cf116314.jpg",
+          "record_index": 139735,
+          "rgb_size": [
+            1014,
+            1014
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00139736"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            247,
+            247
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/606/08e4e677c377461ec5400d74b4fd07dd6454cf2d7e8400d7874aa610.jpg",
+          "record_index": 279469,
+          "rgb_size": [
+            247,
+            247
+          ],
+          "sample_id": "AFFNET_8CLASS_TRAIN_00279470"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "dataset": "AffectNet",
+      "elapsed_seconds": 0.07101398799568415,
+      "key": "affectnet8",
+      "label_histogram": {
+        "0": 500,
+        "1": 500,
+        "2": 498,
+        "3": 498,
+        "4": 500,
+        "5": 498,
+        "6": 499,
+        "7": 500
+      },
+      "manifest_path": "/home/hifza/Datasets/DATASET_AUDITS/affectnet/affectnet_locked_8class_val_manifest.csv",
+      "manifest_sha256": "64c4d8b072b90c0b26530876217a94273668622969937f528847a87ee5981f27",
+      "manifest_size_bytes": 1782097,
+      "missing_labels": [],
+      "num_classes": 8,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "protocol": "8class",
+      "record_count": 3993,
+      "representative_sample_count": 10,
+      "representative_samples": [
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 7,
+          "original_mode": "RGB",
+          "original_size": [
+            1275,
+            1275
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/459/81456263be241927c7a59a2646f88c2700ce4b7cba6094570ec2b10c.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            1275,
+            1275
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000001"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            864,
+            864
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/680/cfa0c679da3dbe9f01e92cdeda2da1065aa50e7bf0b3990ec335f726.jpg",
+          "record_index": 1,
+          "rgb_size": [
+            864,
+            864
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000002"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            678,
+            678
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/887/49e4872adc501d5e69b8898930bbd4f4e037022874b38881c6058aca.JPG",
+          "record_index": 3,
+          "rgb_size": [
+            678,
+            678
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000004"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            1286,
+            1286
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/398/f48738940564b9e3b0a8133adedc06642d50fdf46cea97da20572185.jpg",
+          "record_index": 5,
+          "rgb_size": [
+            1286,
+            1286
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000006"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            349,
+            349
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/967/e19dbf0be466873424844462d6c6371195436f11c20a9cc2bdb57829.jpg",
+          "record_index": 6,
+          "rgb_size": [
+            349,
+            349
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000007"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            187,
+            187
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/887/112568af14cc6f512975b24276d81b55080a9f8af223fe7666ce3805.jpg",
+          "record_index": 7,
+          "rgb_size": [
+            187,
+            187
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000008"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            647,
+            647
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/165/8e47f4d4ff8c99174ee99943d89074e2679d768e2366dafe4414eaea.jpg",
+          "record_index": 12,
+          "rgb_size": [
+            647,
+            647
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000013"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            378,
+            378
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/920/5a4ce4a6dc3f278260ca1d552e27a752c8e4cdfe01bf476350fff84a.jpg",
+          "record_index": 22,
+          "rgb_size": [
+            378,
+            378
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00000023"
+        },
+        {
+          "class_name": "",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            214,
+            214
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/1030/9780edb92e691dfa75e57008098e39ec983964b561bfb903be470e75.jpg",
+          "record_index": 1996,
+          "rgb_size": [
+            214,
+            214
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00001997"
+        },
+        {
+          "class_name": "",
+          "format": "PNG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            1008,
+            1008
+          ],
+          "path": "/home/hifza/Datasets/FER_RAW/AffectNet_raw/Manually_Annotated_Images/417/8a553f8e144d055ee52f37a36025c157e2959ec39335dda491402754.png",
+          "record_index": 3992,
+          "rgb_size": [
+            1008,
+            1008
+          ],
+          "sample_id": "AFFNET_8CLASS_VAL_00003993"
+        }
+      ],
+      "split": "val"
+    },
+    {
+      "dataset": "ExpW",
+      "elapsed_seconds": 0.06146765896119177,
+      "key": "expw_v2",
+      "label_histogram": {
+        "0": 3454,
+        "1": 3024,
+        "2": 1046,
+        "3": 699,
+        "4": 108,
+        "5": 396,
+        "6": 364
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/test.csv",
+      "manifest_sha256": "84ea69b61776454fbb7466bed9caae3313f71ae52c6c22dfb036d9bccc890f97",
+      "manifest_size_bytes": 2281146,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "ExpW_BENCHMARK_v2.0",
+      "record_count": 9091,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "angry",
+          "format": "PNG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_yang_88_0.png",
+          "record_index": 0,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00000001"
+        },
+        {
+          "class_name": "disgust",
+          "format": "PNG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_girl_528_1.png",
+          "record_index": 364,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00000365"
+        },
+        {
+          "class_name": "fear",
+          "format": "PNG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_couple_455_0.png",
+          "record_index": 760,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00000761"
+        },
+        {
+          "class_name": "happy",
+          "format": "PNG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/amazed_African_117_0.png",
+          "record_index": 868,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00000869"
+        },
+        {
+          "class_name": "neutral",
+          "format": "PNG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_man_29_0.png",
+          "record_index": 3892,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00003893"
+        },
+        {
+          "class_name": "neutral",
+          "format": "PNG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/angry_european_371_1.png",
+          "record_index": 4545,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00004546"
+        },
+        {
+          "class_name": "sad",
+          "format": "PNG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_asian_4_0.png",
+          "record_index": 7346,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00007347"
+        },
+        {
+          "class_name": "surprise",
+          "format": "PNG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_girl_92_0.png",
+          "record_index": 8392,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00008393"
+        },
+        {
+          "class_name": "surprise",
+          "format": "PNG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/surprised_expression_81_0.png",
+          "record_index": 9090,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TEST_00009091"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "dataset": "ExpW",
+      "elapsed_seconds": 0.5870952168479562,
+      "key": "expw_v2",
+      "label_histogram": {
+        "0": 21970,
+        "1": 19238,
+        "2": 6648,
+        "3": 4436,
+        "4": 687,
+        "5": 2521,
+        "6": 2310
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/train.csv",
+      "manifest_sha256": "1cf292854cb7084befabcf2324c1019709425ba8e36c0eedb27b879a34efebaf",
+      "manifest_size_bytes": 14790940,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "ExpW_BENCHMARK_v2.0",
+      "record_count": 57810,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "angry",
+          "format": "PNG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_black_76_0.png",
+          "record_index": 0,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00000001"
+        },
+        {
+          "class_name": "disgust",
+          "format": "PNG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_asian_41_0.png",
+          "record_index": 2310,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00002570"
+        },
+        {
+          "class_name": "fear",
+          "format": "PNG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_African_214_0.png",
+          "record_index": 4831,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00005366"
+        },
+        {
+          "class_name": "happy",
+          "format": "PNG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_european_980_0.png",
+          "record_index": 5518,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00006127"
+        },
+        {
+          "class_name": "neutral",
+          "format": "PNG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/Roller_Coaster_lady_862_1.png",
+          "record_index": 24756,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00027502"
+        },
+        {
+          "class_name": "neutral",
+          "format": "PNG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/angry_manager_333_0.png",
+          "record_index": 28905,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00032112"
+        },
+        {
+          "class_name": "sad",
+          "format": "PNG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_asian_36_0.png",
+          "record_index": 46726,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00051920"
+        },
+        {
+          "class_name": "surprise",
+          "format": "PNG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_american_238_0.png",
+          "record_index": 53374,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00059311"
+        },
+        {
+          "class_name": "surprise",
+          "format": "PNG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/surprised_expression_96_0.png",
+          "record_index": 57809,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00064253"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "dataset": "ExpW",
+      "elapsed_seconds": 0.04396913293749094,
+      "key": "expw_v2",
+      "label_histogram": {
+        "0": 2443,
+        "1": 2131,
+        "2": 739,
+        "3": 505,
+        "4": 73,
+        "5": 274,
+        "6": 257
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/ExpW/protocol_benchmark_v2/val.csv",
+      "manifest_sha256": "dc3c6c2a447fc14242638cf3d7d7e51f24f3b11ce638b6340844bcf1a9a330fa",
+      "manifest_size_bytes": 1624944,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "ExpW_BENCHMARK_v2.0",
+      "record_count": 6422,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "angry",
+          "format": "PNG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/amazed_actor_797_2.png",
+          "record_index": 0,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00000010"
+        },
+        {
+          "class_name": "disgust",
+          "format": "PNG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/amazed_African_339_1.png",
+          "record_index": 257,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00002579"
+        },
+        {
+          "class_name": "fear",
+          "format": "PNG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_girl_385_0.png",
+          "record_index": 531,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00005372"
+        },
+        {
+          "class_name": "happy",
+          "format": "PNG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_girl_100_0.png",
+          "record_index": 604,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00006128"
+        },
+        {
+          "class_name": "neutral",
+          "format": "PNG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_manager_185_1.png",
+          "record_index": 2735,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00027513"
+        },
+        {
+          "class_name": "neutral",
+          "format": "PNG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/angry_people_324_7.png",
+          "record_index": 3211,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00032262"
+        },
+        {
+          "class_name": "sad",
+          "format": "PNG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/amazed_African_304_1.png",
+          "record_index": 5178,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00051929"
+        },
+        {
+          "class_name": "surprise",
+          "format": "PNG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/afraid_asian_153_0.png",
+          "record_index": 5917,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00059312"
+        },
+        {
+          "class_name": "surprise",
+          "format": "PNG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/ExpwCleaned/surprised_expression_661_0.png",
+          "record_index": 6421,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "EXPW_TRAIN_00064241"
+        }
+      ],
+      "split": "val"
+    },
+    {
+      "dataset": "FER2013",
+      "elapsed_seconds": 0.031857847003266215,
+      "key": "fer2013",
+      "label_histogram": {
+        "0": 626,
+        "1": 879,
+        "2": 594,
+        "3": 416,
+        "4": 528,
+        "5": 55,
+        "6": 491
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/test.csv",
+      "manifest_sha256": "5a376ee63bf4778a6fa48c0a298e33cc34d238e10ec76a85896c76d9a58cc523",
+      "manifest_size_bytes": 1256691,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "FER2013_CANONICAL_v1.0",
+      "record_count": 3589,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/neutral/PrivateTest_10086748.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/neutral/PrivateTest_10086748.jpg"
+        },
+        {
+          "class_name": "happy",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/happy/PrivateTest_10077120.jpg",
+          "record_index": 626,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/happy/PrivateTest_10077120.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/sad/PrivateTest_10247676.jpg",
+          "record_index": 1505,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/sad/PrivateTest_10247676.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/sad/PrivateTest_53323877.jpg",
+          "record_index": 1794,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/sad/PrivateTest_53323877.jpg"
+        },
+        {
+          "class_name": "surprise",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/surprise/PrivateTest_10072988.jpg",
+          "record_index": 2099,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/surprise/PrivateTest_10072988.jpg"
+        },
+        {
+          "class_name": "fear",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/fear/PrivateTest_10153550.jpg",
+          "record_index": 2515,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/fear/PrivateTest_10153550.jpg"
+        },
+        {
+          "class_name": "disgust",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/disgust/PrivateTest_11895083.jpg",
+          "record_index": 3043,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/disgust/PrivateTest_11895083.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/angry/PrivateTest_10131363.jpg",
+          "record_index": 3098,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/angry/PrivateTest_10131363.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/test/angry/PrivateTest_99901650.jpg",
+          "record_index": 3588,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "test/angry/PrivateTest_99901650.jpg"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "dataset": "FER2013",
+      "elapsed_seconds": 0.3569566309452057,
+      "key": "fer2013",
+      "label_histogram": {
+        "0": 4965,
+        "1": 7215,
+        "2": 4830,
+        "3": 3171,
+        "4": 4097,
+        "5": 436,
+        "6": 3995
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/train.csv",
+      "manifest_sha256": "31c4f0db5558e713b74845250d41913c4d5c862ae3966ab5659190ebd1e1709a",
+      "manifest_size_bytes": 10477995,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "FER2013_CANONICAL_v1.0",
+      "record_count": 28709,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/neutral/Training_10002154.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/neutral/Training_10002154.jpg"
+        },
+        {
+          "class_name": "happy",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/happy/Training_10019449.jpg",
+          "record_index": 4965,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/happy/Training_10019449.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/sad/Training_10022789.jpg",
+          "record_index": 12180,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/sad/Training_10022789.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/sad/Training_50217841.jpg",
+          "record_index": 14354,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/sad/Training_50217841.jpg"
+        },
+        {
+          "class_name": "surprise",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/surprise/Training_10013223.jpg",
+          "record_index": 17010,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/surprise/Training_10013223.jpg"
+        },
+        {
+          "class_name": "fear",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/fear/Training_10018621.jpg",
+          "record_index": 20181,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/fear/Training_10018621.jpg"
+        },
+        {
+          "class_name": "disgust",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/disgust/Training_10371709.jpg",
+          "record_index": 24278,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/disgust/Training_10371709.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/angry/Training_10118481.jpg",
+          "record_index": 24714,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/angry/Training_10118481.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/train/angry/Training_99982465.jpg",
+          "record_index": 28708,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "train/angry/Training_99982465.jpg"
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "dataset": "FER2013",
+      "elapsed_seconds": 0.05510968901216984,
+      "key": "fer2013",
+      "label_histogram": {
+        "0": 607,
+        "1": 895,
+        "2": 653,
+        "3": 415,
+        "4": 496,
+        "5": 56,
+        "6": 467
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/protocol_v1/val.csv",
+      "manifest_sha256": "b59044652faf5e7a313ef8a53d82a6f18dbe4147b7dd86b7f9dbca5c84bb2f0a",
+      "manifest_size_bytes": 1238332,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "FER2013_CANONICAL_v1.0",
+      "record_count": 3589,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/neutral/PublicTest_10014592.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/neutral/PublicTest_10014592.jpg"
+        },
+        {
+          "class_name": "happy",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/happy/PublicTest_10130075.jpg",
+          "record_index": 607,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/happy/PublicTest_10130075.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/sad/PublicTest_10404299.jpg",
+          "record_index": 1502,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/sad/PublicTest_10404299.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/sad/PublicTest_50697101.jpg",
+          "record_index": 1794,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/sad/PublicTest_50697101.jpg"
+        },
+        {
+          "class_name": "surprise",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/surprise/PublicTest_10709121.jpg",
+          "record_index": 2155,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/surprise/PublicTest_10709121.jpg"
+        },
+        {
+          "class_name": "fear",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/fear/PublicTest_10150476.jpg",
+          "record_index": 2570,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/fear/PublicTest_10150476.jpg"
+        },
+        {
+          "class_name": "disgust",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/disgust/PublicTest_11387162.jpg",
+          "record_index": 3066,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/disgust/PublicTest_11387162.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/angry/PublicTest_10116449.jpg",
+          "record_index": 3122,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/angry/PublicTest_10116449.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "L",
+          "original_size": [
+            48,
+            48
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/FER2013_CANONICAL_v1/val/angry/PublicTest_99743122.jpg",
+          "record_index": 3588,
+          "rgb_size": [
+            48,
+            48
+          ],
+          "sample_id": "val/angry/PublicTest_99743122.jpg"
+        }
+      ],
+      "split": "val"
+    },
+    {
+      "dataset": "RAF-DB",
+      "elapsed_seconds": 0.22789928293786943,
+      "key": "rafdb",
+      "label_histogram": {
+        "0": 680,
+        "1": 1185,
+        "2": 478,
+        "3": 329,
+        "4": 74,
+        "5": 160,
+        "6": 162
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/test.csv",
+      "manifest_sha256": "6ea6a515b7b055ce641c14f8533137e40b3eb799d21f97e2beffd716ee0f0b72",
+      "manifest_size_bytes": 232324,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "RAFDB_BENCHMARK_v1",
+      "record_count": 3068,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/sad/test_0001_aligned.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_0001_aligned.jpg"
+        },
+        {
+          "class_name": "surprise",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/surprise/test_0002_aligned.jpg",
+          "record_index": 1,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_0002_aligned.jpg"
+        },
+        {
+          "class_name": "happy",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/happy/test_0003_aligned.jpg",
+          "record_index": 2,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_0003_aligned.jpg"
+        },
+        {
+          "class_name": "disgust",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/disgust/test_0007_aligned.jpg",
+          "record_index": 6,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_0007_aligned.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/angry/test_0017_aligned.jpg",
+          "record_index": 16,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_0017_aligned.jpg"
+        },
+        {
+          "class_name": "fear",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/fear/test_0274_aligned.jpg",
+          "record_index": 273,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_0274_aligned.jpg"
+        },
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/sad/test_1535_aligned.jpg",
+          "record_index": 1534,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_1535_aligned.jpg"
+        },
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/neutral/test_2389_aligned.jpg",
+          "record_index": 2388,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_2389_aligned.jpg"
+        },
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/test/neutral/test_3068_aligned.jpg",
+          "record_index": 3067,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "test_3068_aligned.jpg"
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "dataset": "RAF-DB",
+      "elapsed_seconds": 0.25670295488089323,
+      "key": "rafdb",
+      "label_histogram": {
+        "0": 2524,
+        "1": 4772,
+        "2": 1982,
+        "3": 1290,
+        "4": 281,
+        "5": 717,
+        "6": 705
+      },
+      "manifest_path": "/home/hifza/Datasets/FER_locked/RAFDB/protocol_benchmark_v1/train.csv",
+      "manifest_sha256": "703d16cfabbb8ffafef9eb6613ed2e240d1b14239e4356af0e4171bdd2ef3764",
+      "manifest_size_bytes": 1007386,
+      "missing_labels": [],
+      "num_classes": 7,
+      "observed_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "protocol": "RAFDB_BENCHMARK_v1",
+      "record_count": 12271,
+      "representative_sample_count": 9,
+      "representative_samples": [
+        {
+          "class_name": "sad",
+          "format": "JPEG",
+          "label": 2,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/sad/train_00001_aligned.jpg",
+          "record_index": 0,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_00001_aligned.jpg"
+        },
+        {
+          "class_name": "happy",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/happy/train_00003_aligned.jpg",
+          "record_index": 2,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_00003_aligned.jpg"
+        },
+        {
+          "class_name": "surprise",
+          "format": "JPEG",
+          "label": 3,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/surprise/train_00006_aligned.jpg",
+          "record_index": 5,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_00006_aligned.jpg"
+        },
+        {
+          "class_name": "angry",
+          "format": "JPEG",
+          "label": 6,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/angry/train_00023_aligned.jpg",
+          "record_index": 22,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_00023_aligned.jpg"
+        },
+        {
+          "class_name": "fear",
+          "format": "JPEG",
+          "label": 4,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/fear/train_00027_aligned.jpg",
+          "record_index": 26,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_00027_aligned.jpg"
+        },
+        {
+          "class_name": "disgust",
+          "format": "JPEG",
+          "label": 5,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/disgust/train_00031_aligned.jpg",
+          "record_index": 30,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_00031_aligned.jpg"
+        },
+        {
+          "class_name": "happy",
+          "format": "JPEG",
+          "label": 1,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/happy/train_06136_aligned.jpg",
+          "record_index": 6135,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_06136_aligned.jpg"
+        },
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/neutral/train_09748_aligned.jpg",
+          "record_index": 9747,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_09748_aligned.jpg"
+        },
+        {
+          "class_name": "neutral",
+          "format": "JPEG",
+          "label": 0,
+          "original_mode": "RGB",
+          "original_size": [
+            100,
+            100
+          ],
+          "path": "/home/hifza/Datasets/FER_locked/RAFDB/DATASET/train/neutral/train_12271_aligned.jpg",
+          "record_index": 12270,
+          "rgb_size": [
+            100,
+            100
+          ],
+          "sample_id": "train_12271_aligned.jpg"
+        }
+      ],
+      "split": "train"
+    }
+  ],
+  "status": "PASS",
+  "total_manifest_rows": 687371
+}

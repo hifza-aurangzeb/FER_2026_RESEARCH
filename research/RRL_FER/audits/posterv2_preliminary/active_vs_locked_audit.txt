@@ -1,0 +1,34 @@
+===== ACTIVE VS LOCKED BASELINE AUDIT =====
+DATE=2026-08-05T21:16:02+08:00
+PWD=/home/hifza/POSTER_V2
+
+===== FILE COMPARISONS =====
+[IDENTICAL]
+  ACTIVE: models/PosterV2_7cls.py
+  LOCKED: baseline_lock/source_snapshot/final/PosterV2_7cls.py
+
+[IDENTICAL]
+  ACTIVE: models/PosterV2_8cls.py
+  LOCKED: baseline_lock/source_snapshot/PosterV2_8cls.py
+
+[IDENTICAL]
+  ACTIVE: models/pretrained_loader.py
+  LOCKED: baseline_lock/source_snapshot/final/pretrained_loader.py
+
+[IDENTICAL]
+  ACTIVE: data_preprocessing/sam.py
+  LOCKED: baseline_lock/source_snapshot/final/sam.py
+
+===== ACTIVE FILE HASHES =====
+68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f  models/PosterV2_7cls.py
+0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674  models/PosterV2_8cls.py
+83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7  models/pretrained_loader.py
+cf849c7073558bab305f48eb19a39f92be812e17be78fc2658294121a54f3d3e  data_preprocessing/sam.py
+
+===== POSTERV2 7-CLASS DIFF =====
+
+===== POSTERV2 8-CLASS DIFF =====
+
+===== PRETRAINED LOADER DIFF =====
+
+===== SAM DIFF =====

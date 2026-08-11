@@ -1,0 +1,1563 @@
+{
+  "dataset_sources": {
+    "affectnet7": {
+      "image_loading_contexts": [
+        {
+          "end_line": 38,
+          "lines": [
+            {
+              "line": 29,
+              "text": "        validate_paths: bool = False,"
+            },
+            {
+              "line": 30,
+              "text": "    ) -> None:"
+            },
+            {
+              "line": 31,
+              "text": "        self.manifest_csv = Path(manifest_csv)"
+            },
+            {
+              "line": 32,
+              "text": "        self.image_root = Path(image_root)"
+            },
+            {
+              "line": 33,
+              "text": "        self.transform = transform"
+            },
+            {
+              "line": 34,
+              "text": ""
+            },
+            {
+              "line": 35,
+              "text": "        if not self.manifest_csv.is_file():"
+            },
+            {
+              "line": 36,
+              "text": "            raise FileNotFoundError("
+            },
+            {
+              "line": 37,
+              "text": "                f\"Manifest does not exist: {self.manifest_csv}\""
+            },
+            {
+              "line": 38,
+              "text": "            )"
+            }
+          ],
+          "match_line": 33,
+          "start_line": 29
+        },
+        {
+          "end_line": 114,
+          "lines": [
+            {
+              "line": 105,
+              "text": "        image_path = self.paths[index]"
+            },
+            {
+              "line": 106,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 107,
+              "text": ""
+            },
+            {
+              "line": 108,
+              "text": "        try:"
+            },
+            {
+              "line": 109,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 110,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 111,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 112,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 113,
+              "text": "                f\"Failed to decode image: {image_path}\""
+            },
+            {
+              "line": 114,
+              "text": "            ) from exc"
+            }
+          ],
+          "match_line": 109,
+          "start_line": 105
+        },
+        {
+          "end_line": 115,
+          "lines": [
+            {
+              "line": 106,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 107,
+              "text": ""
+            },
+            {
+              "line": 108,
+              "text": "        try:"
+            },
+            {
+              "line": 109,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 110,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 111,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 112,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 113,
+              "text": "                f\"Failed to decode image: {image_path}\""
+            },
+            {
+              "line": 114,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 115,
+              "text": ""
+            }
+          ],
+          "match_line": 110,
+          "start_line": 106
+        },
+        {
+          "end_line": 121,
+          "lines": [
+            {
+              "line": 112,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 113,
+              "text": "                f\"Failed to decode image: {image_path}\""
+            },
+            {
+              "line": 114,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 115,
+              "text": ""
+            },
+            {
+              "line": 116,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 117,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 118,
+              "text": ""
+            },
+            {
+              "line": 119,
+              "text": "        return {"
+            },
+            {
+              "line": 120,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 121,
+              "text": "            \"label\": torch.tensor(label, dtype=torch.long),"
+            }
+          ],
+          "match_line": 116,
+          "start_line": 112
+        },
+        {
+          "end_line": 122,
+          "lines": [
+            {
+              "line": 113,
+              "text": "                f\"Failed to decode image: {image_path}\""
+            },
+            {
+              "line": 114,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 115,
+              "text": ""
+            },
+            {
+              "line": 116,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 117,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 118,
+              "text": ""
+            },
+            {
+              "line": 119,
+              "text": "        return {"
+            },
+            {
+              "line": 120,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 121,
+              "text": "            \"label\": torch.tensor(label, dtype=torch.long),"
+            },
+            {
+              "line": 122,
+              "text": "            \"path\": str(image_path),"
+            }
+          ],
+          "match_line": 117,
+          "start_line": 113
+        }
+      ],
+      "key": "affectnet7",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/affectnet_manifest.py",
+      "sha256": "5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1"
+    },
+    "affectnet8": {
+      "image_loading_contexts": [
+        {
+          "end_line": 39,
+          "lines": [
+            {
+              "line": 30,
+              "text": "        validate_paths: bool = False,"
+            },
+            {
+              "line": 31,
+              "text": "    ) -> None:"
+            },
+            {
+              "line": 32,
+              "text": "        self.manifest_csv = Path(manifest_csv)"
+            },
+            {
+              "line": 33,
+              "text": "        self.image_root = Path(image_root)"
+            },
+            {
+              "line": 34,
+              "text": "        self.transform = transform"
+            },
+            {
+              "line": 35,
+              "text": ""
+            },
+            {
+              "line": 36,
+              "text": "        if not self.manifest_csv.is_file():"
+            },
+            {
+              "line": 37,
+              "text": "            raise FileNotFoundError("
+            },
+            {
+              "line": 38,
+              "text": "                f\"Manifest does not exist: {self.manifest_csv}\""
+            },
+            {
+              "line": 39,
+              "text": "            )"
+            }
+          ],
+          "match_line": 34,
+          "start_line": 30
+        },
+        {
+          "end_line": 157,
+          "lines": [
+            {
+              "line": 148,
+              "text": "        image_path = self.paths[index]"
+            },
+            {
+              "line": 149,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 150,
+              "text": ""
+            },
+            {
+              "line": 151,
+              "text": "        try:"
+            },
+            {
+              "line": 152,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 153,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 154,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 155,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 156,
+              "text": "                \"Failed to decode AffectNet-8 image: \""
+            },
+            {
+              "line": 157,
+              "text": "                f\"{image_path}\""
+            }
+          ],
+          "match_line": 152,
+          "start_line": 148
+        },
+        {
+          "end_line": 158,
+          "lines": [
+            {
+              "line": 149,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 150,
+              "text": ""
+            },
+            {
+              "line": 151,
+              "text": "        try:"
+            },
+            {
+              "line": 152,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 153,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 154,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 155,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 156,
+              "text": "                \"Failed to decode AffectNet-8 image: \""
+            },
+            {
+              "line": 157,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 158,
+              "text": "            ) from exc"
+            }
+          ],
+          "match_line": 153,
+          "start_line": 149
+        },
+        {
+          "end_line": 165,
+          "lines": [
+            {
+              "line": 156,
+              "text": "                \"Failed to decode AffectNet-8 image: \""
+            },
+            {
+              "line": 157,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 158,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 159,
+              "text": ""
+            },
+            {
+              "line": 160,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 161,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 162,
+              "text": ""
+            },
+            {
+              "line": 163,
+              "text": "        return {"
+            },
+            {
+              "line": 164,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 165,
+              "text": "            \"label\": torch.tensor("
+            }
+          ],
+          "match_line": 160,
+          "start_line": 156
+        },
+        {
+          "end_line": 166,
+          "lines": [
+            {
+              "line": 157,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 158,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 159,
+              "text": ""
+            },
+            {
+              "line": 160,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 161,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 162,
+              "text": ""
+            },
+            {
+              "line": 163,
+              "text": "        return {"
+            },
+            {
+              "line": 164,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 165,
+              "text": "            \"label\": torch.tensor("
+            },
+            {
+              "line": 166,
+              "text": "                label,"
+            }
+          ],
+          "match_line": 161,
+          "start_line": 157
+        }
+      ],
+      "key": "affectnet8",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/affectnet8_manifest.py",
+      "sha256": "3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6"
+    },
+    "expw": {
+      "image_loading_contexts": [
+        {
+          "end_line": 38,
+          "lines": [
+            {
+              "line": 29,
+              "text": "        validate_paths: bool = False,"
+            },
+            {
+              "line": 30,
+              "text": "    ) -> None:"
+            },
+            {
+              "line": 31,
+              "text": "        self.manifest_csv = Path(manifest_csv)"
+            },
+            {
+              "line": 32,
+              "text": "        self.image_root = Path(image_root)"
+            },
+            {
+              "line": 33,
+              "text": "        self.transform = transform"
+            },
+            {
+              "line": 34,
+              "text": ""
+            },
+            {
+              "line": 35,
+              "text": "        if not self.manifest_csv.is_file():"
+            },
+            {
+              "line": 36,
+              "text": "            raise FileNotFoundError("
+            },
+            {
+              "line": 37,
+              "text": "                f\"Manifest does not exist: \""
+            },
+            {
+              "line": 38,
+              "text": "                f\"{self.manifest_csv}\""
+            }
+          ],
+          "match_line": 33,
+          "start_line": 29
+        },
+        {
+          "end_line": 161,
+          "lines": [
+            {
+              "line": 152,
+              "text": "    def __getitem__(self, index: int):"
+            },
+            {
+              "line": 153,
+              "text": "        image_path = self.paths[index]"
+            },
+            {
+              "line": 154,
+              "text": ""
+            },
+            {
+              "line": 155,
+              "text": "        try:"
+            },
+            {
+              "line": 156,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 157,
+              "text": "                image = image.convert("
+            },
+            {
+              "line": 158,
+              "text": "                    \"RGB\""
+            },
+            {
+              "line": 159,
+              "text": "                ).copy()"
+            },
+            {
+              "line": 160,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 161,
+              "text": "            raise RuntimeError("
+            }
+          ],
+          "match_line": 156,
+          "start_line": 152
+        },
+        {
+          "end_line": 162,
+          "lines": [
+            {
+              "line": 153,
+              "text": "        image_path = self.paths[index]"
+            },
+            {
+              "line": 154,
+              "text": ""
+            },
+            {
+              "line": 155,
+              "text": "        try:"
+            },
+            {
+              "line": 156,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 157,
+              "text": "                image = image.convert("
+            },
+            {
+              "line": 158,
+              "text": "                    \"RGB\""
+            },
+            {
+              "line": 159,
+              "text": "                ).copy()"
+            },
+            {
+              "line": 160,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 161,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 162,
+              "text": "                \"Failed to decode ExpW image: \""
+            }
+          ],
+          "match_line": 157,
+          "start_line": 153
+        },
+        {
+          "end_line": 171,
+          "lines": [
+            {
+              "line": 162,
+              "text": "                \"Failed to decode ExpW image: \""
+            },
+            {
+              "line": 163,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 164,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 165,
+              "text": ""
+            },
+            {
+              "line": 166,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 167,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 168,
+              "text": ""
+            },
+            {
+              "line": 169,
+              "text": "        return {"
+            },
+            {
+              "line": 170,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 171,
+              "text": "            \"label\": torch.tensor("
+            }
+          ],
+          "match_line": 166,
+          "start_line": 162
+        },
+        {
+          "end_line": 172,
+          "lines": [
+            {
+              "line": 163,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 164,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 165,
+              "text": ""
+            },
+            {
+              "line": 166,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 167,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 168,
+              "text": ""
+            },
+            {
+              "line": 169,
+              "text": "        return {"
+            },
+            {
+              "line": 170,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 171,
+              "text": "            \"label\": torch.tensor("
+            },
+            {
+              "line": 172,
+              "text": "                self.targets[index],"
+            }
+          ],
+          "match_line": 167,
+          "start_line": 163
+        }
+      ],
+      "key": "expw",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/expw_manifest.py",
+      "sha256": "e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c"
+    },
+    "fer2013": {
+      "image_loading_contexts": [
+        {
+          "end_line": 38,
+          "lines": [
+            {
+              "line": 29,
+              "text": "        validate_paths: bool = False,"
+            },
+            {
+              "line": 30,
+              "text": "    ) -> None:"
+            },
+            {
+              "line": 31,
+              "text": "        self.manifest_csv = Path(manifest_csv)"
+            },
+            {
+              "line": 32,
+              "text": "        self.image_root = Path(image_root)"
+            },
+            {
+              "line": 33,
+              "text": "        self.transform = transform"
+            },
+            {
+              "line": 34,
+              "text": ""
+            },
+            {
+              "line": 35,
+              "text": "        if not self.manifest_csv.is_file():"
+            },
+            {
+              "line": 36,
+              "text": "            raise FileNotFoundError("
+            },
+            {
+              "line": 37,
+              "text": "                f\"Manifest does not exist: {self.manifest_csv}\""
+            },
+            {
+              "line": 38,
+              "text": "            )"
+            }
+          ],
+          "match_line": 33,
+          "start_line": 29
+        },
+        {
+          "end_line": 170,
+          "lines": [
+            {
+              "line": 161,
+              "text": "        image_path = self.paths[index]"
+            },
+            {
+              "line": 162,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 163,
+              "text": ""
+            },
+            {
+              "line": 164,
+              "text": "        try:"
+            },
+            {
+              "line": 165,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 166,
+              "text": "                # FER2013 is grayscale, but POSTER V2"
+            },
+            {
+              "line": 167,
+              "text": "                # expects three-channel RGB input."
+            },
+            {
+              "line": 168,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 169,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 170,
+              "text": "            raise RuntimeError("
+            }
+          ],
+          "match_line": 165,
+          "start_line": 161
+        },
+        {
+          "end_line": 173,
+          "lines": [
+            {
+              "line": 164,
+              "text": "        try:"
+            },
+            {
+              "line": 165,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 166,
+              "text": "                # FER2013 is grayscale, but POSTER V2"
+            },
+            {
+              "line": 167,
+              "text": "                # expects three-channel RGB input."
+            },
+            {
+              "line": 168,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 169,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 170,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 171,
+              "text": "                \"Failed to decode FER2013 image: \""
+            },
+            {
+              "line": 172,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 173,
+              "text": "            ) from exc"
+            }
+          ],
+          "match_line": 168,
+          "start_line": 164
+        },
+        {
+          "end_line": 180,
+          "lines": [
+            {
+              "line": 171,
+              "text": "                \"Failed to decode FER2013 image: \""
+            },
+            {
+              "line": 172,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 173,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 174,
+              "text": ""
+            },
+            {
+              "line": 175,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 176,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 177,
+              "text": ""
+            },
+            {
+              "line": 178,
+              "text": "        return {"
+            },
+            {
+              "line": 179,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 180,
+              "text": "            \"label\": torch.tensor("
+            }
+          ],
+          "match_line": 175,
+          "start_line": 171
+        },
+        {
+          "end_line": 181,
+          "lines": [
+            {
+              "line": 172,
+              "text": "                f\"{image_path}\""
+            },
+            {
+              "line": 173,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 174,
+              "text": ""
+            },
+            {
+              "line": 175,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 176,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 177,
+              "text": ""
+            },
+            {
+              "line": 178,
+              "text": "        return {"
+            },
+            {
+              "line": 179,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 180,
+              "text": "            \"label\": torch.tensor("
+            },
+            {
+              "line": 181,
+              "text": "                label,"
+            }
+          ],
+          "match_line": 176,
+          "start_line": 172
+        }
+      ],
+      "key": "fer2013",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/fer2013_manifest.py",
+      "sha256": "cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110"
+    },
+    "rafdb": {
+      "image_loading_contexts": [
+        {
+          "end_line": 38,
+          "lines": [
+            {
+              "line": 29,
+              "text": "        validate_paths: bool = False,"
+            },
+            {
+              "line": 30,
+              "text": "    ) -> None:"
+            },
+            {
+              "line": 31,
+              "text": "        self.manifest_csv = Path(manifest_csv)"
+            },
+            {
+              "line": 32,
+              "text": "        self.image_root = Path(image_root)"
+            },
+            {
+              "line": 33,
+              "text": "        self.transform = transform"
+            },
+            {
+              "line": 34,
+              "text": ""
+            },
+            {
+              "line": 35,
+              "text": "        if not self.manifest_csv.is_file():"
+            },
+            {
+              "line": 36,
+              "text": "            raise FileNotFoundError("
+            },
+            {
+              "line": 37,
+              "text": "                f\"Manifest does not exist: {self.manifest_csv}\""
+            },
+            {
+              "line": 38,
+              "text": "            )"
+            }
+          ],
+          "match_line": 33,
+          "start_line": 29
+        },
+        {
+          "end_line": 129,
+          "lines": [
+            {
+              "line": 120,
+              "text": "        image_path = self.paths[index]"
+            },
+            {
+              "line": 121,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 122,
+              "text": ""
+            },
+            {
+              "line": 123,
+              "text": "        try:"
+            },
+            {
+              "line": 124,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 125,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 126,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 127,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 128,
+              "text": "                f\"Failed to decode RAF-DB image: {image_path}\""
+            },
+            {
+              "line": 129,
+              "text": "            ) from exc"
+            }
+          ],
+          "match_line": 124,
+          "start_line": 120
+        },
+        {
+          "end_line": 130,
+          "lines": [
+            {
+              "line": 121,
+              "text": "        label = self.targets[index]"
+            },
+            {
+              "line": 122,
+              "text": ""
+            },
+            {
+              "line": 123,
+              "text": "        try:"
+            },
+            {
+              "line": 124,
+              "text": "            with Image.open(image_path) as image:"
+            },
+            {
+              "line": 125,
+              "text": "                image = image.convert(\"RGB\").copy()"
+            },
+            {
+              "line": 126,
+              "text": "        except Exception as exc:"
+            },
+            {
+              "line": 127,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 128,
+              "text": "                f\"Failed to decode RAF-DB image: {image_path}\""
+            },
+            {
+              "line": 129,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 130,
+              "text": ""
+            }
+          ],
+          "match_line": 125,
+          "start_line": 121
+        },
+        {
+          "end_line": 136,
+          "lines": [
+            {
+              "line": 127,
+              "text": "            raise RuntimeError("
+            },
+            {
+              "line": 128,
+              "text": "                f\"Failed to decode RAF-DB image: {image_path}\""
+            },
+            {
+              "line": 129,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 130,
+              "text": ""
+            },
+            {
+              "line": 131,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 132,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 133,
+              "text": ""
+            },
+            {
+              "line": 134,
+              "text": "        return {"
+            },
+            {
+              "line": 135,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 136,
+              "text": "            \"label\": torch.tensor(label, dtype=torch.long),"
+            }
+          ],
+          "match_line": 131,
+          "start_line": 127
+        },
+        {
+          "end_line": 137,
+          "lines": [
+            {
+              "line": 128,
+              "text": "                f\"Failed to decode RAF-DB image: {image_path}\""
+            },
+            {
+              "line": 129,
+              "text": "            ) from exc"
+            },
+            {
+              "line": 130,
+              "text": ""
+            },
+            {
+              "line": 131,
+              "text": "        if self.transform is not None:"
+            },
+            {
+              "line": 132,
+              "text": "            image = self.transform(image)"
+            },
+            {
+              "line": 133,
+              "text": ""
+            },
+            {
+              "line": 134,
+              "text": "        return {"
+            },
+            {
+              "line": 135,
+              "text": "            \"image\": image,"
+            },
+            {
+              "line": 136,
+              "text": "            \"label\": torch.tensor(label, dtype=torch.long),"
+            },
+            {
+              "line": 137,
+              "text": "            \"path\": str(image_path),"
+            }
+          ],
+          "match_line": 132,
+          "start_line": 128
+        }
+      ],
+      "key": "rafdb",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/rafdb_manifest.py",
+      "sha256": "d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e"
+    }
+  },
+  "framework_defaults": {
+    "horizontal_flip_signature": "(p=0.5)",
+    "python": "3.9.25",
+    "random_erasing_default_inplace": false,
+    "random_erasing_default_probability": 0.5,
+    "random_erasing_default_ratio": [
+      0.3,
+      3.3
+    ],
+    "random_erasing_default_scale": [
+      0.02,
+      0.33
+    ],
+    "random_erasing_default_value": 0,
+    "random_erasing_signature": "(p=0.5, scale=(0.02, 0.33), ratio=(0.3, 3.3), value=0, inplace=False)",
+    "resize_antialias_attribute": "warn",
+    "resize_default_interpolation": "BILINEAR",
+    "resize_signature": "(size, interpolation=<InterpolationMode.BILINEAR: 'bilinear'>, max_size=None, antialias='warn')",
+    "torch": "2.1.2+cu118",
+    "torchvision": "0.16.2+cu118"
+  },
+  "status": "PASS",
+  "training_references": {
+    "affectnet7": {
+      "functions": [
+        {
+          "end_line": 140,
+          "name": "build_transforms",
+          "source": "def build_transforms():\n    train_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=1.0,\n            scale=(0.05, 0.05),\n        ),\n    ])\n\n    val_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])\n\n    return train_transform, val_transform",
+          "start_line": 116,
+          "transform_calls": [
+            {
+              "line": 117,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=1.0,\n            scale=(0.05, 0.05),\n        ),\n    ])"
+            },
+            {
+              "line": 118,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 119,
+              "name": "RandomHorizontalFlip",
+              "source": "transforms.RandomHorizontalFlip()"
+            },
+            {
+              "line": 120,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 121,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            },
+            {
+              "line": 125,
+              "name": "RandomErasing",
+              "source": "transforms.RandomErasing(\n            p=1.0,\n            scale=(0.05, 0.05),\n        )"
+            },
+            {
+              "line": 131,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])"
+            },
+            {
+              "line": 132,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 133,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 134,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            }
+          ]
+        }
+      ],
+      "key": "affectnet7",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py",
+      "sha256": "9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f"
+    },
+    "affectnet8": {
+      "functions": [
+        {
+          "end_line": 140,
+          "name": "build_transforms",
+          "source": "def build_transforms():\n    train_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=1.0,\n            scale=(0.05, 0.05),\n        ),\n    ])\n\n    val_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])\n\n    return train_transform, val_transform",
+          "start_line": 116,
+          "transform_calls": [
+            {
+              "line": 117,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=1.0,\n            scale=(0.05, 0.05),\n        ),\n    ])"
+            },
+            {
+              "line": 118,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 119,
+              "name": "RandomHorizontalFlip",
+              "source": "transforms.RandomHorizontalFlip()"
+            },
+            {
+              "line": 120,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 121,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            },
+            {
+              "line": 125,
+              "name": "RandomErasing",
+              "source": "transforms.RandomErasing(\n            p=1.0,\n            scale=(0.05, 0.05),\n        )"
+            },
+            {
+              "line": 131,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])"
+            },
+            {
+              "line": 132,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 133,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 134,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            }
+          ]
+        }
+      ],
+      "key": "affectnet8",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py",
+      "sha256": "1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe"
+    },
+    "expw": {
+      "functions": [
+        {
+          "end_line": 138,
+          "name": "build_transforms",
+          "source": "def build_transforms():\n    train_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        ),\n    ])\n\n    test_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])\n\n    return train_transform, test_transform",
+          "start_line": 114,
+          "transform_calls": [
+            {
+              "line": 115,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        ),\n    ])"
+            },
+            {
+              "line": 116,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 117,
+              "name": "RandomHorizontalFlip",
+              "source": "transforms.RandomHorizontalFlip()"
+            },
+            {
+              "line": 118,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 119,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            },
+            {
+              "line": 123,
+              "name": "RandomErasing",
+              "source": "transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        )"
+            },
+            {
+              "line": 129,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])"
+            },
+            {
+              "line": 130,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 131,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 132,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            }
+          ]
+        }
+      ],
+      "key": "expw",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py",
+      "sha256": "e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38"
+    },
+    "fer2013": {
+      "functions": [
+        {
+          "end_line": 138,
+          "name": "build_transforms",
+          "source": "def build_transforms():\n    train_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        ),\n    ])\n\n    test_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])\n\n    return train_transform, test_transform",
+          "start_line": 114,
+          "transform_calls": [
+            {
+              "line": 115,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        ),\n    ])"
+            },
+            {
+              "line": 116,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 117,
+              "name": "RandomHorizontalFlip",
+              "source": "transforms.RandomHorizontalFlip()"
+            },
+            {
+              "line": 118,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 119,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            },
+            {
+              "line": 123,
+              "name": "RandomErasing",
+              "source": "transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        )"
+            },
+            {
+              "line": 129,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])"
+            },
+            {
+              "line": 130,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 131,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 132,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            }
+          ]
+        }
+      ],
+      "key": "fer2013",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py",
+      "sha256": "f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7"
+    },
+    "rafdb": {
+      "functions": [
+        {
+          "end_line": 138,
+          "name": "build_transforms",
+          "source": "def build_transforms():\n    train_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        ),\n    ])\n\n    test_transform = transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])\n\n    return train_transform, test_transform",
+          "start_line": 114,
+          "transform_calls": [
+            {
+              "line": 115,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n        transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        ),\n    ])"
+            },
+            {
+              "line": 116,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 117,
+              "name": "RandomHorizontalFlip",
+              "source": "transforms.RandomHorizontalFlip()"
+            },
+            {
+              "line": 118,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 119,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            },
+            {
+              "line": 123,
+              "name": "RandomErasing",
+              "source": "transforms.RandomErasing(\n            p=0.5,\n            scale=(0.02, 0.10),\n        )"
+            },
+            {
+              "line": 129,
+              "name": "Compose",
+              "source": "transforms.Compose([\n        transforms.Resize((224, 224)),\n        transforms.ToTensor(),\n        transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        ),\n    ])"
+            },
+            {
+              "line": 130,
+              "name": "Resize",
+              "source": "transforms.Resize((224, 224))"
+            },
+            {
+              "line": 131,
+              "name": "ToTensor",
+              "source": "transforms.ToTensor()"
+            },
+            {
+              "line": 132,
+              "name": "Normalize",
+              "source": "transforms.Normalize(\n            mean=[0.485, 0.456, 0.406],\n            std=[0.229, 0.224, 0.225],\n        )"
+            }
+          ]
+        }
+      ],
+      "key": "rafdb",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py",
+      "sha256": "78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa"
+    }
+  }
+}

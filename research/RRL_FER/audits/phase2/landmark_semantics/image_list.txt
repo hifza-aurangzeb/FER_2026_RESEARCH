@@ -1,0 +1,8 @@
+/home/hifza/Datasets/DATASET_AUDITS/cross_dataset/visual_review/near_duplicate_review_sheet_001.jpg
+/home/hifza/Datasets/DATASET_AUDITS/cross_dataset/visual_review/near_duplicate_review_sheet_002.jpg
+/home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0081.png
+/home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0097.png
+/home/hifza/Datasets/ExpwCleaned/amazed_African_921_5.png
+/home/hifza/Datasets/ExpwCleaned/fighting_father_115_0.png
+/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/test/angry/PrivateTest_10131363.jpg
+/home/hifza/Datasets/FER_DOWNLOADS/fer2013_msambare/extracted/test/angry/PrivateTest_10304478.jpg

@@ -1,0 +1,11 @@
+test_perfect_localization (tests.unit.test_phase4_targeted_diagnostics.TestReliabilityValidity) ... ok
+test_hard_mask_occlusion_is_local (tests.unit.test_phase4_targeted_diagnostics.TestTargetedCorruption) ... ok
+test_invalid_target_is_rejected (tests.unit.test_phase4_targeted_diagnostics.TestTargetedCorruption) ... ok
+test_noise_is_reproducible (tests.unit.test_phase4_targeted_diagnostics.TestTargetedCorruption) ... ok
+test_soft_corruption_is_bounded (tests.unit.test_phase4_targeted_diagnostics.TestTargetedCorruption) ... ok
+test_zero_severity_is_identity (tests.unit.test_phase4_targeted_diagnostics.TestTargetedCorruption) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+OK

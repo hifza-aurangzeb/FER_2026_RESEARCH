@@ -1,0 +1,3 @@
+path=audits/phase3/phase3e_rafdb_balanced_diagnostic_checkpoint.pt
+size_bytes=830646714
+modified=2026-08-06 02:00:23.148608898 +0800

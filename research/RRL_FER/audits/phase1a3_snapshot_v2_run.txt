@@ -1,0 +1,45 @@
+===== RRL-FER PHASE 1A.3 =====
+Date: 2026-08-05T22:15:43+08:00
+Project: /home/hifza/RRL_FER
+Environment: rrlfer
+
+===== SOURCE PROVENANCE =====
+Baseline revision: 18de5591c3fa0b7b22bb9fe2d61e7f813e6e3b08
+Source file:       /home/hifza/POSTER_V2/models/vit_model_8.py
+ae61650d34098ee8b91a460c49f8b73a3bf5408cda274f01ffb45ead4c68d6a2  /home/hifza/POSTER_V2/models/vit_model_8.py
+
+===== CREATING VERSIONED SNAPSHOT =====
+===== GENERATING V2 CHECKSUMS =====
+./BASELINE_GIT_REVISION.txt: OK
+./data_preprocessing/sam.py: OK
+./datasets/affectnet8_manifest.py: OK
+./datasets/affectnet_manifest.py: OK
+./datasets/expw_manifest.py: OK
+./datasets/fer2013_manifest.py: OK
+./datasets/__init__.py: OK
+./datasets/rafdb_manifest.py: OK
+./evaluation/fer_metrics.py: OK
+./models/ir50.py: OK
+./models/mobilefacenet.py: OK
+./models/PosterV2_7cls.py: OK
+./models/PosterV2_8cls.py: OK
+./models/pretrained_loader.py: OK
+./models/vit_model_8.py: OK
+./models/vit_model.py: OK
+./PROVENANCE.md: OK
+./SOURCE_MAP.tsv: OK
+./training_reference/main_affectnet7_locked_full_eval.py: OK
+./training_reference/main_affectnet8_locked_full_eval.py: OK
+./training_reference/main_expw_locked_full_eval.py: OK
+./training_reference/main_fer2013_locked_full_eval.py: OK
+./training_reference/main_rafdb_official_code_full_eval.py: OK
+
+===== INVALIDATING FALSE-POSITIVE AUDIT STATUS =====
+
+===== LOCKING V2 SNAPSHOT =====
+Snapshot v2 is now read-only.
+
+===== FINAL STATUS =====
+PASS
+Corrected snapshot: /home/hifza/RRL_FER/third_party/posterv2_locked_v2
+Summary: /home/hifza/RRL_FER/audits/phase1/phase1a3_snapshot_v2_summary.txt

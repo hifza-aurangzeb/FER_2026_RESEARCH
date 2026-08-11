@@ -1,0 +1,457 @@
+{
+  "cuda_visible_devices": "1",
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "logical_device": "cuda:0",
+  "status": "PASS",
+  "torch_version": "2.1.2+cu118",
+  "variants": [
+    {
+      "active_logits": {
+        "absolute_mean": 0.10319211333990097,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.2026268094778061,
+        "mean": -0.0006097768200561404,
+        "minimum": -0.19851791858673096,
+        "shape": [
+          1,
+          7
+        ],
+        "standard_deviation": 0.12456750869750977
+      },
+      "adjacency": {
+        "absolute_mean": 0.1105579286813736,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.13440249860286713,
+        "mean": 0.1105579286813736,
+        "minimum": 0.0,
+        "shape": [
+          1,
+          6,
+          6
+        ],
+        "standard_deviation": 0.04944915696978569
+      },
+      "baseline_logits": {
+        "absolute_mean": 0.10319487750530243,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.20261698961257935,
+        "mean": -0.0006071350653655827,
+        "minimum": -0.19847504794597626,
+        "shape": [
+          1,
+          7
+        ],
+        "standard_deviation": 0.12455977499485016
+      },
+      "classifier_weight": {
+        "absolute_mean": 0.007974959909915924,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.03764841705560684,
+        "mean": 3.4640052035683766e-05,
+        "minimum": -0.03721394017338753,
+        "shape": [
+          7,
+          768
+        ],
+        "standard_deviation": 0.01000103447586298
+      },
+      "disabled_mode_comparison": {
+        "exact_equal": true,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "same_shape": true
+      },
+      "global_embedding": {
+        "absolute_mean": 0.399202436208725,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 1.6046346426010132,
+        "mean": 8.389136928599328e-05,
+        "minimum": -1.5394220352172852,
+        "shape": [
+          1,
+          768
+        ],
+        "standard_deviation": 0.49893707036972046
+      },
+      "insufficient_evidence": {
+        "absolute_mean": 0.8638272881507874,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.8638272881507874,
+        "mean": 0.8638272881507874,
+        "minimum": 0.8638272881507874,
+        "shape": [
+          1
+        ],
+        "standard_deviation": 0.0
+      },
+      "middle_fused_map": {
+        "absolute_mean": 0.7964600920677185,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 3.4768781661987305,
+        "mean": 6.568674848494993e-08,
+        "minimum": -3.614304780960083,
+        "shape": [
+          1,
+          128,
+          14,
+          14
+        ],
+        "standard_deviation": 1.0
+      },
+      "name": "POSTER++ 7-class",
+      "num_classes": 7,
+      "parameter_counts": {
+        "total": 58923332,
+        "trainable": 57916084
+      },
+      "peak_gpu_memory_bytes": 298433536,
+      "predicted_availability": {
+        "absolute_mean": 0.48361390829086304,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.48936501145362854,
+        "mean": 0.48361390829086304,
+        "minimum": 0.47865450382232666,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.0032173609361052513
+      },
+      "predicted_reliability": {
+        "absolute_mean": 0.13273678719997406,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.134453684091568,
+        "mean": 0.13273678719997406,
+        "minimum": 0.13104091584682465,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.0013099616626277566
+      },
+      "predicted_stability": {
+        "absolute_mean": 0.4495781362056732,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.45298078656196594,
+        "mean": 0.4495781362056732,
+        "minimum": 0.4453178346157074,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.002885060152038932
+      },
+      "predicted_usefulness": {
+        "absolute_mean": 0.6105071306228638,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.6140579581260681,
+        "mean": 0.6105071306228638,
+        "minimum": 0.604443371295929,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.003185327397659421
+      },
+      "raw_landmark_output": {
+        "absolute_mean": 0.4478519558906555,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.9220010638237,
+        "mean": 0.4478519558906555,
+        "minimum": 0.11046555638313293,
+        "shape": [
+          1,
+          136
+        ],
+        "standard_deviation": 0.2085854709148407
+      },
+      "regional_evidence": {
+        "absolute_mean": 0.1068841964006424,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.4317806661128998,
+        "mean": -6.208817349140361e-10,
+        "minimum": -0.3865963816642761,
+        "shape": [
+          1,
+          768
+        ],
+        "standard_deviation": 0.13239791989326477
+      },
+      "reliable_conflict": {
+        "absolute_mean": 6.585581104445737e-06,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 6.585581104445737e-06,
+        "mean": 6.585581104445737e-06,
+        "minimum": 6.585581104445737e-06,
+        "shape": [
+          1
+        ],
+        "standard_deviation": 0.0
+      },
+      "zero_reliability_embedding_comparison": {
+        "exact_equal": true,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "same_shape": true
+      },
+      "zero_reliability_logits_comparison": {
+        "exact_equal": true,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "same_shape": true
+      }
+    },
+    {
+      "active_logits": {
+        "absolute_mean": 0.10759739577770233,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.19240112602710724,
+        "mean": -0.011375531554222107,
+        "minimum": -0.2569427490234375,
+        "shape": [
+          1,
+          8
+        ],
+        "standard_deviation": 0.13576772809028625
+      },
+      "adjacency": {
+        "absolute_mean": 0.07562302052974701,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.09272952377796173,
+        "mean": 0.07562302052974701,
+        "minimum": 0.0,
+        "shape": [
+          1,
+          6,
+          6
+        ],
+        "standard_deviation": 0.03383328393101692
+      },
+      "baseline_logits": {
+        "absolute_mean": 0.10759195685386658,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.1923869401216507,
+        "mean": -0.011382881551980972,
+        "minimum": -0.2569548785686493,
+        "shape": [
+          1,
+          8
+        ],
+        "standard_deviation": 0.135765939950943
+      },
+      "classifier_weight": {
+        "absolute_mean": 0.007923832163214684,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.03764841705560684,
+        "mean": 9.183209476759657e-05,
+        "minimum": -0.03721394017338753,
+        "shape": [
+          8,
+          768
+        ],
+        "standard_deviation": 0.009925750084221363
+      },
+      "disabled_mode_comparison": {
+        "exact_equal": true,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "same_shape": true
+      },
+      "global_embedding": {
+        "absolute_mean": 0.39663952589035034,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 1.633301019668579,
+        "mean": -0.0005457715014927089,
+        "minimum": -1.8075623512268066,
+        "shape": [
+          1,
+          768
+        ],
+        "standard_deviation": 0.5007653832435608
+      },
+      "insufficient_evidence": {
+        "absolute_mean": 0.9052420258522034,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.9052420258522034,
+        "mean": 0.9052420258522034,
+        "minimum": 0.9052420258522034,
+        "shape": [
+          1
+        ],
+        "standard_deviation": 0.0
+      },
+      "middle_fused_map": {
+        "absolute_mean": 0.8055675029754639,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 3.7324652671813965,
+        "mean": -3.375568979890886e-08,
+        "minimum": -3.456958532333374,
+        "shape": [
+          1,
+          128,
+          14,
+          14
+        ],
+        "standard_deviation": 0.9999995231628418
+      },
+      "name": "POSTER++ 8-class",
+      "num_classes": 8,
+      "parameter_counts": {
+        "total": 58924359,
+        "trainable": 57917111
+      },
+      "peak_gpu_memory_bytes": 299811840,
+      "predicted_availability": {
+        "absolute_mean": 0.45204275846481323,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.45784446597099304,
+        "mean": 0.45204275846481323,
+        "minimum": 0.4452778100967407,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.0037871459499001503
+      },
+      "predicted_reliability": {
+        "absolute_mean": 0.09079919755458832,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.0933985710144043,
+        "mean": 0.09079919755458832,
+        "minimum": 0.08828828483819962,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.0016324588796123862
+      },
+      "predicted_stability": {
+        "absolute_mean": 0.43180638551712036,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.43852949142456055,
+        "mean": 0.43180638551712036,
+        "minimum": 0.42655181884765625,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.0035336154978722334
+      },
+      "predicted_usefulness": {
+        "absolute_mean": 0.4651646018028259,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.4688337445259094,
+        "mean": 0.4651646018028259,
+        "minimum": 0.45240405201911926,
+        "shape": [
+          1,
+          6
+        ],
+        "standard_deviation": 0.005743196699768305
+      },
+      "raw_landmark_output": {
+        "absolute_mean": 0.4478519558906555,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.9220010638237,
+        "mean": 0.4478519558906555,
+        "minimum": 0.11046555638313293,
+        "shape": [
+          1,
+          136
+        ],
+        "standard_deviation": 0.2085854709148407
+      },
+      "regional_evidence": {
+        "absolute_mean": 0.07210229337215424,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 0.29208844900131226,
+        "mean": 0.0,
+        "minimum": -0.31125590205192566,
+        "shape": [
+          1,
+          768
+        ],
+        "standard_deviation": 0.09059759974479675
+      },
+      "reliable_conflict": {
+        "absolute_mean": 4.43336830358021e-06,
+        "device": "cuda:0",
+        "dtype": "torch.float32",
+        "finite": true,
+        "maximum": 4.43336830358021e-06,
+        "mean": 4.43336830358021e-06,
+        "minimum": 4.43336830358021e-06,
+        "shape": [
+          1
+        ],
+        "standard_deviation": 0.0
+      },
+      "zero_reliability_embedding_comparison": {
+        "exact_equal": true,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "same_shape": true
+      },
+      "zero_reliability_logits_comparison": {
+        "exact_equal": true,
+        "maximum_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "same_shape": true
+      }
+    }
+  ]
+}

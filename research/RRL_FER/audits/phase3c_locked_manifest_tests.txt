@@ -1,0 +1,8 @@
+test_absolute_and_relative_paths (tests.unit.test_locked_manifest_dataset.TestLockedManifestRecords) ... ok
+test_registry_uses_locked_protocols (tests.unit.test_locked_manifest_dataset.TestLockedManifestRecords) ... ok
+test_real_affectnet_records_and_collation (tests.unit.test_locked_manifest_dataset.TestRealLockedDataset) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.038s
+
+OK

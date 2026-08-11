@@ -1,0 +1,10 @@
+test_default_collate_supports_output (tests.unit.test_crrf_views.TestCRRFTwoViewTransform) ... ok
+test_forced_erasing_produces_degradation (tests.unit.test_crrf_views.TestCRRFTwoViewTransform) ... ok
+test_no_change_policy_preserves_image (tests.unit.test_crrf_views.TestCRRFTwoViewTransform) ... ok
+test_relative_flip_returns_region_permutation (tests.unit.test_crrf_views.TestCRRFTwoViewTransform) ... ok
+test_seeded_transform_is_deterministic (tests.unit.test_crrf_views.TestCRRFTwoViewTransform) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK

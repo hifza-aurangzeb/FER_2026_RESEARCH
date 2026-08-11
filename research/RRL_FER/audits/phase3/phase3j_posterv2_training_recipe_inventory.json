@@ -1,0 +1,5792 @@
+{
+  "records": {
+    "affectnet7": {
+      "arguments": [
+        {
+          "keywords": {
+            "default": "results/posterv2_affectnet7_seed42",
+            "type": "str"
+          },
+          "line": 48,
+          "options": [
+            "--output-dir"
+          ],
+          "source": "parser.add_argument(\n        \"--output-dir\",\n        type=str,\n        default=\"results/posterv2_affectnet7_seed42\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 54,
+          "options": [
+            "--epochs"
+          ],
+          "source": "parser.add_argument(\"--epochs\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 15,
+            "type": "int"
+          },
+          "line": 55,
+          "options": [
+            "--patience"
+          ],
+          "source": "parser.add_argument(\"--patience\", type=int, default=15)"
+        },
+        {
+          "keywords": {
+            "default": 144,
+            "type": "int"
+          },
+          "line": 56,
+          "options": [
+            "--batch-size"
+          ],
+          "source": "parser.add_argument(\"--batch-size\", type=int, default=144)"
+        },
+        {
+          "keywords": {
+            "default": 4,
+            "type": "int"
+          },
+          "line": 57,
+          "options": [
+            "--workers"
+          ],
+          "source": "parser.add_argument(\"--workers\", type=int, default=4)"
+        },
+        {
+          "keywords": {
+            "default": 1e-06,
+            "type": "float"
+          },
+          "line": 59,
+          "options": [
+            "--lr"
+          ],
+          "source": "parser.add_argument(\"--lr\", type=float, default=1e-6)"
+        },
+        {
+          "keywords": {
+            "default": 0.98,
+            "type": "float"
+          },
+          "line": 61,
+          "options": [
+            "--scheduler-gamma"
+          ],
+          "source": "parser.add_argument(\"--scheduler-gamma\", type=float, default=0.98)"
+        },
+        {
+          "keywords": {
+            "default": 0.05,
+            "type": "float"
+          },
+          "line": 62,
+          "options": [
+            "--sam-rho"
+          ],
+          "source": "parser.add_argument(\"--sam-rho\", type=float, default=0.05)"
+        },
+        {
+          "keywords": {
+            "default": 42,
+            "type": "int"
+          },
+          "line": 64,
+          "options": [
+            "--seed"
+          ],
+          "source": "parser.add_argument(\"--seed\", type=int, default=42)"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Resume full training checkpoint.",
+            "type": "str"
+          },
+          "line": 67,
+          "options": [
+            "--resume"
+          ],
+          "source": "parser.add_argument(\n        \"--resume\",\n        type=str,\n        default=None,\n        help=\"Resume full training checkpoint.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Evaluate a checkpoint without training.",
+            "type": "str"
+          },
+          "line": 73,
+          "options": [
+            "--evaluate"
+          ],
+          "source": "parser.add_argument(\n        \"--evaluate\",\n        type=str,\n        default=None,\n        help=\"Evaluate a checkpoint without training.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit training batches.",
+            "type": "int"
+          },
+          "line": 80,
+          "options": [
+            "--max-train-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-train-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit training batches.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit validation batches.",
+            "type": "int"
+          },
+          "line": 86,
+          "options": [
+            "--max-val-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-val-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit validation batches.\",\n    )"
+        }
+      ],
+      "calls": [
+        {
+          "line": 189,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        train_dataset,\n        batch_size=args.batch_size,\n        sampler=train_sampler,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 198,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        val_dataset,\n        batch_size=args.batch_size,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 215,
+          "name": "pyramid_trans_expr2",
+          "source": "pyramid_trans_expr2(\n        img_size=224,\n        num_classes=7,\n    )"
+        },
+        {
+          "line": 228,
+          "name": "SAM",
+          "source": "SAM(\n        model.parameters(),\n        base_optimizer,\n        lr=args.lr,\n        weight_decay=args.weight_decay,\n        rho=args.sam_rho,\n        adaptive=False,\n    )"
+        },
+        {
+          "line": 237,
+          "name": "ExponentialLR",
+          "source": "torch.optim.lr_scheduler.ExponentialLR(\n        optimizer.base_optimizer,\n        gamma=args.scheduler_gamma,\n    )"
+        },
+        {
+          "line": 287,
+          "name": "first_step",
+          "source": "optimizer.first_step(zero_grad=True)"
+        },
+        {
+          "line": 296,
+          "name": "second_step",
+          "source": "optimizer.second_step(zero_grad=True)"
+        },
+        {
+          "line": 447,
+          "name": "save",
+          "source": "torch.save(state, temporary_path)"
+        },
+        {
+          "line": 486,
+          "name": "load",
+          "source": "torch.load(\n        checkpoint_path,\n        map_location=device,\n    )"
+        },
+        {
+          "line": 491,
+          "name": "load_state_dict",
+          "source": "model.load_state_dict(\n        checkpoint[\"state_dict\"]\n    )"
+        },
+        {
+          "line": 499,
+          "name": "load_state_dict",
+          "source": "optimizer.load_state_dict(\n            checkpoint[\"optimizer\"]\n        )"
+        },
+        {
+          "line": 507,
+          "name": "load_state_dict",
+          "source": "scheduler.load_state_dict(\n            checkpoint[\"scheduler\"]\n        )"
+        },
+        {
+          "line": 661,
+          "name": "CrossEntropyLoss",
+          "source": "nn.CrossEntropyLoss()"
+        },
+        {
+          "line": 794,
+          "name": "step",
+          "source": "scheduler.step()"
+        }
+      ],
+      "early_stopping_contexts": [
+        {
+          "end_line": 60,
+          "lines": [
+            {
+              "line": 50,
+              "text": "        type=str,"
+            },
+            {
+              "line": 51,
+              "text": "        default=\"results/posterv2_affectnet7_seed42\","
+            },
+            {
+              "line": 52,
+              "text": "    )"
+            },
+            {
+              "line": 53,
+              "text": ""
+            },
+            {
+              "line": 54,
+              "text": "    parser.add_argument(\"--epochs\", type=int, default=200)"
+            },
+            {
+              "line": 55,
+              "text": "    parser.add_argument(\"--patience\", type=int, default=15)"
+            },
+            {
+              "line": 56,
+              "text": "    parser.add_argument(\"--batch-size\", type=int, default=144)"
+            },
+            {
+              "line": 57,
+              "text": "    parser.add_argument(\"--workers\", type=int, default=4)"
+            },
+            {
+              "line": 58,
+              "text": ""
+            },
+            {
+              "line": 59,
+              "text": "    parser.add_argument(\"--lr\", type=float, default=1e-6)"
+            },
+            {
+              "line": 60,
+              "text": "    parser.add_argument(\"--weight-decay\", type=float, default=0.0)"
+            }
+          ],
+          "start_line": 50
+        },
+        {
+          "end_line": 473,
+          "lines": [
+            {
+              "line": 452,
+              "text": "    epoch,"
+            },
+            {
+              "line": 453,
+              "text": "    model,"
+            },
+            {
+              "line": 454,
+              "text": "    optimizer,"
+            },
+            {
+              "line": 455,
+              "text": "    scheduler,"
+            },
+            {
+              "line": 456,
+              "text": "    args,"
+            },
+            {
+              "line": 457,
+              "text": "    best_accuracy,"
+            },
+            {
+              "line": 458,
+              "text": "    best_macro_f1,"
+            },
+            {
+              "line": 459,
+              "text": "    epochs_no_improve,"
+            },
+            {
+              "line": 460,
+              "text": "    val_metrics,"
+            },
+            {
+              "line": 461,
+              "text": "):"
+            },
+            {
+              "line": 462,
+              "text": "    return {"
+            },
+            {
+              "line": 463,
+              "text": "        \"epoch\": epoch,"
+            },
+            {
+              "line": 464,
+              "text": "        \"state_dict\": model.state_dict(),"
+            },
+            {
+              "line": 465,
+              "text": "        \"optimizer\": optimizer.state_dict(),"
+            },
+            {
+              "line": 466,
+              "text": "        \"scheduler\": scheduler.state_dict(),"
+            },
+            {
+              "line": 467,
+              "text": "        \"best_accuracy\": best_accuracy,"
+            },
+            {
+              "line": 468,
+              "text": "        \"best_macro_f1\": best_macro_f1,"
+            },
+            {
+              "line": 469,
+              "text": "        \"epochs_no_improve\": epochs_no_improve,"
+            },
+            {
+              "line": 470,
+              "text": "        \"validation_metrics\": val_metrics,"
+            },
+            {
+              "line": 471,
+              "text": "        \"seed\": args.seed,"
+            },
+            {
+              "line": 472,
+              "text": "        \"arguments\": vars(args),"
+            },
+            {
+              "line": 473,
+              "text": "        \"class_names\": list("
+            }
+          ],
+          "start_line": 452
+        },
+        {
+          "end_line": 715,
+          "lines": [
+            {
+              "line": 704,
+              "text": "        model,"
+            },
+            {
+              "line": 705,
+              "text": "        args,"
+            },
+            {
+              "line": 706,
+              "text": "    )"
+            },
+            {
+              "line": 707,
+              "text": ""
+            },
+            {
+              "line": 708,
+              "text": "    start_epoch = 1"
+            },
+            {
+              "line": 709,
+              "text": "    best_accuracy = -1.0"
+            },
+            {
+              "line": 710,
+              "text": "    best_macro_f1 = -1.0"
+            },
+            {
+              "line": 711,
+              "text": "    epochs_no_improve = 0"
+            },
+            {
+              "line": 712,
+              "text": "    history = []"
+            },
+            {
+              "line": 713,
+              "text": ""
+            },
+            {
+              "line": 714,
+              "text": "    if args.resume is not None:"
+            },
+            {
+              "line": 715,
+              "text": "        checkpoint = load_checkpoint("
+            }
+          ],
+          "start_line": 704
+        },
+        {
+          "end_line": 739,
+          "lines": [
+            {
+              "line": 721,
+              "text": "        )"
+            },
+            {
+              "line": 722,
+              "text": ""
+            },
+            {
+              "line": 723,
+              "text": "        start_epoch = ("
+            },
+            {
+              "line": 724,
+              "text": "            int(checkpoint[\"epoch\"]) + 1"
+            },
+            {
+              "line": 725,
+              "text": "        )"
+            },
+            {
+              "line": 726,
+              "text": "        best_accuracy = float("
+            },
+            {
+              "line": 727,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 728,
+              "text": "                \"best_accuracy\","
+            },
+            {
+              "line": 729,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 730,
+              "text": "            )"
+            },
+            {
+              "line": 731,
+              "text": "        )"
+            },
+            {
+              "line": 732,
+              "text": "        best_macro_f1 = float("
+            },
+            {
+              "line": 733,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 734,
+              "text": "                \"best_macro_f1\","
+            },
+            {
+              "line": 735,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 736,
+              "text": "            )"
+            },
+            {
+              "line": 737,
+              "text": "        )"
+            },
+            {
+              "line": 738,
+              "text": "        epochs_no_improve = int("
+            },
+            {
+              "line": 739,
+              "text": "            checkpoint.get("
+            }
+          ],
+          "start_line": 721
+        },
+        {
+          "end_line": 820,
+          "lines": [
+            {
+              "line": 789,
+              "text": "            criterion=criterion,"
+            },
+            {
+              "line": 790,
+              "text": "            device=device,"
+            },
+            {
+              "line": 791,
+              "text": "            max_batches=args.max_val_batches,"
+            },
+            {
+              "line": 792,
+              "text": "        )"
+            },
+            {
+              "line": 793,
+              "text": ""
+            },
+            {
+              "line": 794,
+              "text": "        scheduler.step()"
+            },
+            {
+              "line": 795,
+              "text": ""
+            },
+            {
+              "line": 796,
+              "text": "        accuracy_improved = ("
+            },
+            {
+              "line": 797,
+              "text": "            val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 798,
+              "text": "            > best_accuracy"
+            },
+            {
+              "line": 799,
+              "text": "        )"
+            },
+            {
+              "line": 800,
+              "text": ""
+            },
+            {
+              "line": 801,
+              "text": "        macro_f1_improved = ("
+            },
+            {
+              "line": 802,
+              "text": "            val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 803,
+              "text": "            > best_macro_f1"
+            },
+            {
+              "line": 804,
+              "text": "        )"
+            },
+            {
+              "line": 805,
+              "text": ""
+            },
+            {
+              "line": 806,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 807,
+              "text": "            best_accuracy = ("
+            },
+            {
+              "line": 808,
+              "text": "                val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 809,
+              "text": "            )"
+            },
+            {
+              "line": 810,
+              "text": "            epochs_no_improve = 0"
+            },
+            {
+              "line": 811,
+              "text": "        else:"
+            },
+            {
+              "line": 812,
+              "text": "            epochs_no_improve += 1"
+            },
+            {
+              "line": 813,
+              "text": ""
+            },
+            {
+              "line": 814,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 815,
+              "text": "            best_macro_f1 = ("
+            },
+            {
+              "line": 816,
+              "text": "                val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 817,
+              "text": "            )"
+            },
+            {
+              "line": 818,
+              "text": ""
+            },
+            {
+              "line": 819,
+              "text": "        epoch_record = {"
+            },
+            {
+              "line": 820,
+              "text": "            \"epoch\": epoch,"
+            }
+          ],
+          "start_line": 789
+        },
+        {
+          "end_line": 893,
+          "lines": [
+            {
+              "line": 879,
+              "text": "            \"val_duration_seconds\": ("
+            },
+            {
+              "line": 880,
+              "text": "                val_metrics["
+            },
+            {
+              "line": 881,
+              "text": "                    \"duration_seconds\""
+            },
+            {
+              "line": 882,
+              "text": "                ]"
+            },
+            {
+              "line": 883,
+              "text": "            ),"
+            },
+            {
+              "line": 884,
+              "text": "            \"best_accuracy\": ("
+            },
+            {
+              "line": 885,
+              "text": "                best_accuracy"
+            },
+            {
+              "line": 886,
+              "text": "            ),"
+            },
+            {
+              "line": 887,
+              "text": "            \"best_macro_f1\": ("
+            },
+            {
+              "line": 888,
+              "text": "                best_macro_f1"
+            },
+            {
+              "line": 889,
+              "text": "            ),"
+            },
+            {
+              "line": 890,
+              "text": "            \"epochs_no_improve\": ("
+            },
+            {
+              "line": 891,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 892,
+              "text": "            ),"
+            },
+            {
+              "line": 893,
+              "text": "        }"
+            }
+          ],
+          "start_line": 879
+        },
+        {
+          "end_line": 917,
+          "lines": [
+            {
+              "line": 906,
+              "text": "            epoch=epoch,"
+            },
+            {
+              "line": 907,
+              "text": "            model=model,"
+            },
+            {
+              "line": 908,
+              "text": "            optimizer=optimizer,"
+            },
+            {
+              "line": 909,
+              "text": "            scheduler=scheduler,"
+            },
+            {
+              "line": 910,
+              "text": "            args=args,"
+            },
+            {
+              "line": 911,
+              "text": "            best_accuracy=best_accuracy,"
+            },
+            {
+              "line": 912,
+              "text": "            best_macro_f1=best_macro_f1,"
+            },
+            {
+              "line": 913,
+              "text": "            epochs_no_improve=("
+            },
+            {
+              "line": 914,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 915,
+              "text": "            ),"
+            },
+            {
+              "line": 916,
+              "text": "            val_metrics=val_metrics,"
+            },
+            {
+              "line": 917,
+              "text": "        )"
+            }
+          ],
+          "start_line": 906
+        },
+        {
+          "end_line": 941,
+          "lines": [
+            {
+              "line": 924,
+              "text": ""
+            },
+            {
+              "line": 925,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 926,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 927,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 928,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 929,
+              "text": "                / \"best_accuracy.pth\","
+            },
+            {
+              "line": 930,
+              "text": "            )"
+            },
+            {
+              "line": 931,
+              "text": ""
+            },
+            {
+              "line": 932,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 933,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 934,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 935,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 936,
+              "text": "                / \"best_macro_f1.pth\","
+            },
+            {
+              "line": 937,
+              "text": "            )"
+            },
+            {
+              "line": 938,
+              "text": ""
+            },
+            {
+              "line": 939,
+              "text": "        print("
+            },
+            {
+              "line": 940,
+              "text": "            f\"Train loss: \""
+            },
+            {
+              "line": 941,
+              "text": "            f\"{train_metrics['loss']:.5f}\""
+            }
+          ],
+          "start_line": 924
+        },
+        {
+          "end_line": 1018,
+          "lines": [
+            {
+              "line": 964,
+              "text": "            f\"Validation ECE: \""
+            },
+            {
+              "line": 965,
+              "text": "            f\"{val_metrics['ece']:.5f}\""
+            },
+            {
+              "line": 966,
+              "text": "        )"
+            },
+            {
+              "line": 967,
+              "text": "        print("
+            },
+            {
+              "line": 968,
+              "text": "            f\"Best accuracy: \""
+            },
+            {
+              "line": 969,
+              "text": "            f\"{best_accuracy * 100:.3f}%\""
+            },
+            {
+              "line": 970,
+              "text": "        )"
+            },
+            {
+              "line": 971,
+              "text": "        print("
+            },
+            {
+              "line": 972,
+              "text": "            f\"Best Macro F1: \""
+            },
+            {
+              "line": 973,
+              "text": "            f\"{best_macro_f1 * 100:.3f}%\""
+            },
+            {
+              "line": 974,
+              "text": "        )"
+            },
+            {
+              "line": 975,
+              "text": "        print("
+            },
+            {
+              "line": 976,
+              "text": "            f\"No accuracy improvement: \""
+            },
+            {
+              "line": 977,
+              "text": "            f\"{epochs_no_improve}/\""
+            },
+            {
+              "line": 978,
+              "text": "            f\"{args.patience}\""
+            },
+            {
+              "line": 979,
+              "text": "        )"
+            },
+            {
+              "line": 980,
+              "text": ""
+            },
+            {
+              "line": 981,
+              "text": "        if ("
+            },
+            {
+              "line": 982,
+              "text": "            epochs_no_improve"
+            },
+            {
+              "line": 983,
+              "text": "            >= args.patience"
+            },
+            {
+              "line": 984,
+              "text": "        ):"
+            },
+            {
+              "line": 985,
+              "text": "            print("
+            },
+            {
+              "line": 986,
+              "text": "                \"Early stopping activated.\""
+            },
+            {
+              "line": 987,
+              "text": "            )"
+            },
+            {
+              "line": 988,
+              "text": "            break"
+            },
+            {
+              "line": 989,
+              "text": ""
+            },
+            {
+              "line": 990,
+              "text": "    best_accuracy_path = ("
+            },
+            {
+              "line": 991,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 992,
+              "text": "        / \"best_accuracy.pth\""
+            },
+            {
+              "line": 993,
+              "text": "    )"
+            },
+            {
+              "line": 994,
+              "text": "    best_macro_f1_path = ("
+            },
+            {
+              "line": 995,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 996,
+              "text": "        / \"best_macro_f1.pth\""
+            },
+            {
+              "line": 997,
+              "text": "    )"
+            },
+            {
+              "line": 998,
+              "text": ""
+            },
+            {
+              "line": 999,
+              "text": "    print(\"\\nRunning final full evaluations...\")"
+            },
+            {
+              "line": 1000,
+              "text": ""
+            },
+            {
+              "line": 1001,
+              "text": "    if best_accuracy_path.is_file():"
+            },
+            {
+              "line": 1002,
+              "text": "        accuracy_metrics = ("
+            },
+            {
+              "line": 1003,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1004,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1005,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1006,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1007,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1008,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1009,
+              "text": "                    best_accuracy_path"
+            },
+            {
+              "line": 1010,
+              "text": "                ),"
+            },
+            {
+              "line": 1011,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1012,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1013,
+              "text": "                    / \"best_accuracy\""
+            },
+            {
+              "line": 1014,
+              "text": "                ),"
+            },
+            {
+              "line": 1015,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1016,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1017,
+              "text": "                ),"
+            },
+            {
+              "line": 1018,
+              "text": "            )"
+            }
+          ],
+          "start_line": 964
+        },
+        {
+          "end_line": 1043,
+          "lines": [
+            {
+              "line": 1021,
+              "text": "        print("
+            },
+            {
+              "line": 1022,
+              "text": "            \"Best-accuracy checkpoint:\","
+            },
+            {
+              "line": 1023,
+              "text": "            f\"{accuracy_metrics['accuracy'] * 100:.3f}%\","
+            },
+            {
+              "line": 1024,
+              "text": "        )"
+            },
+            {
+              "line": 1025,
+              "text": ""
+            },
+            {
+              "line": 1026,
+              "text": "    if best_macro_f1_path.is_file():"
+            },
+            {
+              "line": 1027,
+              "text": "        macro_metrics = ("
+            },
+            {
+              "line": 1028,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1029,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1030,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1031,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1032,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1033,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1034,
+              "text": "                    best_macro_f1_path"
+            },
+            {
+              "line": 1035,
+              "text": "                ),"
+            },
+            {
+              "line": 1036,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1037,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1038,
+              "text": "                    / \"best_macro_f1\""
+            },
+            {
+              "line": 1039,
+              "text": "                ),"
+            },
+            {
+              "line": 1040,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1041,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1042,
+              "text": "                ),"
+            },
+            {
+              "line": 1043,
+              "text": "            )"
+            }
+          ],
+          "start_line": 1021
+        }
+      ],
+      "key": "affectnet7",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py",
+      "sha256": "9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f"
+    },
+    "affectnet8": {
+      "arguments": [
+        {
+          "keywords": {
+            "default": "results/posterv2_affectnet8_seed42",
+            "type": "str"
+          },
+          "line": 48,
+          "options": [
+            "--output-dir"
+          ],
+          "source": "parser.add_argument(\n        \"--output-dir\",\n        type=str,\n        default=\"results/posterv2_affectnet8_seed42\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 54,
+          "options": [
+            "--epochs"
+          ],
+          "source": "parser.add_argument(\"--epochs\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 15,
+            "type": "int"
+          },
+          "line": 55,
+          "options": [
+            "--patience"
+          ],
+          "source": "parser.add_argument(\"--patience\", type=int, default=15)"
+        },
+        {
+          "keywords": {
+            "default": 144,
+            "type": "int"
+          },
+          "line": 56,
+          "options": [
+            "--batch-size"
+          ],
+          "source": "parser.add_argument(\"--batch-size\", type=int, default=144)"
+        },
+        {
+          "keywords": {
+            "default": 4,
+            "type": "int"
+          },
+          "line": 57,
+          "options": [
+            "--workers"
+          ],
+          "source": "parser.add_argument(\"--workers\", type=int, default=4)"
+        },
+        {
+          "keywords": {
+            "default": 1e-06,
+            "type": "float"
+          },
+          "line": 59,
+          "options": [
+            "--lr"
+          ],
+          "source": "parser.add_argument(\"--lr\", type=float, default=1e-6)"
+        },
+        {
+          "keywords": {
+            "default": 0.98,
+            "type": "float"
+          },
+          "line": 61,
+          "options": [
+            "--scheduler-gamma"
+          ],
+          "source": "parser.add_argument(\"--scheduler-gamma\", type=float, default=0.98)"
+        },
+        {
+          "keywords": {
+            "default": 0.05,
+            "type": "float"
+          },
+          "line": 62,
+          "options": [
+            "--sam-rho"
+          ],
+          "source": "parser.add_argument(\"--sam-rho\", type=float, default=0.05)"
+        },
+        {
+          "keywords": {
+            "default": 42,
+            "type": "int"
+          },
+          "line": 64,
+          "options": [
+            "--seed"
+          ],
+          "source": "parser.add_argument(\"--seed\", type=int, default=42)"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Resume full training checkpoint.",
+            "type": "str"
+          },
+          "line": 67,
+          "options": [
+            "--resume"
+          ],
+          "source": "parser.add_argument(\n        \"--resume\",\n        type=str,\n        default=None,\n        help=\"Resume full training checkpoint.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Evaluate a checkpoint without training.",
+            "type": "str"
+          },
+          "line": 73,
+          "options": [
+            "--evaluate"
+          ],
+          "source": "parser.add_argument(\n        \"--evaluate\",\n        type=str,\n        default=None,\n        help=\"Evaluate a checkpoint without training.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit training batches.",
+            "type": "int"
+          },
+          "line": 80,
+          "options": [
+            "--max-train-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-train-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit training batches.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit validation batches.",
+            "type": "int"
+          },
+          "line": 86,
+          "options": [
+            "--max-val-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-val-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit validation batches.\",\n    )"
+        }
+      ],
+      "calls": [
+        {
+          "line": 189,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        train_dataset,\n        batch_size=args.batch_size,\n        sampler=train_sampler,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 198,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        val_dataset,\n        batch_size=args.batch_size,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 215,
+          "name": "pyramid_trans_expr2",
+          "source": "pyramid_trans_expr2(\n        img_size=224,\n        num_classes=8,\n    )"
+        },
+        {
+          "line": 228,
+          "name": "SAM",
+          "source": "SAM(\n        model.parameters(),\n        base_optimizer,\n        lr=args.lr,\n        weight_decay=args.weight_decay,\n        rho=args.sam_rho,\n        adaptive=False,\n    )"
+        },
+        {
+          "line": 237,
+          "name": "ExponentialLR",
+          "source": "torch.optim.lr_scheduler.ExponentialLR(\n        optimizer.base_optimizer,\n        gamma=args.scheduler_gamma,\n    )"
+        },
+        {
+          "line": 287,
+          "name": "first_step",
+          "source": "optimizer.first_step(zero_grad=True)"
+        },
+        {
+          "line": 296,
+          "name": "second_step",
+          "source": "optimizer.second_step(zero_grad=True)"
+        },
+        {
+          "line": 447,
+          "name": "save",
+          "source": "torch.save(state, temporary_path)"
+        },
+        {
+          "line": 486,
+          "name": "load",
+          "source": "torch.load(\n        checkpoint_path,\n        map_location=device,\n    )"
+        },
+        {
+          "line": 491,
+          "name": "load_state_dict",
+          "source": "model.load_state_dict(\n        checkpoint[\"state_dict\"]\n    )"
+        },
+        {
+          "line": 499,
+          "name": "load_state_dict",
+          "source": "optimizer.load_state_dict(\n            checkpoint[\"optimizer\"]\n        )"
+        },
+        {
+          "line": 507,
+          "name": "load_state_dict",
+          "source": "scheduler.load_state_dict(\n            checkpoint[\"scheduler\"]\n        )"
+        },
+        {
+          "line": 661,
+          "name": "CrossEntropyLoss",
+          "source": "nn.CrossEntropyLoss()"
+        },
+        {
+          "line": 794,
+          "name": "step",
+          "source": "scheduler.step()"
+        }
+      ],
+      "early_stopping_contexts": [
+        {
+          "end_line": 60,
+          "lines": [
+            {
+              "line": 50,
+              "text": "        type=str,"
+            },
+            {
+              "line": 51,
+              "text": "        default=\"results/posterv2_affectnet8_seed42\","
+            },
+            {
+              "line": 52,
+              "text": "    )"
+            },
+            {
+              "line": 53,
+              "text": ""
+            },
+            {
+              "line": 54,
+              "text": "    parser.add_argument(\"--epochs\", type=int, default=200)"
+            },
+            {
+              "line": 55,
+              "text": "    parser.add_argument(\"--patience\", type=int, default=15)"
+            },
+            {
+              "line": 56,
+              "text": "    parser.add_argument(\"--batch-size\", type=int, default=144)"
+            },
+            {
+              "line": 57,
+              "text": "    parser.add_argument(\"--workers\", type=int, default=4)"
+            },
+            {
+              "line": 58,
+              "text": ""
+            },
+            {
+              "line": 59,
+              "text": "    parser.add_argument(\"--lr\", type=float, default=1e-6)"
+            },
+            {
+              "line": 60,
+              "text": "    parser.add_argument(\"--weight-decay\", type=float, default=0.0)"
+            }
+          ],
+          "start_line": 50
+        },
+        {
+          "end_line": 473,
+          "lines": [
+            {
+              "line": 452,
+              "text": "    epoch,"
+            },
+            {
+              "line": 453,
+              "text": "    model,"
+            },
+            {
+              "line": 454,
+              "text": "    optimizer,"
+            },
+            {
+              "line": 455,
+              "text": "    scheduler,"
+            },
+            {
+              "line": 456,
+              "text": "    args,"
+            },
+            {
+              "line": 457,
+              "text": "    best_accuracy,"
+            },
+            {
+              "line": 458,
+              "text": "    best_macro_f1,"
+            },
+            {
+              "line": 459,
+              "text": "    epochs_no_improve,"
+            },
+            {
+              "line": 460,
+              "text": "    val_metrics,"
+            },
+            {
+              "line": 461,
+              "text": "):"
+            },
+            {
+              "line": 462,
+              "text": "    return {"
+            },
+            {
+              "line": 463,
+              "text": "        \"epoch\": epoch,"
+            },
+            {
+              "line": 464,
+              "text": "        \"state_dict\": model.state_dict(),"
+            },
+            {
+              "line": 465,
+              "text": "        \"optimizer\": optimizer.state_dict(),"
+            },
+            {
+              "line": 466,
+              "text": "        \"scheduler\": scheduler.state_dict(),"
+            },
+            {
+              "line": 467,
+              "text": "        \"best_accuracy\": best_accuracy,"
+            },
+            {
+              "line": 468,
+              "text": "        \"best_macro_f1\": best_macro_f1,"
+            },
+            {
+              "line": 469,
+              "text": "        \"epochs_no_improve\": epochs_no_improve,"
+            },
+            {
+              "line": 470,
+              "text": "        \"validation_metrics\": val_metrics,"
+            },
+            {
+              "line": 471,
+              "text": "        \"seed\": args.seed,"
+            },
+            {
+              "line": 472,
+              "text": "        \"arguments\": vars(args),"
+            },
+            {
+              "line": 473,
+              "text": "        \"class_names\": list("
+            }
+          ],
+          "start_line": 452
+        },
+        {
+          "end_line": 715,
+          "lines": [
+            {
+              "line": 704,
+              "text": "        model,"
+            },
+            {
+              "line": 705,
+              "text": "        args,"
+            },
+            {
+              "line": 706,
+              "text": "    )"
+            },
+            {
+              "line": 707,
+              "text": ""
+            },
+            {
+              "line": 708,
+              "text": "    start_epoch = 1"
+            },
+            {
+              "line": 709,
+              "text": "    best_accuracy = -1.0"
+            },
+            {
+              "line": 710,
+              "text": "    best_macro_f1 = -1.0"
+            },
+            {
+              "line": 711,
+              "text": "    epochs_no_improve = 0"
+            },
+            {
+              "line": 712,
+              "text": "    history = []"
+            },
+            {
+              "line": 713,
+              "text": ""
+            },
+            {
+              "line": 714,
+              "text": "    if args.resume is not None:"
+            },
+            {
+              "line": 715,
+              "text": "        checkpoint = load_checkpoint("
+            }
+          ],
+          "start_line": 704
+        },
+        {
+          "end_line": 739,
+          "lines": [
+            {
+              "line": 721,
+              "text": "        )"
+            },
+            {
+              "line": 722,
+              "text": ""
+            },
+            {
+              "line": 723,
+              "text": "        start_epoch = ("
+            },
+            {
+              "line": 724,
+              "text": "            int(checkpoint[\"epoch\"]) + 1"
+            },
+            {
+              "line": 725,
+              "text": "        )"
+            },
+            {
+              "line": 726,
+              "text": "        best_accuracy = float("
+            },
+            {
+              "line": 727,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 728,
+              "text": "                \"best_accuracy\","
+            },
+            {
+              "line": 729,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 730,
+              "text": "            )"
+            },
+            {
+              "line": 731,
+              "text": "        )"
+            },
+            {
+              "line": 732,
+              "text": "        best_macro_f1 = float("
+            },
+            {
+              "line": 733,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 734,
+              "text": "                \"best_macro_f1\","
+            },
+            {
+              "line": 735,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 736,
+              "text": "            )"
+            },
+            {
+              "line": 737,
+              "text": "        )"
+            },
+            {
+              "line": 738,
+              "text": "        epochs_no_improve = int("
+            },
+            {
+              "line": 739,
+              "text": "            checkpoint.get("
+            }
+          ],
+          "start_line": 721
+        },
+        {
+          "end_line": 820,
+          "lines": [
+            {
+              "line": 789,
+              "text": "            criterion=criterion,"
+            },
+            {
+              "line": 790,
+              "text": "            device=device,"
+            },
+            {
+              "line": 791,
+              "text": "            max_batches=args.max_val_batches,"
+            },
+            {
+              "line": 792,
+              "text": "        )"
+            },
+            {
+              "line": 793,
+              "text": ""
+            },
+            {
+              "line": 794,
+              "text": "        scheduler.step()"
+            },
+            {
+              "line": 795,
+              "text": ""
+            },
+            {
+              "line": 796,
+              "text": "        accuracy_improved = ("
+            },
+            {
+              "line": 797,
+              "text": "            val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 798,
+              "text": "            > best_accuracy"
+            },
+            {
+              "line": 799,
+              "text": "        )"
+            },
+            {
+              "line": 800,
+              "text": ""
+            },
+            {
+              "line": 801,
+              "text": "        macro_f1_improved = ("
+            },
+            {
+              "line": 802,
+              "text": "            val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 803,
+              "text": "            > best_macro_f1"
+            },
+            {
+              "line": 804,
+              "text": "        )"
+            },
+            {
+              "line": 805,
+              "text": ""
+            },
+            {
+              "line": 806,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 807,
+              "text": "            best_accuracy = ("
+            },
+            {
+              "line": 808,
+              "text": "                val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 809,
+              "text": "            )"
+            },
+            {
+              "line": 810,
+              "text": "            epochs_no_improve = 0"
+            },
+            {
+              "line": 811,
+              "text": "        else:"
+            },
+            {
+              "line": 812,
+              "text": "            epochs_no_improve += 1"
+            },
+            {
+              "line": 813,
+              "text": ""
+            },
+            {
+              "line": 814,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 815,
+              "text": "            best_macro_f1 = ("
+            },
+            {
+              "line": 816,
+              "text": "                val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 817,
+              "text": "            )"
+            },
+            {
+              "line": 818,
+              "text": ""
+            },
+            {
+              "line": 819,
+              "text": "        epoch_record = {"
+            },
+            {
+              "line": 820,
+              "text": "            \"epoch\": epoch,"
+            }
+          ],
+          "start_line": 789
+        },
+        {
+          "end_line": 893,
+          "lines": [
+            {
+              "line": 879,
+              "text": "            \"val_duration_seconds\": ("
+            },
+            {
+              "line": 880,
+              "text": "                val_metrics["
+            },
+            {
+              "line": 881,
+              "text": "                    \"duration_seconds\""
+            },
+            {
+              "line": 882,
+              "text": "                ]"
+            },
+            {
+              "line": 883,
+              "text": "            ),"
+            },
+            {
+              "line": 884,
+              "text": "            \"best_accuracy\": ("
+            },
+            {
+              "line": 885,
+              "text": "                best_accuracy"
+            },
+            {
+              "line": 886,
+              "text": "            ),"
+            },
+            {
+              "line": 887,
+              "text": "            \"best_macro_f1\": ("
+            },
+            {
+              "line": 888,
+              "text": "                best_macro_f1"
+            },
+            {
+              "line": 889,
+              "text": "            ),"
+            },
+            {
+              "line": 890,
+              "text": "            \"epochs_no_improve\": ("
+            },
+            {
+              "line": 891,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 892,
+              "text": "            ),"
+            },
+            {
+              "line": 893,
+              "text": "        }"
+            }
+          ],
+          "start_line": 879
+        },
+        {
+          "end_line": 917,
+          "lines": [
+            {
+              "line": 906,
+              "text": "            epoch=epoch,"
+            },
+            {
+              "line": 907,
+              "text": "            model=model,"
+            },
+            {
+              "line": 908,
+              "text": "            optimizer=optimizer,"
+            },
+            {
+              "line": 909,
+              "text": "            scheduler=scheduler,"
+            },
+            {
+              "line": 910,
+              "text": "            args=args,"
+            },
+            {
+              "line": 911,
+              "text": "            best_accuracy=best_accuracy,"
+            },
+            {
+              "line": 912,
+              "text": "            best_macro_f1=best_macro_f1,"
+            },
+            {
+              "line": 913,
+              "text": "            epochs_no_improve=("
+            },
+            {
+              "line": 914,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 915,
+              "text": "            ),"
+            },
+            {
+              "line": 916,
+              "text": "            val_metrics=val_metrics,"
+            },
+            {
+              "line": 917,
+              "text": "        )"
+            }
+          ],
+          "start_line": 906
+        },
+        {
+          "end_line": 941,
+          "lines": [
+            {
+              "line": 924,
+              "text": ""
+            },
+            {
+              "line": 925,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 926,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 927,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 928,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 929,
+              "text": "                / \"best_accuracy.pth\","
+            },
+            {
+              "line": 930,
+              "text": "            )"
+            },
+            {
+              "line": 931,
+              "text": ""
+            },
+            {
+              "line": 932,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 933,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 934,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 935,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 936,
+              "text": "                / \"best_macro_f1.pth\","
+            },
+            {
+              "line": 937,
+              "text": "            )"
+            },
+            {
+              "line": 938,
+              "text": ""
+            },
+            {
+              "line": 939,
+              "text": "        print("
+            },
+            {
+              "line": 940,
+              "text": "            f\"Train loss: \""
+            },
+            {
+              "line": 941,
+              "text": "            f\"{train_metrics['loss']:.5f}\""
+            }
+          ],
+          "start_line": 924
+        },
+        {
+          "end_line": 1018,
+          "lines": [
+            {
+              "line": 964,
+              "text": "            f\"Validation ECE: \""
+            },
+            {
+              "line": 965,
+              "text": "            f\"{val_metrics['ece']:.5f}\""
+            },
+            {
+              "line": 966,
+              "text": "        )"
+            },
+            {
+              "line": 967,
+              "text": "        print("
+            },
+            {
+              "line": 968,
+              "text": "            f\"Best accuracy: \""
+            },
+            {
+              "line": 969,
+              "text": "            f\"{best_accuracy * 100:.3f}%\""
+            },
+            {
+              "line": 970,
+              "text": "        )"
+            },
+            {
+              "line": 971,
+              "text": "        print("
+            },
+            {
+              "line": 972,
+              "text": "            f\"Best Macro F1: \""
+            },
+            {
+              "line": 973,
+              "text": "            f\"{best_macro_f1 * 100:.3f}%\""
+            },
+            {
+              "line": 974,
+              "text": "        )"
+            },
+            {
+              "line": 975,
+              "text": "        print("
+            },
+            {
+              "line": 976,
+              "text": "            f\"No accuracy improvement: \""
+            },
+            {
+              "line": 977,
+              "text": "            f\"{epochs_no_improve}/\""
+            },
+            {
+              "line": 978,
+              "text": "            f\"{args.patience}\""
+            },
+            {
+              "line": 979,
+              "text": "        )"
+            },
+            {
+              "line": 980,
+              "text": ""
+            },
+            {
+              "line": 981,
+              "text": "        if ("
+            },
+            {
+              "line": 982,
+              "text": "            epochs_no_improve"
+            },
+            {
+              "line": 983,
+              "text": "            >= args.patience"
+            },
+            {
+              "line": 984,
+              "text": "        ):"
+            },
+            {
+              "line": 985,
+              "text": "            print("
+            },
+            {
+              "line": 986,
+              "text": "                \"Early stopping activated.\""
+            },
+            {
+              "line": 987,
+              "text": "            )"
+            },
+            {
+              "line": 988,
+              "text": "            break"
+            },
+            {
+              "line": 989,
+              "text": ""
+            },
+            {
+              "line": 990,
+              "text": "    best_accuracy_path = ("
+            },
+            {
+              "line": 991,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 992,
+              "text": "        / \"best_accuracy.pth\""
+            },
+            {
+              "line": 993,
+              "text": "    )"
+            },
+            {
+              "line": 994,
+              "text": "    best_macro_f1_path = ("
+            },
+            {
+              "line": 995,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 996,
+              "text": "        / \"best_macro_f1.pth\""
+            },
+            {
+              "line": 997,
+              "text": "    )"
+            },
+            {
+              "line": 998,
+              "text": ""
+            },
+            {
+              "line": 999,
+              "text": "    print(\"\\nRunning final full evaluations...\")"
+            },
+            {
+              "line": 1000,
+              "text": ""
+            },
+            {
+              "line": 1001,
+              "text": "    if best_accuracy_path.is_file():"
+            },
+            {
+              "line": 1002,
+              "text": "        accuracy_metrics = ("
+            },
+            {
+              "line": 1003,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1004,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1005,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1006,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1007,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1008,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1009,
+              "text": "                    best_accuracy_path"
+            },
+            {
+              "line": 1010,
+              "text": "                ),"
+            },
+            {
+              "line": 1011,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1012,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1013,
+              "text": "                    / \"best_accuracy\""
+            },
+            {
+              "line": 1014,
+              "text": "                ),"
+            },
+            {
+              "line": 1015,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1016,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1017,
+              "text": "                ),"
+            },
+            {
+              "line": 1018,
+              "text": "            )"
+            }
+          ],
+          "start_line": 964
+        },
+        {
+          "end_line": 1043,
+          "lines": [
+            {
+              "line": 1021,
+              "text": "        print("
+            },
+            {
+              "line": 1022,
+              "text": "            \"Best-accuracy checkpoint:\","
+            },
+            {
+              "line": 1023,
+              "text": "            f\"{accuracy_metrics['accuracy'] * 100:.3f}%\","
+            },
+            {
+              "line": 1024,
+              "text": "        )"
+            },
+            {
+              "line": 1025,
+              "text": ""
+            },
+            {
+              "line": 1026,
+              "text": "    if best_macro_f1_path.is_file():"
+            },
+            {
+              "line": 1027,
+              "text": "        macro_metrics = ("
+            },
+            {
+              "line": 1028,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1029,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1030,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1031,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1032,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1033,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1034,
+              "text": "                    best_macro_f1_path"
+            },
+            {
+              "line": 1035,
+              "text": "                ),"
+            },
+            {
+              "line": 1036,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1037,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1038,
+              "text": "                    / \"best_macro_f1\""
+            },
+            {
+              "line": 1039,
+              "text": "                ),"
+            },
+            {
+              "line": 1040,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1041,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1042,
+              "text": "                ),"
+            },
+            {
+              "line": 1043,
+              "text": "            )"
+            }
+          ],
+          "start_line": 1021
+        }
+      ],
+      "key": "affectnet8",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py",
+      "sha256": "1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe"
+    },
+    "expw": {
+      "arguments": [
+        {
+          "keywords": {
+            "default": "results/posterv2_expw_seed42",
+            "type": "str"
+          },
+          "line": 47,
+          "options": [
+            "--output-dir"
+          ],
+          "source": "parser.add_argument(\n        \"--output-dir\",\n        type=str,\n        default=\"results/posterv2_expw_seed42\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 53,
+          "options": [
+            "--epochs"
+          ],
+          "source": "parser.add_argument(\"--epochs\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 54,
+          "options": [
+            "--patience"
+          ],
+          "source": "parser.add_argument(\"--patience\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 144,
+            "type": "int"
+          },
+          "line": 55,
+          "options": [
+            "--batch-size"
+          ],
+          "source": "parser.add_argument(\"--batch-size\", type=int, default=144)"
+        },
+        {
+          "keywords": {
+            "default": 4,
+            "type": "int"
+          },
+          "line": 56,
+          "options": [
+            "--workers"
+          ],
+          "source": "parser.add_argument(\"--workers\", type=int, default=4)"
+        },
+        {
+          "keywords": {
+            "default": 3.5e-05,
+            "type": "float"
+          },
+          "line": 58,
+          "options": [
+            "--lr"
+          ],
+          "source": "parser.add_argument(\"--lr\", type=float, default=3.5e-5)"
+        },
+        {
+          "keywords": {
+            "default": 0.98,
+            "type": "float"
+          },
+          "line": 60,
+          "options": [
+            "--scheduler-gamma"
+          ],
+          "source": "parser.add_argument(\"--scheduler-gamma\", type=float, default=0.98)"
+        },
+        {
+          "keywords": {
+            "default": 42,
+            "type": "int"
+          },
+          "line": 62,
+          "options": [
+            "--seed"
+          ],
+          "source": "parser.add_argument(\"--seed\", type=int, default=42)"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Resume full training checkpoint.",
+            "type": "str"
+          },
+          "line": 65,
+          "options": [
+            "--resume"
+          ],
+          "source": "parser.add_argument(\n        \"--resume\",\n        type=str,\n        default=None,\n        help=\"Resume full training checkpoint.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Evaluate a checkpoint without training.",
+            "type": "str"
+          },
+          "line": 71,
+          "options": [
+            "--evaluate"
+          ],
+          "source": "parser.add_argument(\n        \"--evaluate\",\n        type=str,\n        default=None,\n        help=\"Evaluate a checkpoint without training.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit training batches.",
+            "type": "int"
+          },
+          "line": 78,
+          "options": [
+            "--max-train-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-train-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit training batches.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit test batches.",
+            "type": "int"
+          },
+          "line": 84,
+          "options": [
+            "--max-val-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-val-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit test batches.\",\n    )"
+        }
+      ],
+      "calls": [
+        {
+          "line": 189,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        train_dataset,\n        batch_size=args.batch_size,\n        shuffle=True,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 197,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        val_dataset,\n        batch_size=args.batch_size,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 214,
+          "name": "pyramid_trans_expr2",
+          "source": "pyramid_trans_expr2(\n        img_size=224,\n        num_classes=7,\n    )"
+        },
+        {
+          "line": 225,
+          "name": "SAM",
+          "source": "SAM(\n        model.parameters(),\n        torch.optim.Adam,\n        lr=args.lr,\n        rho=0.05,\n        adaptive=False,\n    )"
+        },
+        {
+          "line": 233,
+          "name": "ExponentialLR",
+          "source": "torch.optim.lr_scheduler.ExponentialLR(\n        optimizer.base_optimizer,\n        gamma=args.scheduler_gamma,\n    )"
+        },
+        {
+          "line": 283,
+          "name": "first_step",
+          "source": "optimizer.first_step(zero_grad=True)"
+        },
+        {
+          "line": 292,
+          "name": "second_step",
+          "source": "optimizer.second_step(zero_grad=True)"
+        },
+        {
+          "line": 443,
+          "name": "save",
+          "source": "torch.save(state, temporary_path)"
+        },
+        {
+          "line": 482,
+          "name": "load",
+          "source": "torch.load(\n        checkpoint_path,\n        map_location=device,\n    )"
+        },
+        {
+          "line": 487,
+          "name": "load_state_dict",
+          "source": "model.load_state_dict(\n        checkpoint[\"state_dict\"]\n    )"
+        },
+        {
+          "line": 495,
+          "name": "load_state_dict",
+          "source": "optimizer.load_state_dict(\n            checkpoint[\"optimizer\"]\n        )"
+        },
+        {
+          "line": 503,
+          "name": "load_state_dict",
+          "source": "scheduler.load_state_dict(\n            checkpoint[\"scheduler\"]\n        )"
+        },
+        {
+          "line": 657,
+          "name": "CrossEntropyLoss",
+          "source": "nn.CrossEntropyLoss()"
+        },
+        {
+          "line": 790,
+          "name": "step",
+          "source": "scheduler.step()"
+        }
+      ],
+      "early_stopping_contexts": [
+        {
+          "end_line": 59,
+          "lines": [
+            {
+              "line": 49,
+              "text": "        type=str,"
+            },
+            {
+              "line": 50,
+              "text": "        default=\"results/posterv2_expw_seed42\","
+            },
+            {
+              "line": 51,
+              "text": "    )"
+            },
+            {
+              "line": 52,
+              "text": ""
+            },
+            {
+              "line": 53,
+              "text": "    parser.add_argument(\"--epochs\", type=int, default=200)"
+            },
+            {
+              "line": 54,
+              "text": "    parser.add_argument(\"--patience\", type=int, default=200)"
+            },
+            {
+              "line": 55,
+              "text": "    parser.add_argument(\"--batch-size\", type=int, default=144)"
+            },
+            {
+              "line": 56,
+              "text": "    parser.add_argument(\"--workers\", type=int, default=4)"
+            },
+            {
+              "line": 57,
+              "text": ""
+            },
+            {
+              "line": 58,
+              "text": "    parser.add_argument(\"--lr\", type=float, default=3.5e-5)"
+            },
+            {
+              "line": 59,
+              "text": "    parser.add_argument(\"--weight-decay\", type=float, default=0.0)"
+            }
+          ],
+          "start_line": 49
+        },
+        {
+          "end_line": 469,
+          "lines": [
+            {
+              "line": 448,
+              "text": "    epoch,"
+            },
+            {
+              "line": 449,
+              "text": "    model,"
+            },
+            {
+              "line": 450,
+              "text": "    optimizer,"
+            },
+            {
+              "line": 451,
+              "text": "    scheduler,"
+            },
+            {
+              "line": 452,
+              "text": "    args,"
+            },
+            {
+              "line": 453,
+              "text": "    best_accuracy,"
+            },
+            {
+              "line": 454,
+              "text": "    best_macro_f1,"
+            },
+            {
+              "line": 455,
+              "text": "    epochs_no_improve,"
+            },
+            {
+              "line": 456,
+              "text": "    val_metrics,"
+            },
+            {
+              "line": 457,
+              "text": "):"
+            },
+            {
+              "line": 458,
+              "text": "    return {"
+            },
+            {
+              "line": 459,
+              "text": "        \"epoch\": epoch,"
+            },
+            {
+              "line": 460,
+              "text": "        \"state_dict\": model.state_dict(),"
+            },
+            {
+              "line": 461,
+              "text": "        \"optimizer\": optimizer.state_dict(),"
+            },
+            {
+              "line": 462,
+              "text": "        \"scheduler\": scheduler.state_dict(),"
+            },
+            {
+              "line": 463,
+              "text": "        \"best_accuracy\": best_accuracy,"
+            },
+            {
+              "line": 464,
+              "text": "        \"best_macro_f1\": best_macro_f1,"
+            },
+            {
+              "line": 465,
+              "text": "        \"epochs_no_improve\": epochs_no_improve,"
+            },
+            {
+              "line": 466,
+              "text": "        \"val_metrics\": val_metrics,"
+            },
+            {
+              "line": 467,
+              "text": "        \"seed\": args.seed,"
+            },
+            {
+              "line": 468,
+              "text": "        \"arguments\": vars(args),"
+            },
+            {
+              "line": 469,
+              "text": "        \"class_names\": list("
+            }
+          ],
+          "start_line": 448
+        },
+        {
+          "end_line": 711,
+          "lines": [
+            {
+              "line": 700,
+              "text": "        model,"
+            },
+            {
+              "line": 701,
+              "text": "        args,"
+            },
+            {
+              "line": 702,
+              "text": "    )"
+            },
+            {
+              "line": 703,
+              "text": ""
+            },
+            {
+              "line": 704,
+              "text": "    start_epoch = 1"
+            },
+            {
+              "line": 705,
+              "text": "    best_accuracy = -1.0"
+            },
+            {
+              "line": 706,
+              "text": "    best_macro_f1 = -1.0"
+            },
+            {
+              "line": 707,
+              "text": "    epochs_no_improve = 0"
+            },
+            {
+              "line": 708,
+              "text": "    history = []"
+            },
+            {
+              "line": 709,
+              "text": ""
+            },
+            {
+              "line": 710,
+              "text": "    if args.resume is not None:"
+            },
+            {
+              "line": 711,
+              "text": "        checkpoint = load_checkpoint("
+            }
+          ],
+          "start_line": 700
+        },
+        {
+          "end_line": 735,
+          "lines": [
+            {
+              "line": 717,
+              "text": "        )"
+            },
+            {
+              "line": 718,
+              "text": ""
+            },
+            {
+              "line": 719,
+              "text": "        start_epoch = ("
+            },
+            {
+              "line": 720,
+              "text": "            int(checkpoint[\"epoch\"]) + 1"
+            },
+            {
+              "line": 721,
+              "text": "        )"
+            },
+            {
+              "line": 722,
+              "text": "        best_accuracy = float("
+            },
+            {
+              "line": 723,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 724,
+              "text": "                \"best_accuracy\","
+            },
+            {
+              "line": 725,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 726,
+              "text": "            )"
+            },
+            {
+              "line": 727,
+              "text": "        )"
+            },
+            {
+              "line": 728,
+              "text": "        best_macro_f1 = float("
+            },
+            {
+              "line": 729,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 730,
+              "text": "                \"best_macro_f1\","
+            },
+            {
+              "line": 731,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 732,
+              "text": "            )"
+            },
+            {
+              "line": 733,
+              "text": "        )"
+            },
+            {
+              "line": 734,
+              "text": "        epochs_no_improve = int("
+            },
+            {
+              "line": 735,
+              "text": "            checkpoint.get("
+            }
+          ],
+          "start_line": 717
+        },
+        {
+          "end_line": 816,
+          "lines": [
+            {
+              "line": 785,
+              "text": "            criterion=criterion,"
+            },
+            {
+              "line": 786,
+              "text": "            device=device,"
+            },
+            {
+              "line": 787,
+              "text": "            max_batches=args.max_val_batches,"
+            },
+            {
+              "line": 788,
+              "text": "        )"
+            },
+            {
+              "line": 789,
+              "text": ""
+            },
+            {
+              "line": 790,
+              "text": "        scheduler.step()"
+            },
+            {
+              "line": 791,
+              "text": ""
+            },
+            {
+              "line": 792,
+              "text": "        accuracy_improved = ("
+            },
+            {
+              "line": 793,
+              "text": "            val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 794,
+              "text": "            > best_accuracy"
+            },
+            {
+              "line": 795,
+              "text": "        )"
+            },
+            {
+              "line": 796,
+              "text": ""
+            },
+            {
+              "line": 797,
+              "text": "        macro_f1_improved = ("
+            },
+            {
+              "line": 798,
+              "text": "            val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 799,
+              "text": "            > best_macro_f1"
+            },
+            {
+              "line": 800,
+              "text": "        )"
+            },
+            {
+              "line": 801,
+              "text": ""
+            },
+            {
+              "line": 802,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 803,
+              "text": "            best_accuracy = ("
+            },
+            {
+              "line": 804,
+              "text": "                val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 805,
+              "text": "            )"
+            },
+            {
+              "line": 806,
+              "text": "            epochs_no_improve = 0"
+            },
+            {
+              "line": 807,
+              "text": "        else:"
+            },
+            {
+              "line": 808,
+              "text": "            epochs_no_improve += 1"
+            },
+            {
+              "line": 809,
+              "text": ""
+            },
+            {
+              "line": 810,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 811,
+              "text": "            best_macro_f1 = ("
+            },
+            {
+              "line": 812,
+              "text": "                val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 813,
+              "text": "            )"
+            },
+            {
+              "line": 814,
+              "text": ""
+            },
+            {
+              "line": 815,
+              "text": "        epoch_record = {"
+            },
+            {
+              "line": 816,
+              "text": "            \"epoch\": epoch,"
+            }
+          ],
+          "start_line": 785
+        },
+        {
+          "end_line": 889,
+          "lines": [
+            {
+              "line": 875,
+              "text": "            \"test_duration_seconds\": ("
+            },
+            {
+              "line": 876,
+              "text": "                val_metrics["
+            },
+            {
+              "line": 877,
+              "text": "                    \"duration_seconds\""
+            },
+            {
+              "line": 878,
+              "text": "                ]"
+            },
+            {
+              "line": 879,
+              "text": "            ),"
+            },
+            {
+              "line": 880,
+              "text": "            \"best_accuracy\": ("
+            },
+            {
+              "line": 881,
+              "text": "                best_accuracy"
+            },
+            {
+              "line": 882,
+              "text": "            ),"
+            },
+            {
+              "line": 883,
+              "text": "            \"best_macro_f1\": ("
+            },
+            {
+              "line": 884,
+              "text": "                best_macro_f1"
+            },
+            {
+              "line": 885,
+              "text": "            ),"
+            },
+            {
+              "line": 886,
+              "text": "            \"epochs_no_improve\": ("
+            },
+            {
+              "line": 887,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 888,
+              "text": "            ),"
+            },
+            {
+              "line": 889,
+              "text": "        }"
+            }
+          ],
+          "start_line": 875
+        },
+        {
+          "end_line": 913,
+          "lines": [
+            {
+              "line": 902,
+              "text": "            epoch=epoch,"
+            },
+            {
+              "line": 903,
+              "text": "            model=model,"
+            },
+            {
+              "line": 904,
+              "text": "            optimizer=optimizer,"
+            },
+            {
+              "line": 905,
+              "text": "            scheduler=scheduler,"
+            },
+            {
+              "line": 906,
+              "text": "            args=args,"
+            },
+            {
+              "line": 907,
+              "text": "            best_accuracy=best_accuracy,"
+            },
+            {
+              "line": 908,
+              "text": "            best_macro_f1=best_macro_f1,"
+            },
+            {
+              "line": 909,
+              "text": "            epochs_no_improve=("
+            },
+            {
+              "line": 910,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 911,
+              "text": "            ),"
+            },
+            {
+              "line": 912,
+              "text": "            val_metrics=val_metrics,"
+            },
+            {
+              "line": 913,
+              "text": "        )"
+            }
+          ],
+          "start_line": 902
+        },
+        {
+          "end_line": 937,
+          "lines": [
+            {
+              "line": 920,
+              "text": ""
+            },
+            {
+              "line": 921,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 922,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 923,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 924,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 925,
+              "text": "                / \"best_accuracy.pth\","
+            },
+            {
+              "line": 926,
+              "text": "            )"
+            },
+            {
+              "line": 927,
+              "text": ""
+            },
+            {
+              "line": 928,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 929,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 930,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 931,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 932,
+              "text": "                / \"best_macro_f1.pth\","
+            },
+            {
+              "line": 933,
+              "text": "            )"
+            },
+            {
+              "line": 934,
+              "text": ""
+            },
+            {
+              "line": 935,
+              "text": "        print("
+            },
+            {
+              "line": 936,
+              "text": "            f\"Train loss: \""
+            },
+            {
+              "line": 937,
+              "text": "            f\"{train_metrics['loss']:.5f}\""
+            }
+          ],
+          "start_line": 920
+        },
+        {
+          "end_line": 1014,
+          "lines": [
+            {
+              "line": 960,
+              "text": "            f\"Validation ECE: \""
+            },
+            {
+              "line": 961,
+              "text": "            f\"{val_metrics['ece']:.5f}\""
+            },
+            {
+              "line": 962,
+              "text": "        )"
+            },
+            {
+              "line": 963,
+              "text": "        print("
+            },
+            {
+              "line": 964,
+              "text": "            f\"Best accuracy: \""
+            },
+            {
+              "line": 965,
+              "text": "            f\"{best_accuracy * 100:.3f}%\""
+            },
+            {
+              "line": 966,
+              "text": "        )"
+            },
+            {
+              "line": 967,
+              "text": "        print("
+            },
+            {
+              "line": 968,
+              "text": "            f\"Best Macro F1: \""
+            },
+            {
+              "line": 969,
+              "text": "            f\"{best_macro_f1 * 100:.3f}%\""
+            },
+            {
+              "line": 970,
+              "text": "        )"
+            },
+            {
+              "line": 971,
+              "text": "        print("
+            },
+            {
+              "line": 972,
+              "text": "            f\"No accuracy improvement: \""
+            },
+            {
+              "line": 973,
+              "text": "            f\"{epochs_no_improve}/\""
+            },
+            {
+              "line": 974,
+              "text": "            f\"{args.patience}\""
+            },
+            {
+              "line": 975,
+              "text": "        )"
+            },
+            {
+              "line": 976,
+              "text": ""
+            },
+            {
+              "line": 977,
+              "text": "        if ("
+            },
+            {
+              "line": 978,
+              "text": "            epochs_no_improve"
+            },
+            {
+              "line": 979,
+              "text": "            >= args.patience"
+            },
+            {
+              "line": 980,
+              "text": "        ):"
+            },
+            {
+              "line": 981,
+              "text": "            print("
+            },
+            {
+              "line": 982,
+              "text": "                \"Early stopping activated.\""
+            },
+            {
+              "line": 983,
+              "text": "            )"
+            },
+            {
+              "line": 984,
+              "text": "            break"
+            },
+            {
+              "line": 985,
+              "text": ""
+            },
+            {
+              "line": 986,
+              "text": "    best_accuracy_path = ("
+            },
+            {
+              "line": 987,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 988,
+              "text": "        / \"best_accuracy.pth\""
+            },
+            {
+              "line": 989,
+              "text": "    )"
+            },
+            {
+              "line": 990,
+              "text": "    best_macro_f1_path = ("
+            },
+            {
+              "line": 991,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 992,
+              "text": "        / \"best_macro_f1.pth\""
+            },
+            {
+              "line": 993,
+              "text": "    )"
+            },
+            {
+              "line": 994,
+              "text": ""
+            },
+            {
+              "line": 995,
+              "text": "    print(\"\\nRunning final full evaluations...\")"
+            },
+            {
+              "line": 996,
+              "text": ""
+            },
+            {
+              "line": 997,
+              "text": "    if best_accuracy_path.is_file():"
+            },
+            {
+              "line": 998,
+              "text": "        accuracy_metrics = ("
+            },
+            {
+              "line": 999,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1000,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1001,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1002,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1003,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1004,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1005,
+              "text": "                    best_accuracy_path"
+            },
+            {
+              "line": 1006,
+              "text": "                ),"
+            },
+            {
+              "line": 1007,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1008,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1009,
+              "text": "                    / \"best_accuracy\""
+            },
+            {
+              "line": 1010,
+              "text": "                ),"
+            },
+            {
+              "line": 1011,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1012,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1013,
+              "text": "                ),"
+            },
+            {
+              "line": 1014,
+              "text": "            )"
+            }
+          ],
+          "start_line": 960
+        },
+        {
+          "end_line": 1039,
+          "lines": [
+            {
+              "line": 1017,
+              "text": "        print("
+            },
+            {
+              "line": 1018,
+              "text": "            \"Best-accuracy checkpoint:\","
+            },
+            {
+              "line": 1019,
+              "text": "            f\"{accuracy_metrics['accuracy'] * 100:.3f}%\","
+            },
+            {
+              "line": 1020,
+              "text": "        )"
+            },
+            {
+              "line": 1021,
+              "text": ""
+            },
+            {
+              "line": 1022,
+              "text": "    if best_macro_f1_path.is_file():"
+            },
+            {
+              "line": 1023,
+              "text": "        macro_metrics = ("
+            },
+            {
+              "line": 1024,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1025,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1026,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1027,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1028,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1029,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1030,
+              "text": "                    best_macro_f1_path"
+            },
+            {
+              "line": 1031,
+              "text": "                ),"
+            },
+            {
+              "line": 1032,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1033,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1034,
+              "text": "                    / \"best_macro_f1\""
+            },
+            {
+              "line": 1035,
+              "text": "                ),"
+            },
+            {
+              "line": 1036,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1037,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1038,
+              "text": "                ),"
+            },
+            {
+              "line": 1039,
+              "text": "            )"
+            }
+          ],
+          "start_line": 1017
+        }
+      ],
+      "key": "expw",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py",
+      "sha256": "e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38"
+    },
+    "fer2013": {
+      "arguments": [
+        {
+          "keywords": {
+            "default": "results/posterv2_fer2013_seed42",
+            "type": "str"
+          },
+          "line": 47,
+          "options": [
+            "--output-dir"
+          ],
+          "source": "parser.add_argument(\n        \"--output-dir\",\n        type=str,\n        default=\"results/posterv2_fer2013_seed42\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 53,
+          "options": [
+            "--epochs"
+          ],
+          "source": "parser.add_argument(\"--epochs\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 54,
+          "options": [
+            "--patience"
+          ],
+          "source": "parser.add_argument(\"--patience\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 144,
+            "type": "int"
+          },
+          "line": 55,
+          "options": [
+            "--batch-size"
+          ],
+          "source": "parser.add_argument(\"--batch-size\", type=int, default=144)"
+        },
+        {
+          "keywords": {
+            "default": 4,
+            "type": "int"
+          },
+          "line": 56,
+          "options": [
+            "--workers"
+          ],
+          "source": "parser.add_argument(\"--workers\", type=int, default=4)"
+        },
+        {
+          "keywords": {
+            "default": 3.5e-05,
+            "type": "float"
+          },
+          "line": 58,
+          "options": [
+            "--lr"
+          ],
+          "source": "parser.add_argument(\"--lr\", type=float, default=3.5e-5)"
+        },
+        {
+          "keywords": {
+            "default": 0.98,
+            "type": "float"
+          },
+          "line": 60,
+          "options": [
+            "--scheduler-gamma"
+          ],
+          "source": "parser.add_argument(\"--scheduler-gamma\", type=float, default=0.98)"
+        },
+        {
+          "keywords": {
+            "default": 42,
+            "type": "int"
+          },
+          "line": 62,
+          "options": [
+            "--seed"
+          ],
+          "source": "parser.add_argument(\"--seed\", type=int, default=42)"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Resume full training checkpoint.",
+            "type": "str"
+          },
+          "line": 65,
+          "options": [
+            "--resume"
+          ],
+          "source": "parser.add_argument(\n        \"--resume\",\n        type=str,\n        default=None,\n        help=\"Resume full training checkpoint.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Evaluate a checkpoint without training.",
+            "type": "str"
+          },
+          "line": 71,
+          "options": [
+            "--evaluate"
+          ],
+          "source": "parser.add_argument(\n        \"--evaluate\",\n        type=str,\n        default=None,\n        help=\"Evaluate a checkpoint without training.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit training batches.",
+            "type": "int"
+          },
+          "line": 78,
+          "options": [
+            "--max-train-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-train-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit training batches.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit test batches.",
+            "type": "int"
+          },
+          "line": 84,
+          "options": [
+            "--max-val-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-val-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit test batches.\",\n    )"
+        }
+      ],
+      "calls": [
+        {
+          "line": 189,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        train_dataset,\n        batch_size=args.batch_size,\n        shuffle=True,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 197,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        val_dataset,\n        batch_size=args.batch_size,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 214,
+          "name": "pyramid_trans_expr2",
+          "source": "pyramid_trans_expr2(\n        img_size=224,\n        num_classes=7,\n    )"
+        },
+        {
+          "line": 225,
+          "name": "SAM",
+          "source": "SAM(\n        model.parameters(),\n        torch.optim.Adam,\n        lr=args.lr,\n        rho=0.05,\n        adaptive=False,\n    )"
+        },
+        {
+          "line": 233,
+          "name": "ExponentialLR",
+          "source": "torch.optim.lr_scheduler.ExponentialLR(\n        optimizer.base_optimizer,\n        gamma=args.scheduler_gamma,\n    )"
+        },
+        {
+          "line": 283,
+          "name": "first_step",
+          "source": "optimizer.first_step(zero_grad=True)"
+        },
+        {
+          "line": 292,
+          "name": "second_step",
+          "source": "optimizer.second_step(zero_grad=True)"
+        },
+        {
+          "line": 443,
+          "name": "save",
+          "source": "torch.save(state, temporary_path)"
+        },
+        {
+          "line": 482,
+          "name": "load",
+          "source": "torch.load(\n        checkpoint_path,\n        map_location=device,\n    )"
+        },
+        {
+          "line": 487,
+          "name": "load_state_dict",
+          "source": "model.load_state_dict(\n        checkpoint[\"state_dict\"]\n    )"
+        },
+        {
+          "line": 495,
+          "name": "load_state_dict",
+          "source": "optimizer.load_state_dict(\n            checkpoint[\"optimizer\"]\n        )"
+        },
+        {
+          "line": 503,
+          "name": "load_state_dict",
+          "source": "scheduler.load_state_dict(\n            checkpoint[\"scheduler\"]\n        )"
+        },
+        {
+          "line": 657,
+          "name": "CrossEntropyLoss",
+          "source": "nn.CrossEntropyLoss()"
+        },
+        {
+          "line": 790,
+          "name": "step",
+          "source": "scheduler.step()"
+        }
+      ],
+      "early_stopping_contexts": [
+        {
+          "end_line": 59,
+          "lines": [
+            {
+              "line": 49,
+              "text": "        type=str,"
+            },
+            {
+              "line": 50,
+              "text": "        default=\"results/posterv2_fer2013_seed42\","
+            },
+            {
+              "line": 51,
+              "text": "    )"
+            },
+            {
+              "line": 52,
+              "text": ""
+            },
+            {
+              "line": 53,
+              "text": "    parser.add_argument(\"--epochs\", type=int, default=200)"
+            },
+            {
+              "line": 54,
+              "text": "    parser.add_argument(\"--patience\", type=int, default=200)"
+            },
+            {
+              "line": 55,
+              "text": "    parser.add_argument(\"--batch-size\", type=int, default=144)"
+            },
+            {
+              "line": 56,
+              "text": "    parser.add_argument(\"--workers\", type=int, default=4)"
+            },
+            {
+              "line": 57,
+              "text": ""
+            },
+            {
+              "line": 58,
+              "text": "    parser.add_argument(\"--lr\", type=float, default=3.5e-5)"
+            },
+            {
+              "line": 59,
+              "text": "    parser.add_argument(\"--weight-decay\", type=float, default=0.0)"
+            }
+          ],
+          "start_line": 49
+        },
+        {
+          "end_line": 469,
+          "lines": [
+            {
+              "line": 448,
+              "text": "    epoch,"
+            },
+            {
+              "line": 449,
+              "text": "    model,"
+            },
+            {
+              "line": 450,
+              "text": "    optimizer,"
+            },
+            {
+              "line": 451,
+              "text": "    scheduler,"
+            },
+            {
+              "line": 452,
+              "text": "    args,"
+            },
+            {
+              "line": 453,
+              "text": "    best_accuracy,"
+            },
+            {
+              "line": 454,
+              "text": "    best_macro_f1,"
+            },
+            {
+              "line": 455,
+              "text": "    epochs_no_improve,"
+            },
+            {
+              "line": 456,
+              "text": "    val_metrics,"
+            },
+            {
+              "line": 457,
+              "text": "):"
+            },
+            {
+              "line": 458,
+              "text": "    return {"
+            },
+            {
+              "line": 459,
+              "text": "        \"epoch\": epoch,"
+            },
+            {
+              "line": 460,
+              "text": "        \"state_dict\": model.state_dict(),"
+            },
+            {
+              "line": 461,
+              "text": "        \"optimizer\": optimizer.state_dict(),"
+            },
+            {
+              "line": 462,
+              "text": "        \"scheduler\": scheduler.state_dict(),"
+            },
+            {
+              "line": 463,
+              "text": "        \"best_accuracy\": best_accuracy,"
+            },
+            {
+              "line": 464,
+              "text": "        \"best_macro_f1\": best_macro_f1,"
+            },
+            {
+              "line": 465,
+              "text": "        \"epochs_no_improve\": epochs_no_improve,"
+            },
+            {
+              "line": 466,
+              "text": "        \"val_metrics\": val_metrics,"
+            },
+            {
+              "line": 467,
+              "text": "        \"seed\": args.seed,"
+            },
+            {
+              "line": 468,
+              "text": "        \"arguments\": vars(args),"
+            },
+            {
+              "line": 469,
+              "text": "        \"class_names\": list("
+            }
+          ],
+          "start_line": 448
+        },
+        {
+          "end_line": 711,
+          "lines": [
+            {
+              "line": 700,
+              "text": "        model,"
+            },
+            {
+              "line": 701,
+              "text": "        args,"
+            },
+            {
+              "line": 702,
+              "text": "    )"
+            },
+            {
+              "line": 703,
+              "text": ""
+            },
+            {
+              "line": 704,
+              "text": "    start_epoch = 1"
+            },
+            {
+              "line": 705,
+              "text": "    best_accuracy = -1.0"
+            },
+            {
+              "line": 706,
+              "text": "    best_macro_f1 = -1.0"
+            },
+            {
+              "line": 707,
+              "text": "    epochs_no_improve = 0"
+            },
+            {
+              "line": 708,
+              "text": "    history = []"
+            },
+            {
+              "line": 709,
+              "text": ""
+            },
+            {
+              "line": 710,
+              "text": "    if args.resume is not None:"
+            },
+            {
+              "line": 711,
+              "text": "        checkpoint = load_checkpoint("
+            }
+          ],
+          "start_line": 700
+        },
+        {
+          "end_line": 735,
+          "lines": [
+            {
+              "line": 717,
+              "text": "        )"
+            },
+            {
+              "line": 718,
+              "text": ""
+            },
+            {
+              "line": 719,
+              "text": "        start_epoch = ("
+            },
+            {
+              "line": 720,
+              "text": "            int(checkpoint[\"epoch\"]) + 1"
+            },
+            {
+              "line": 721,
+              "text": "        )"
+            },
+            {
+              "line": 722,
+              "text": "        best_accuracy = float("
+            },
+            {
+              "line": 723,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 724,
+              "text": "                \"best_accuracy\","
+            },
+            {
+              "line": 725,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 726,
+              "text": "            )"
+            },
+            {
+              "line": 727,
+              "text": "        )"
+            },
+            {
+              "line": 728,
+              "text": "        best_macro_f1 = float("
+            },
+            {
+              "line": 729,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 730,
+              "text": "                \"best_macro_f1\","
+            },
+            {
+              "line": 731,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 732,
+              "text": "            )"
+            },
+            {
+              "line": 733,
+              "text": "        )"
+            },
+            {
+              "line": 734,
+              "text": "        epochs_no_improve = int("
+            },
+            {
+              "line": 735,
+              "text": "            checkpoint.get("
+            }
+          ],
+          "start_line": 717
+        },
+        {
+          "end_line": 816,
+          "lines": [
+            {
+              "line": 785,
+              "text": "            criterion=criterion,"
+            },
+            {
+              "line": 786,
+              "text": "            device=device,"
+            },
+            {
+              "line": 787,
+              "text": "            max_batches=args.max_val_batches,"
+            },
+            {
+              "line": 788,
+              "text": "        )"
+            },
+            {
+              "line": 789,
+              "text": ""
+            },
+            {
+              "line": 790,
+              "text": "        scheduler.step()"
+            },
+            {
+              "line": 791,
+              "text": ""
+            },
+            {
+              "line": 792,
+              "text": "        accuracy_improved = ("
+            },
+            {
+              "line": 793,
+              "text": "            val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 794,
+              "text": "            > best_accuracy"
+            },
+            {
+              "line": 795,
+              "text": "        )"
+            },
+            {
+              "line": 796,
+              "text": ""
+            },
+            {
+              "line": 797,
+              "text": "        macro_f1_improved = ("
+            },
+            {
+              "line": 798,
+              "text": "            val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 799,
+              "text": "            > best_macro_f1"
+            },
+            {
+              "line": 800,
+              "text": "        )"
+            },
+            {
+              "line": 801,
+              "text": ""
+            },
+            {
+              "line": 802,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 803,
+              "text": "            best_accuracy = ("
+            },
+            {
+              "line": 804,
+              "text": "                val_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 805,
+              "text": "            )"
+            },
+            {
+              "line": 806,
+              "text": "            epochs_no_improve = 0"
+            },
+            {
+              "line": 807,
+              "text": "        else:"
+            },
+            {
+              "line": 808,
+              "text": "            epochs_no_improve += 1"
+            },
+            {
+              "line": 809,
+              "text": ""
+            },
+            {
+              "line": 810,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 811,
+              "text": "            best_macro_f1 = ("
+            },
+            {
+              "line": 812,
+              "text": "                val_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 813,
+              "text": "            )"
+            },
+            {
+              "line": 814,
+              "text": ""
+            },
+            {
+              "line": 815,
+              "text": "        epoch_record = {"
+            },
+            {
+              "line": 816,
+              "text": "            \"epoch\": epoch,"
+            }
+          ],
+          "start_line": 785
+        },
+        {
+          "end_line": 889,
+          "lines": [
+            {
+              "line": 875,
+              "text": "            \"test_duration_seconds\": ("
+            },
+            {
+              "line": 876,
+              "text": "                val_metrics["
+            },
+            {
+              "line": 877,
+              "text": "                    \"duration_seconds\""
+            },
+            {
+              "line": 878,
+              "text": "                ]"
+            },
+            {
+              "line": 879,
+              "text": "            ),"
+            },
+            {
+              "line": 880,
+              "text": "            \"best_accuracy\": ("
+            },
+            {
+              "line": 881,
+              "text": "                best_accuracy"
+            },
+            {
+              "line": 882,
+              "text": "            ),"
+            },
+            {
+              "line": 883,
+              "text": "            \"best_macro_f1\": ("
+            },
+            {
+              "line": 884,
+              "text": "                best_macro_f1"
+            },
+            {
+              "line": 885,
+              "text": "            ),"
+            },
+            {
+              "line": 886,
+              "text": "            \"epochs_no_improve\": ("
+            },
+            {
+              "line": 887,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 888,
+              "text": "            ),"
+            },
+            {
+              "line": 889,
+              "text": "        }"
+            }
+          ],
+          "start_line": 875
+        },
+        {
+          "end_line": 913,
+          "lines": [
+            {
+              "line": 902,
+              "text": "            epoch=epoch,"
+            },
+            {
+              "line": 903,
+              "text": "            model=model,"
+            },
+            {
+              "line": 904,
+              "text": "            optimizer=optimizer,"
+            },
+            {
+              "line": 905,
+              "text": "            scheduler=scheduler,"
+            },
+            {
+              "line": 906,
+              "text": "            args=args,"
+            },
+            {
+              "line": 907,
+              "text": "            best_accuracy=best_accuracy,"
+            },
+            {
+              "line": 908,
+              "text": "            best_macro_f1=best_macro_f1,"
+            },
+            {
+              "line": 909,
+              "text": "            epochs_no_improve=("
+            },
+            {
+              "line": 910,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 911,
+              "text": "            ),"
+            },
+            {
+              "line": 912,
+              "text": "            val_metrics=val_metrics,"
+            },
+            {
+              "line": 913,
+              "text": "        )"
+            }
+          ],
+          "start_line": 902
+        },
+        {
+          "end_line": 937,
+          "lines": [
+            {
+              "line": 920,
+              "text": ""
+            },
+            {
+              "line": 921,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 922,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 923,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 924,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 925,
+              "text": "                / \"best_accuracy.pth\","
+            },
+            {
+              "line": 926,
+              "text": "            )"
+            },
+            {
+              "line": 927,
+              "text": ""
+            },
+            {
+              "line": 928,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 929,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 930,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 931,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 932,
+              "text": "                / \"best_macro_f1.pth\","
+            },
+            {
+              "line": 933,
+              "text": "            )"
+            },
+            {
+              "line": 934,
+              "text": ""
+            },
+            {
+              "line": 935,
+              "text": "        print("
+            },
+            {
+              "line": 936,
+              "text": "            f\"Train loss: \""
+            },
+            {
+              "line": 937,
+              "text": "            f\"{train_metrics['loss']:.5f}\""
+            }
+          ],
+          "start_line": 920
+        },
+        {
+          "end_line": 1014,
+          "lines": [
+            {
+              "line": 960,
+              "text": "            f\"Validation ECE: \""
+            },
+            {
+              "line": 961,
+              "text": "            f\"{val_metrics['ece']:.5f}\""
+            },
+            {
+              "line": 962,
+              "text": "        )"
+            },
+            {
+              "line": 963,
+              "text": "        print("
+            },
+            {
+              "line": 964,
+              "text": "            f\"Best accuracy: \""
+            },
+            {
+              "line": 965,
+              "text": "            f\"{best_accuracy * 100:.3f}%\""
+            },
+            {
+              "line": 966,
+              "text": "        )"
+            },
+            {
+              "line": 967,
+              "text": "        print("
+            },
+            {
+              "line": 968,
+              "text": "            f\"Best Macro F1: \""
+            },
+            {
+              "line": 969,
+              "text": "            f\"{best_macro_f1 * 100:.3f}%\""
+            },
+            {
+              "line": 970,
+              "text": "        )"
+            },
+            {
+              "line": 971,
+              "text": "        print("
+            },
+            {
+              "line": 972,
+              "text": "            f\"No accuracy improvement: \""
+            },
+            {
+              "line": 973,
+              "text": "            f\"{epochs_no_improve}/\""
+            },
+            {
+              "line": 974,
+              "text": "            f\"{args.patience}\""
+            },
+            {
+              "line": 975,
+              "text": "        )"
+            },
+            {
+              "line": 976,
+              "text": ""
+            },
+            {
+              "line": 977,
+              "text": "        if ("
+            },
+            {
+              "line": 978,
+              "text": "            epochs_no_improve"
+            },
+            {
+              "line": 979,
+              "text": "            >= args.patience"
+            },
+            {
+              "line": 980,
+              "text": "        ):"
+            },
+            {
+              "line": 981,
+              "text": "            print("
+            },
+            {
+              "line": 982,
+              "text": "                \"Early stopping activated.\""
+            },
+            {
+              "line": 983,
+              "text": "            )"
+            },
+            {
+              "line": 984,
+              "text": "            break"
+            },
+            {
+              "line": 985,
+              "text": ""
+            },
+            {
+              "line": 986,
+              "text": "    best_accuracy_path = ("
+            },
+            {
+              "line": 987,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 988,
+              "text": "        / \"best_accuracy.pth\""
+            },
+            {
+              "line": 989,
+              "text": "    )"
+            },
+            {
+              "line": 990,
+              "text": "    best_macro_f1_path = ("
+            },
+            {
+              "line": 991,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 992,
+              "text": "        / \"best_macro_f1.pth\""
+            },
+            {
+              "line": 993,
+              "text": "    )"
+            },
+            {
+              "line": 994,
+              "text": ""
+            },
+            {
+              "line": 995,
+              "text": "    print(\"\\nRunning final full evaluations...\")"
+            },
+            {
+              "line": 996,
+              "text": ""
+            },
+            {
+              "line": 997,
+              "text": "    if best_accuracy_path.is_file():"
+            },
+            {
+              "line": 998,
+              "text": "        accuracy_metrics = ("
+            },
+            {
+              "line": 999,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1000,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1001,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1002,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1003,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1004,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1005,
+              "text": "                    best_accuracy_path"
+            },
+            {
+              "line": 1006,
+              "text": "                ),"
+            },
+            {
+              "line": 1007,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1008,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1009,
+              "text": "                    / \"best_accuracy\""
+            },
+            {
+              "line": 1010,
+              "text": "                ),"
+            },
+            {
+              "line": 1011,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1012,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1013,
+              "text": "                ),"
+            },
+            {
+              "line": 1014,
+              "text": "            )"
+            }
+          ],
+          "start_line": 960
+        },
+        {
+          "end_line": 1039,
+          "lines": [
+            {
+              "line": 1017,
+              "text": "        print("
+            },
+            {
+              "line": 1018,
+              "text": "            \"Best-accuracy checkpoint:\","
+            },
+            {
+              "line": 1019,
+              "text": "            f\"{accuracy_metrics['accuracy'] * 100:.3f}%\","
+            },
+            {
+              "line": 1020,
+              "text": "        )"
+            },
+            {
+              "line": 1021,
+              "text": ""
+            },
+            {
+              "line": 1022,
+              "text": "    if best_macro_f1_path.is_file():"
+            },
+            {
+              "line": 1023,
+              "text": "        macro_metrics = ("
+            },
+            {
+              "line": 1024,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1025,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1026,
+              "text": "                loader=val_loader,"
+            },
+            {
+              "line": 1027,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1028,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1029,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1030,
+              "text": "                    best_macro_f1_path"
+            },
+            {
+              "line": 1031,
+              "text": "                ),"
+            },
+            {
+              "line": 1032,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1033,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1034,
+              "text": "                    / \"best_macro_f1\""
+            },
+            {
+              "line": 1035,
+              "text": "                ),"
+            },
+            {
+              "line": 1036,
+              "text": "                max_val_batches=("
+            },
+            {
+              "line": 1037,
+              "text": "                    args.max_val_batches"
+            },
+            {
+              "line": 1038,
+              "text": "                ),"
+            },
+            {
+              "line": 1039,
+              "text": "            )"
+            }
+          ],
+          "start_line": 1017
+        }
+      ],
+      "key": "fer2013",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py",
+      "sha256": "f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7"
+    },
+    "rafdb": {
+      "arguments": [
+        {
+          "keywords": {
+            "default": "results/posterv2_rafdb_seed42",
+            "type": "str"
+          },
+          "line": 47,
+          "options": [
+            "--output-dir"
+          ],
+          "source": "parser.add_argument(\n        \"--output-dir\",\n        type=str,\n        default=\"results/posterv2_rafdb_seed42\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 53,
+          "options": [
+            "--epochs"
+          ],
+          "source": "parser.add_argument(\"--epochs\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 200,
+            "type": "int"
+          },
+          "line": 54,
+          "options": [
+            "--patience"
+          ],
+          "source": "parser.add_argument(\"--patience\", type=int, default=200)"
+        },
+        {
+          "keywords": {
+            "default": 144,
+            "type": "int"
+          },
+          "line": 55,
+          "options": [
+            "--batch-size"
+          ],
+          "source": "parser.add_argument(\"--batch-size\", type=int, default=144)"
+        },
+        {
+          "keywords": {
+            "default": 4,
+            "type": "int"
+          },
+          "line": 56,
+          "options": [
+            "--workers"
+          ],
+          "source": "parser.add_argument(\"--workers\", type=int, default=4)"
+        },
+        {
+          "keywords": {
+            "default": 3.5e-05,
+            "type": "float"
+          },
+          "line": 58,
+          "options": [
+            "--lr"
+          ],
+          "source": "parser.add_argument(\"--lr\", type=float, default=3.5e-5)"
+        },
+        {
+          "keywords": {
+            "default": 0.98,
+            "type": "float"
+          },
+          "line": 60,
+          "options": [
+            "--scheduler-gamma"
+          ],
+          "source": "parser.add_argument(\"--scheduler-gamma\", type=float, default=0.98)"
+        },
+        {
+          "keywords": {
+            "default": 42,
+            "type": "int"
+          },
+          "line": 62,
+          "options": [
+            "--seed"
+          ],
+          "source": "parser.add_argument(\"--seed\", type=int, default=42)"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Resume full training checkpoint.",
+            "type": "str"
+          },
+          "line": 65,
+          "options": [
+            "--resume"
+          ],
+          "source": "parser.add_argument(\n        \"--resume\",\n        type=str,\n        default=None,\n        help=\"Resume full training checkpoint.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Evaluate a checkpoint without training.",
+            "type": "str"
+          },
+          "line": 71,
+          "options": [
+            "--evaluate"
+          ],
+          "source": "parser.add_argument(\n        \"--evaluate\",\n        type=str,\n        default=None,\n        help=\"Evaluate a checkpoint without training.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit training batches.",
+            "type": "int"
+          },
+          "line": 78,
+          "options": [
+            "--max-train-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-train-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit training batches.\",\n    )"
+        },
+        {
+          "keywords": {
+            "default": null,
+            "help": "Debugging only. Limit test batches.",
+            "type": "int"
+          },
+          "line": 84,
+          "options": [
+            "--max-test-batches"
+          ],
+          "source": "parser.add_argument(\n        \"--max-test-batches\",\n        type=int,\n        default=None,\n        help=\"Debugging only. Limit test batches.\",\n    )"
+        }
+      ],
+      "calls": [
+        {
+          "line": 185,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        train_dataset,\n        batch_size=args.batch_size,\n        shuffle=True,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 193,
+          "name": "DataLoader",
+          "source": "DataLoader(\n        test_dataset,\n        batch_size=args.batch_size,\n        shuffle=False,\n        drop_last=False,\n        **common_loader_args,\n    )"
+        },
+        {
+          "line": 210,
+          "name": "pyramid_trans_expr2",
+          "source": "pyramid_trans_expr2(\n        img_size=224,\n        num_classes=7,\n    )"
+        },
+        {
+          "line": 221,
+          "name": "SAM",
+          "source": "SAM(\n        model.parameters(),\n        torch.optim.Adam,\n        lr=args.lr,\n        rho=0.05,\n        adaptive=False,\n    )"
+        },
+        {
+          "line": 229,
+          "name": "ExponentialLR",
+          "source": "torch.optim.lr_scheduler.ExponentialLR(\n        optimizer.base_optimizer,\n        gamma=args.scheduler_gamma,\n    )"
+        },
+        {
+          "line": 279,
+          "name": "first_step",
+          "source": "optimizer.first_step(zero_grad=True)"
+        },
+        {
+          "line": 288,
+          "name": "second_step",
+          "source": "optimizer.second_step(zero_grad=True)"
+        },
+        {
+          "line": 439,
+          "name": "save",
+          "source": "torch.save(state, temporary_path)"
+        },
+        {
+          "line": 478,
+          "name": "load",
+          "source": "torch.load(\n        checkpoint_path,\n        map_location=device,\n    )"
+        },
+        {
+          "line": 483,
+          "name": "load_state_dict",
+          "source": "model.load_state_dict(\n        checkpoint[\"state_dict\"]\n    )"
+        },
+        {
+          "line": 491,
+          "name": "load_state_dict",
+          "source": "optimizer.load_state_dict(\n            checkpoint[\"optimizer\"]\n        )"
+        },
+        {
+          "line": 499,
+          "name": "load_state_dict",
+          "source": "scheduler.load_state_dict(\n            checkpoint[\"scheduler\"]\n        )"
+        },
+        {
+          "line": 653,
+          "name": "CrossEntropyLoss",
+          "source": "nn.CrossEntropyLoss()"
+        },
+        {
+          "line": 786,
+          "name": "step",
+          "source": "scheduler.step()"
+        }
+      ],
+      "early_stopping_contexts": [
+        {
+          "end_line": 59,
+          "lines": [
+            {
+              "line": 49,
+              "text": "        type=str,"
+            },
+            {
+              "line": 50,
+              "text": "        default=\"results/posterv2_rafdb_seed42\","
+            },
+            {
+              "line": 51,
+              "text": "    )"
+            },
+            {
+              "line": 52,
+              "text": ""
+            },
+            {
+              "line": 53,
+              "text": "    parser.add_argument(\"--epochs\", type=int, default=200)"
+            },
+            {
+              "line": 54,
+              "text": "    parser.add_argument(\"--patience\", type=int, default=200)"
+            },
+            {
+              "line": 55,
+              "text": "    parser.add_argument(\"--batch-size\", type=int, default=144)"
+            },
+            {
+              "line": 56,
+              "text": "    parser.add_argument(\"--workers\", type=int, default=4)"
+            },
+            {
+              "line": 57,
+              "text": ""
+            },
+            {
+              "line": 58,
+              "text": "    parser.add_argument(\"--lr\", type=float, default=3.5e-5)"
+            },
+            {
+              "line": 59,
+              "text": "    parser.add_argument(\"--weight-decay\", type=float, default=0.0)"
+            }
+          ],
+          "start_line": 49
+        },
+        {
+          "end_line": 465,
+          "lines": [
+            {
+              "line": 444,
+              "text": "    epoch,"
+            },
+            {
+              "line": 445,
+              "text": "    model,"
+            },
+            {
+              "line": 446,
+              "text": "    optimizer,"
+            },
+            {
+              "line": 447,
+              "text": "    scheduler,"
+            },
+            {
+              "line": 448,
+              "text": "    args,"
+            },
+            {
+              "line": 449,
+              "text": "    best_accuracy,"
+            },
+            {
+              "line": 450,
+              "text": "    best_macro_f1,"
+            },
+            {
+              "line": 451,
+              "text": "    epochs_no_improve,"
+            },
+            {
+              "line": 452,
+              "text": "    test_metrics,"
+            },
+            {
+              "line": 453,
+              "text": "):"
+            },
+            {
+              "line": 454,
+              "text": "    return {"
+            },
+            {
+              "line": 455,
+              "text": "        \"epoch\": epoch,"
+            },
+            {
+              "line": 456,
+              "text": "        \"state_dict\": model.state_dict(),"
+            },
+            {
+              "line": 457,
+              "text": "        \"optimizer\": optimizer.state_dict(),"
+            },
+            {
+              "line": 458,
+              "text": "        \"scheduler\": scheduler.state_dict(),"
+            },
+            {
+              "line": 459,
+              "text": "        \"best_accuracy\": best_accuracy,"
+            },
+            {
+              "line": 460,
+              "text": "        \"best_macro_f1\": best_macro_f1,"
+            },
+            {
+              "line": 461,
+              "text": "        \"epochs_no_improve\": epochs_no_improve,"
+            },
+            {
+              "line": 462,
+              "text": "        \"test_metrics\": test_metrics,"
+            },
+            {
+              "line": 463,
+              "text": "        \"seed\": args.seed,"
+            },
+            {
+              "line": 464,
+              "text": "        \"arguments\": vars(args),"
+            },
+            {
+              "line": 465,
+              "text": "        \"class_names\": list("
+            }
+          ],
+          "start_line": 444
+        },
+        {
+          "end_line": 707,
+          "lines": [
+            {
+              "line": 696,
+              "text": "        model,"
+            },
+            {
+              "line": 697,
+              "text": "        args,"
+            },
+            {
+              "line": 698,
+              "text": "    )"
+            },
+            {
+              "line": 699,
+              "text": ""
+            },
+            {
+              "line": 700,
+              "text": "    start_epoch = 1"
+            },
+            {
+              "line": 701,
+              "text": "    best_accuracy = -1.0"
+            },
+            {
+              "line": 702,
+              "text": "    best_macro_f1 = -1.0"
+            },
+            {
+              "line": 703,
+              "text": "    epochs_no_improve = 0"
+            },
+            {
+              "line": 704,
+              "text": "    history = []"
+            },
+            {
+              "line": 705,
+              "text": ""
+            },
+            {
+              "line": 706,
+              "text": "    if args.resume is not None:"
+            },
+            {
+              "line": 707,
+              "text": "        checkpoint = load_checkpoint("
+            }
+          ],
+          "start_line": 696
+        },
+        {
+          "end_line": 731,
+          "lines": [
+            {
+              "line": 713,
+              "text": "        )"
+            },
+            {
+              "line": 714,
+              "text": ""
+            },
+            {
+              "line": 715,
+              "text": "        start_epoch = ("
+            },
+            {
+              "line": 716,
+              "text": "            int(checkpoint[\"epoch\"]) + 1"
+            },
+            {
+              "line": 717,
+              "text": "        )"
+            },
+            {
+              "line": 718,
+              "text": "        best_accuracy = float("
+            },
+            {
+              "line": 719,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 720,
+              "text": "                \"best_accuracy\","
+            },
+            {
+              "line": 721,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 722,
+              "text": "            )"
+            },
+            {
+              "line": 723,
+              "text": "        )"
+            },
+            {
+              "line": 724,
+              "text": "        best_macro_f1 = float("
+            },
+            {
+              "line": 725,
+              "text": "            checkpoint.get("
+            },
+            {
+              "line": 726,
+              "text": "                \"best_macro_f1\","
+            },
+            {
+              "line": 727,
+              "text": "                -1.0,"
+            },
+            {
+              "line": 728,
+              "text": "            )"
+            },
+            {
+              "line": 729,
+              "text": "        )"
+            },
+            {
+              "line": 730,
+              "text": "        epochs_no_improve = int("
+            },
+            {
+              "line": 731,
+              "text": "            checkpoint.get("
+            }
+          ],
+          "start_line": 713
+        },
+        {
+          "end_line": 812,
+          "lines": [
+            {
+              "line": 781,
+              "text": "            criterion=criterion,"
+            },
+            {
+              "line": 782,
+              "text": "            device=device,"
+            },
+            {
+              "line": 783,
+              "text": "            max_batches=args.max_test_batches,"
+            },
+            {
+              "line": 784,
+              "text": "        )"
+            },
+            {
+              "line": 785,
+              "text": ""
+            },
+            {
+              "line": 786,
+              "text": "        scheduler.step()"
+            },
+            {
+              "line": 787,
+              "text": ""
+            },
+            {
+              "line": 788,
+              "text": "        accuracy_improved = ("
+            },
+            {
+              "line": 789,
+              "text": "            test_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 790,
+              "text": "            > best_accuracy"
+            },
+            {
+              "line": 791,
+              "text": "        )"
+            },
+            {
+              "line": 792,
+              "text": ""
+            },
+            {
+              "line": 793,
+              "text": "        macro_f1_improved = ("
+            },
+            {
+              "line": 794,
+              "text": "            test_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 795,
+              "text": "            > best_macro_f1"
+            },
+            {
+              "line": 796,
+              "text": "        )"
+            },
+            {
+              "line": 797,
+              "text": ""
+            },
+            {
+              "line": 798,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 799,
+              "text": "            best_accuracy = ("
+            },
+            {
+              "line": 800,
+              "text": "                test_metrics[\"accuracy\"]"
+            },
+            {
+              "line": 801,
+              "text": "            )"
+            },
+            {
+              "line": 802,
+              "text": "            epochs_no_improve = 0"
+            },
+            {
+              "line": 803,
+              "text": "        else:"
+            },
+            {
+              "line": 804,
+              "text": "            epochs_no_improve += 1"
+            },
+            {
+              "line": 805,
+              "text": ""
+            },
+            {
+              "line": 806,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 807,
+              "text": "            best_macro_f1 = ("
+            },
+            {
+              "line": 808,
+              "text": "                test_metrics[\"macro_f1\"]"
+            },
+            {
+              "line": 809,
+              "text": "            )"
+            },
+            {
+              "line": 810,
+              "text": ""
+            },
+            {
+              "line": 811,
+              "text": "        epoch_record = {"
+            },
+            {
+              "line": 812,
+              "text": "            \"epoch\": epoch,"
+            }
+          ],
+          "start_line": 781
+        },
+        {
+          "end_line": 885,
+          "lines": [
+            {
+              "line": 871,
+              "text": "            \"test_duration_seconds\": ("
+            },
+            {
+              "line": 872,
+              "text": "                test_metrics["
+            },
+            {
+              "line": 873,
+              "text": "                    \"duration_seconds\""
+            },
+            {
+              "line": 874,
+              "text": "                ]"
+            },
+            {
+              "line": 875,
+              "text": "            ),"
+            },
+            {
+              "line": 876,
+              "text": "            \"best_accuracy\": ("
+            },
+            {
+              "line": 877,
+              "text": "                best_accuracy"
+            },
+            {
+              "line": 878,
+              "text": "            ),"
+            },
+            {
+              "line": 879,
+              "text": "            \"best_macro_f1\": ("
+            },
+            {
+              "line": 880,
+              "text": "                best_macro_f1"
+            },
+            {
+              "line": 881,
+              "text": "            ),"
+            },
+            {
+              "line": 882,
+              "text": "            \"epochs_no_improve\": ("
+            },
+            {
+              "line": 883,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 884,
+              "text": "            ),"
+            },
+            {
+              "line": 885,
+              "text": "        }"
+            }
+          ],
+          "start_line": 871
+        },
+        {
+          "end_line": 909,
+          "lines": [
+            {
+              "line": 898,
+              "text": "            epoch=epoch,"
+            },
+            {
+              "line": 899,
+              "text": "            model=model,"
+            },
+            {
+              "line": 900,
+              "text": "            optimizer=optimizer,"
+            },
+            {
+              "line": 901,
+              "text": "            scheduler=scheduler,"
+            },
+            {
+              "line": 902,
+              "text": "            args=args,"
+            },
+            {
+              "line": 903,
+              "text": "            best_accuracy=best_accuracy,"
+            },
+            {
+              "line": 904,
+              "text": "            best_macro_f1=best_macro_f1,"
+            },
+            {
+              "line": 905,
+              "text": "            epochs_no_improve=("
+            },
+            {
+              "line": 906,
+              "text": "                epochs_no_improve"
+            },
+            {
+              "line": 907,
+              "text": "            ),"
+            },
+            {
+              "line": 908,
+              "text": "            test_metrics=test_metrics,"
+            },
+            {
+              "line": 909,
+              "text": "        )"
+            }
+          ],
+          "start_line": 898
+        },
+        {
+          "end_line": 933,
+          "lines": [
+            {
+              "line": 916,
+              "text": ""
+            },
+            {
+              "line": 917,
+              "text": "        if accuracy_improved:"
+            },
+            {
+              "line": 918,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 919,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 920,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 921,
+              "text": "                / \"best_accuracy.pth\","
+            },
+            {
+              "line": 922,
+              "text": "            )"
+            },
+            {
+              "line": 923,
+              "text": ""
+            },
+            {
+              "line": 924,
+              "text": "        if macro_f1_improved:"
+            },
+            {
+              "line": 925,
+              "text": "            atomic_torch_save("
+            },
+            {
+              "line": 926,
+              "text": "                checkpoint_state,"
+            },
+            {
+              "line": 927,
+              "text": "                checkpoint_dir"
+            },
+            {
+              "line": 928,
+              "text": "                / \"best_macro_f1.pth\","
+            },
+            {
+              "line": 929,
+              "text": "            )"
+            },
+            {
+              "line": 930,
+              "text": ""
+            },
+            {
+              "line": 931,
+              "text": "        print("
+            },
+            {
+              "line": 932,
+              "text": "            f\"Train loss: \""
+            },
+            {
+              "line": 933,
+              "text": "            f\"{train_metrics['loss']:.5f}\""
+            }
+          ],
+          "start_line": 916
+        },
+        {
+          "end_line": 1010,
+          "lines": [
+            {
+              "line": 956,
+              "text": "            f\"Test ECE: \""
+            },
+            {
+              "line": 957,
+              "text": "            f\"{test_metrics['ece']:.5f}\""
+            },
+            {
+              "line": 958,
+              "text": "        )"
+            },
+            {
+              "line": 959,
+              "text": "        print("
+            },
+            {
+              "line": 960,
+              "text": "            f\"Best accuracy: \""
+            },
+            {
+              "line": 961,
+              "text": "            f\"{best_accuracy * 100:.3f}%\""
+            },
+            {
+              "line": 962,
+              "text": "        )"
+            },
+            {
+              "line": 963,
+              "text": "        print("
+            },
+            {
+              "line": 964,
+              "text": "            f\"Best Macro F1: \""
+            },
+            {
+              "line": 965,
+              "text": "            f\"{best_macro_f1 * 100:.3f}%\""
+            },
+            {
+              "line": 966,
+              "text": "        )"
+            },
+            {
+              "line": 967,
+              "text": "        print("
+            },
+            {
+              "line": 968,
+              "text": "            f\"No accuracy improvement: \""
+            },
+            {
+              "line": 969,
+              "text": "            f\"{epochs_no_improve}/\""
+            },
+            {
+              "line": 970,
+              "text": "            f\"{args.patience}\""
+            },
+            {
+              "line": 971,
+              "text": "        )"
+            },
+            {
+              "line": 972,
+              "text": ""
+            },
+            {
+              "line": 973,
+              "text": "        if ("
+            },
+            {
+              "line": 974,
+              "text": "            epochs_no_improve"
+            },
+            {
+              "line": 975,
+              "text": "            >= args.patience"
+            },
+            {
+              "line": 976,
+              "text": "        ):"
+            },
+            {
+              "line": 977,
+              "text": "            print("
+            },
+            {
+              "line": 978,
+              "text": "                \"Early stopping activated.\""
+            },
+            {
+              "line": 979,
+              "text": "            )"
+            },
+            {
+              "line": 980,
+              "text": "            break"
+            },
+            {
+              "line": 981,
+              "text": ""
+            },
+            {
+              "line": 982,
+              "text": "    best_accuracy_path = ("
+            },
+            {
+              "line": 983,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 984,
+              "text": "        / \"best_accuracy.pth\""
+            },
+            {
+              "line": 985,
+              "text": "    )"
+            },
+            {
+              "line": 986,
+              "text": "    best_macro_f1_path = ("
+            },
+            {
+              "line": 987,
+              "text": "        checkpoint_dir"
+            },
+            {
+              "line": 988,
+              "text": "        / \"best_macro_f1.pth\""
+            },
+            {
+              "line": 989,
+              "text": "    )"
+            },
+            {
+              "line": 990,
+              "text": ""
+            },
+            {
+              "line": 991,
+              "text": "    print(\"\\nRunning final full evaluations...\")"
+            },
+            {
+              "line": 992,
+              "text": ""
+            },
+            {
+              "line": 993,
+              "text": "    if best_accuracy_path.is_file():"
+            },
+            {
+              "line": 994,
+              "text": "        accuracy_metrics = ("
+            },
+            {
+              "line": 995,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 996,
+              "text": "                model=model,"
+            },
+            {
+              "line": 997,
+              "text": "                loader=test_loader,"
+            },
+            {
+              "line": 998,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 999,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1000,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1001,
+              "text": "                    best_accuracy_path"
+            },
+            {
+              "line": 1002,
+              "text": "                ),"
+            },
+            {
+              "line": 1003,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1004,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1005,
+              "text": "                    / \"best_accuracy\""
+            },
+            {
+              "line": 1006,
+              "text": "                ),"
+            },
+            {
+              "line": 1007,
+              "text": "                max_test_batches=("
+            },
+            {
+              "line": 1008,
+              "text": "                    args.max_test_batches"
+            },
+            {
+              "line": 1009,
+              "text": "                ),"
+            },
+            {
+              "line": 1010,
+              "text": "            )"
+            }
+          ],
+          "start_line": 956
+        },
+        {
+          "end_line": 1035,
+          "lines": [
+            {
+              "line": 1013,
+              "text": "        print("
+            },
+            {
+              "line": 1014,
+              "text": "            \"Best-accuracy checkpoint:\","
+            },
+            {
+              "line": 1015,
+              "text": "            f\"{accuracy_metrics['accuracy'] * 100:.3f}%\","
+            },
+            {
+              "line": 1016,
+              "text": "        )"
+            },
+            {
+              "line": 1017,
+              "text": ""
+            },
+            {
+              "line": 1018,
+              "text": "    if best_macro_f1_path.is_file():"
+            },
+            {
+              "line": 1019,
+              "text": "        macro_metrics = ("
+            },
+            {
+              "line": 1020,
+              "text": "            save_full_evaluation("
+            },
+            {
+              "line": 1021,
+              "text": "                model=model,"
+            },
+            {
+              "line": 1022,
+              "text": "                loader=test_loader,"
+            },
+            {
+              "line": 1023,
+              "text": "                criterion=criterion,"
+            },
+            {
+              "line": 1024,
+              "text": "                device=device,"
+            },
+            {
+              "line": 1025,
+              "text": "                checkpoint_path=("
+            },
+            {
+              "line": 1026,
+              "text": "                    best_macro_f1_path"
+            },
+            {
+              "line": 1027,
+              "text": "                ),"
+            },
+            {
+              "line": 1028,
+              "text": "                evaluation_dir=("
+            },
+            {
+              "line": 1029,
+              "text": "                    evaluation_root"
+            },
+            {
+              "line": 1030,
+              "text": "                    / \"best_macro_f1\""
+            },
+            {
+              "line": 1031,
+              "text": "                ),"
+            },
+            {
+              "line": 1032,
+              "text": "                max_test_batches=("
+            },
+            {
+              "line": 1033,
+              "text": "                    args.max_test_batches"
+            },
+            {
+              "line": 1034,
+              "text": "                ),"
+            },
+            {
+              "line": 1035,
+              "text": "            )"
+            }
+          ],
+          "start_line": 1013
+        }
+      ],
+      "key": "rafdb",
+      "path": "/home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py",
+      "sha256": "78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa"
+    }
+  },
+  "status": "PASS"
+}

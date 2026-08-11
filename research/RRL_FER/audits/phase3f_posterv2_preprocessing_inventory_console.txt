@@ -1,0 +1,3786 @@
+===== POSTER++ PREPROCESSING SOURCE INVENTORY =====
+
+Roots:
+  - /home/hifza/POSTER_V2
+  - /home/hifza/RRL_FER/third_party/posterv2_locked_v2
+
+Matching files: 71
+
+Category counts:
+  compose: 48
+  crop: 0
+  functional_normalization: 0
+  horizontal_flip: 24
+  image_size: 143
+  interpolation: 15
+  loader_transform: 103
+  mean_std: 223
+  normalization: 48
+  pixel_scaling: 0
+  random_erasing: 26
+  resize: 48
+  tensor_conversion: 48
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/affectnet8_locked/source_snapshot/PosterV2_8cls.py
+  relative: baseline_lock/affectnet8_locked/source_snapshot/PosterV2_8cls.py
+  sha256: 0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674
+  --- lines 112-120 ---
+  00112:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00113:         self.attn_drop = nn.Dropout(attn_drop)
+  00114:         self.proj = nn.Linear(dim, dim)
+  00115:         self.proj_drop = nn.Dropout(proj_drop)
+  00116:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00117:         self.softmax = nn.Softmax(dim=-1)
+  00118: 
+  00119:     def forward(self, x, q_global):
+  00120:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 233-244 ---
+  00233:         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+  00234:         return x
+  00235: 
+  00236: class pyramid_trans_expr2(nn.Module):
+  00237:     def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00238:         super().__init__()
+  00239: 
+  00240:         self.img_size = img_size
+  00241:         self.num_heads = num_heads
+  00242:         self.dim_head = []
+  00243:         for num_head, dim in zip(num_heads, dims):
+  00244:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 279-287 ---
+  00279: 
+  00280:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00281:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00282:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00283:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00284: 
+  00285:     def forward(self, x):
+  00286:         x_face = F.interpolate(x, size=112)
+  00287:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/affectnet8_locked/source_snapshot/affectnet8_manifest.py
+  relative: baseline_lock/affectnet8_locked/source_snapshot/affectnet8_manifest.py
+  sha256: 3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6
+  --- lines 30-38 ---
+  00030:         validate_paths: bool = False,
+  00031:     ) -> None:
+  00032:         self.manifest_csv = Path(manifest_csv)
+  00033:         self.image_root = Path(image_root)
+  00034:         self.transform = transform
+  00035: 
+  00036:         if not self.manifest_csv.is_file():
+  00037:             raise FileNotFoundError(
+  00038:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/affectnet8_locked/source_snapshot/fer_metrics.py
+  relative: baseline_lock/affectnet8_locked/source_snapshot/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/affectnet8_locked/source_snapshot/main_affectnet8_locked_full_eval.py
+  relative: baseline_lock/affectnet8_locked/source_snapshot/main_affectnet8_locked_full_eval.py
+  sha256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNet8ManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_8class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNet8ManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_8class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 279470:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=8,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/affectnet8_locked/source_snapshot/mobilefacenet.py
+  relative: baseline_lock/affectnet8_locked/source_snapshot/mobilefacenet.py
+  sha256: 747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff
+  --- lines 90-98 ---
+  00090: 
+  00091:     def forward(self, x):
+  00092:         x = self.bn1(x)
+  00093:         x_norm = torch.norm(x, 2, 1, True)
+  00094:         x_norm_mean = torch.mean(x_norm)
+  00095:         weight = x_norm_mean / x_norm
+  00096:         x = x * weight
+  00097:         x = self.pool(x)
+  00098:         x = x.view(x.shape[0], -1)
+  --- lines 117-128 ---
+  00117:         return x
+  00118: 
+  00119: 
+  00120: class MobileFaceNet(Module):
+  00121:     def __init__(self, input_size, embedding_size=512, output_name="GDC"):
+  00122:         super(MobileFaceNet, self).__init__()
+  00123:         assert output_name in ["GNAP", 'GDC']
+  00124:         assert input_size[0] in [112]
+  00125:         self.conv1 = Conv_block(3, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1))
+  00126:         self.conv2_dw = Conv_block(64, 64, kernel=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+  00127:         self.conv_23 = Depth_Wise(64, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1), groups=128)
+  00128:         self.conv_3 = Residual(64, num_block=4, groups=128, kernel=(3, 3), stride=(1, 1), padding=(1, 1))
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/expw_audit/source_snapshot/PosterV2_7cls.py
+  relative: baseline_lock/expw_audit/source_snapshot/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/expw_audit/source_snapshot/expw_manifest.py
+  relative: baseline_lock/expw_audit/source_snapshot/expw_manifest.py
+  sha256: e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: "
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/expw_audit/source_snapshot/fer_metrics.py
+  relative: baseline_lock/expw_audit/source_snapshot/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/expw_audit/source_snapshot/main_expw_locked_full_eval.py
+  relative: baseline_lock/expw_audit/source_snapshot/main_expw_locked_full_eval.py
+  sha256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+  --- lines 111-138 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  --- lines 147-162 ---
+  00147: 
+  00148:     train_dataset = ExpWManifestDataset(
+  00149:         manifest_csv=manifest_root / "train.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = ExpWManifestDataset(
+  00156:         manifest_csv=manifest_root / "val.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=evaluation_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 57810:
+  --- lines 211-219 ---
+  00211: 
+  00212: 
+  00213: def build_model(device: torch.device):
+  00214:     model = pyramid_trans_expr2(
+  00215:         img_size=224,
+  00216:         num_classes=7,
+  00217:     )
+  00218: 
+  00219:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/fer2013_canonical_lock/source_snapshot/PosterV2_7cls.py
+  relative: baseline_lock/fer2013_canonical_lock/source_snapshot/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/fer2013_canonical_lock/source_snapshot/fer2013_manifest.py
+  relative: baseline_lock/fer2013_canonical_lock/source_snapshot/fer2013_manifest.py
+  sha256: cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/fer2013_canonical_lock/source_snapshot/fer_metrics.py
+  relative: baseline_lock/fer2013_canonical_lock/source_snapshot/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/fer2013_canonical_lock/source_snapshot/main_fer2013_locked_full_eval.py
+  relative: baseline_lock/fer2013_canonical_lock/source_snapshot/main_fer2013_locked_full_eval.py
+  sha256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+  --- lines 111-138 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  --- lines 147-162 ---
+  00147: 
+  00148:     train_dataset = FER2013ManifestDataset(
+  00149:         manifest_csv=manifest_root / "train.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = FER2013ManifestDataset(
+  00156:         manifest_csv=manifest_root / "val.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=evaluation_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 28709:
+  --- lines 211-219 ---
+  00211: 
+  00212: 
+  00213: def build_model(device: torch.device):
+  00214:     model = pyramid_trans_expr2(
+  00215:         img_size=224,
+  00216:         num_classes=7,
+  00217:     )
+  00218: 
+  00219:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/lock_posterv2_affectnet7_rafdb.py
+  relative: baseline_lock/lock_posterv2_affectnet7_rafdb.py
+  sha256: c3ea34044fa0d22e3e03b162181654024b14e00b0b0f7ca7cfcdb99ada375ef2
+  --- lines 78-86 ---
+  00078:             "scheduler": "ExponentialLR",
+  00079:             "scheduler_gamma": 0.98,
+  00080:             "augmentation": (
+  00081:                 "RandomHorizontalFlip; "
+  00082:                 "RandomErasing(p=1, scale=(0.05,0.05))"
+  00083:             ),
+  00084:         },
+  00085:     },
+  00086:     "rafdb": {
+  --- lines 122-130 ---
+  00122:             "scheduler": "ExponentialLR",
+  00123:             "scheduler_gamma": 0.98,
+  00124:             "augmentation": (
+  00125:                 "RandomHorizontalFlip; "
+  00126:                 "RandomErasing(scale=(0.02,0.10))"
+  00127:             ),
+  00128:         },
+  00129:     },
+  00130: }
+  --- lines 503-513 ---
+  00503:             "dataset": dataset_config["display_name"],
+  00504:             "dataset_key": dataset_key,
+  00505:             "selection": selection,
+  00506:             "metric": metric_name,
+  00507:             "mean": float(np.mean(values)),
+  00508:             "sample_std": (
+  00509:                 float(np.std(values, ddof=1))
+  00510:                 if len(values) > 1
+  00511:                 else 0.0
+  00512:             ),
+  00513:             "minimum": float(np.min(values)),
+  --- lines 551-583 ---
+  00551:             )
+  00552:         ].copy()
+  00553: 
+  00554:         accuracy_mean = float(
+  00555:             selected_rows["accuracy"].mean()
+  00556:         )
+  00557: 
+  00558:         accuracy_std = float(
+  00559:             selected_rows["accuracy"].std(ddof=1)
+  00560:         )
+  00561: 
+  00562:         macro_f1_mean = float(
+  00563:             selected_rows["macro_f1"].mean()
+  00564:         )
+  00565: 
+  00566:         macro_f1_std = float(
+  00567:             selected_rows["macro_f1"].std(ddof=1)
+  00568:         )
+  00569: 
+  00570:         balanced_mean = float(
+  00571:             selected_rows[
+  00572:                 "balanced_accuracy"
+  00573:             ].mean()
+  00574:         )
+  00575: 
+  00576:         balanced_std = float(
+  00577:             selected_rows[
+  00578:                 "balanced_accuracy"
+  00579:             ].std(ddof=1)
+  00580:         )
+  00581: 
+  00582:         published_accuracy = config[
+  00583:             "published_accuracy"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/datasets/affectnet_manifest.py
+  relative: baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/datasets/affectnet_manifest.py
+  sha256: 5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/datasets/rafdb_manifest.py
+  relative: baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/datasets/rafdb_manifest.py
+  sha256: d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/evaluation/fer_metrics.py
+  relative: baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/evaluation/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_affectnet7_locked_full_eval.py
+  relative: baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_affectnet7_locked_full_eval.py
+  sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNetManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_7class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNetManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_7class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 275866:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=7,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_rafdb_official_code_full_eval.py
+  relative: baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/main_rafdb_official_code_full_eval.py
+  sha256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+  --- lines 111-160 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  00139: 
+  00140: 
+  00141: def build_dataloaders(args):
+  00142:     manifest_root = Path(args.manifest_root)
+  00143: 
+  00144:     train_transform, test_transform = build_transforms()
+  00145: 
+  00146:     train_dataset = RAFDBManifestDataset(
+  00147:         manifest_csv=manifest_root / "train.csv",
+  00148:         image_root=args.image_root,
+  00149:         transform=train_transform,
+  00150:         validate_paths=False,
+  00151:     )
+  00152: 
+  00153:     test_dataset = RAFDBManifestDataset(
+  00154:         manifest_csv=manifest_root / "test.csv",
+  00155:         image_root=args.image_root,
+  00156:         transform=test_transform,
+  00157:         validate_paths=False,
+  00158:     )
+  00159: 
+  00160:     if len(train_dataset) != 12271:
+  --- lines 207-215 ---
+  00207: 
+  00208: 
+  00209: def build_model(device: torch.device):
+  00210:     model = pyramid_trans_expr2(
+  00211:         img_size=224,
+  00212:         num_classes=7,
+  00213:     )
+  00214: 
+  00215:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/models/PosterV2_7cls.py
+  relative: baseline_lock/posterv2_affectnet7_rafdb_lock_v1/source_snapshot/models/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/rafdb_paper_reproduction/source/PosterV2_7cls.py
+  relative: baseline_lock/rafdb_paper_reproduction/source/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/rafdb_paper_reproduction/source/fer_metrics.py
+  relative: baseline_lock/rafdb_paper_reproduction/source/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/rafdb_paper_reproduction/source/main_rafdb_locked_full_eval.py
+  relative: baseline_lock/rafdb_paper_reproduction/source/main_rafdb_locked_full_eval.py
+  sha256: f3a5945df60c40599f97a69d7ce40a3a5a81e6b5e179ace78d112c22c4cd672d
+  --- lines 110-159 ---
+  00110:     random.seed(worker_seed)
+  00111: 
+  00112: 
+  00113: def build_transforms():
+  00114:     train_transform = transforms.Compose([
+  00115:         transforms.Resize((224, 224)),
+  00116:         transforms.RandomHorizontalFlip(),
+  00117:         transforms.ToTensor(),
+  00118:         transforms.Normalize(
+  00119:             mean=[0.485, 0.456, 0.406],
+  00120:             std=[0.229, 0.224, 0.225],
+  00121:         ),
+  00122:         transforms.RandomErasing(
+  00123:             p=0.5,
+  00124:             scale=(0.02, 0.10),
+  00125:         ),
+  00126:     ])
+  00127: 
+  00128:     test_transform = transforms.Compose([
+  00129:         transforms.Resize((224, 224)),
+  00130:         transforms.ToTensor(),
+  00131:         transforms.Normalize(
+  00132:             mean=[0.485, 0.456, 0.406],
+  00133:             std=[0.229, 0.224, 0.225],
+  00134:         ),
+  00135:     ])
+  00136: 
+  00137:     return train_transform, test_transform
+  00138: 
+  00139: 
+  00140: def build_dataloaders(args):
+  00141:     manifest_root = Path(args.manifest_root)
+  00142: 
+  00143:     train_transform, test_transform = build_transforms()
+  00144: 
+  00145:     train_dataset = RAFDBManifestDataset(
+  00146:         manifest_csv=manifest_root / "train.csv",
+  00147:         image_root=args.image_root,
+  00148:         transform=train_transform,
+  00149:         validate_paths=False,
+  00150:     )
+  00151: 
+  00152:     test_dataset = RAFDBManifestDataset(
+  00153:         manifest_csv=manifest_root / "test.csv",
+  00154:         image_root=args.image_root,
+  00155:         transform=test_transform,
+  00156:         validate_paths=False,
+  00157:     )
+  00158: 
+  00159:     if len(train_dataset) != 12271:
+  --- lines 206-214 ---
+  00206: 
+  00207: 
+  00208: def build_model(device: torch.device):
+  00209:     model = pyramid_trans_expr2(
+  00210:         img_size=224,
+  00211:         num_classes=7,
+  00212:     )
+  00213: 
+  00214:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/rafdb_paper_reproduction/source/rafdb_manifest.py
+  relative: baseline_lock/rafdb_paper_reproduction/source/rafdb_manifest.py
+  sha256: d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/source_snapshot/PosterV2_7cls.py
+  relative: baseline_lock/source_snapshot/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/source_snapshot/PosterV2_8cls.py
+  relative: baseline_lock/source_snapshot/PosterV2_8cls.py
+  sha256: 0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674
+  --- lines 112-120 ---
+  00112:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00113:         self.attn_drop = nn.Dropout(attn_drop)
+  00114:         self.proj = nn.Linear(dim, dim)
+  00115:         self.proj_drop = nn.Dropout(proj_drop)
+  00116:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00117:         self.softmax = nn.Softmax(dim=-1)
+  00118: 
+  00119:     def forward(self, x, q_global):
+  00120:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 233-244 ---
+  00233:         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+  00234:         return x
+  00235: 
+  00236: class pyramid_trans_expr2(nn.Module):
+  00237:     def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00238:         super().__init__()
+  00239: 
+  00240:         self.img_size = img_size
+  00241:         self.num_heads = num_heads
+  00242:         self.dim_head = []
+  00243:         for num_head, dim in zip(num_heads, dims):
+  00244:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 279-287 ---
+  00279: 
+  00280:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00281:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00282:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00283:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00284: 
+  00285:     def forward(self, x):
+  00286:         x_face = F.interpolate(x, size=112)
+  00287:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/PosterV2_7cls.py
+  relative: baseline_lock/source_snapshot/final/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/affectnet_manifest.py
+  relative: baseline_lock/source_snapshot/final/affectnet_manifest.py
+  sha256: 5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/fer_metrics.py
+  relative: baseline_lock/source_snapshot/final/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/baseline_lock/source_snapshot/final/main_affectnet7_locked_full_eval.py
+  relative: baseline_lock/source_snapshot/final/main_affectnet7_locked_full_eval.py
+  sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNetManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_7class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNetManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_7class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 275866:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=7,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/datasets/affectnet8_manifest.py
+  relative: datasets/affectnet8_manifest.py
+  sha256: 3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6
+  --- lines 30-38 ---
+  00030:         validate_paths: bool = False,
+  00031:     ) -> None:
+  00032:         self.manifest_csv = Path(manifest_csv)
+  00033:         self.image_root = Path(image_root)
+  00034:         self.transform = transform
+  00035: 
+  00036:         if not self.manifest_csv.is_file():
+  00037:             raise FileNotFoundError(
+  00038:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/datasets/affectnet_manifest.py
+  relative: datasets/affectnet_manifest.py
+  sha256: 5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/datasets/expw_manifest.py
+  relative: datasets/expw_manifest.py
+  sha256: e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: "
+
+[FILE] /home/hifza/POSTER_V2/datasets/fer2013_manifest.py
+  relative: datasets/fer2013_manifest.py
+  sha256: cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/datasets/rafdb_manifest.py
+  relative: datasets/rafdb_manifest.py
+  sha256: d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/POSTER_V2/evaluate_expw_test.py
+  relative: evaluate_expw_test.py
+  sha256: 0b3a65530bba80bc625d368a31bf7060da8fe880997845aaab1fa7f66328ff5c
+  --- lines 226-238 ---
+  00226:         if count == 0:
+  00227:             continue
+  00228: 
+  00229:         bin_accuracy = float(
+  00230:             correct[mask].mean()
+  00231:         )
+  00232: 
+  00233:         bin_confidence = float(
+  00234:             confidences[mask].mean()
+  00235:         )
+  00236: 
+  00237:         ece += (
+  00238:             count / number_of_samples
+  --- lines 290-298 ---
+  00290:     )
+  00291: 
+  00292:     image = axis.imshow(
+  00293:         matrix,
+  00294:         interpolation="nearest",
+  00295:         cmap="Blues",
+  00296:     )
+  00297: 
+  00298:     figure.colorbar(
+  --- lines 419-439 ---
+  00419:     print("Checkpoint:", args.checkpoint)
+  00420:     print("Manifest:  ", args.manifest)
+  00421:     print("Output:    ", args.output_dir)
+  00422: 
+  00423:     evaluation_transform = transforms.Compose([
+  00424:         transforms.Resize((224, 224)),
+  00425:         transforms.ToTensor(),
+  00426:         transforms.Normalize(
+  00427:             mean=[0.485, 0.456, 0.406],
+  00428:             std=[0.229, 0.224, 0.225],
+  00429:         ),
+  00430:     ])
+  00431: 
+  00432:     dataset = ExpWManifestDataset(
+  00433:         manifest_csv=args.manifest,
+  00434:         image_root=args.data_root,
+  00435:         transform=evaluation_transform,
+  00436:         validate_paths=True,
+  00437:     )
+  00438: 
+  00439:     manifest_dataframe = pd.read_csv(
+  --- lines 507-515 ---
+  00507:         **loader_arguments
+  00508:     )
+  00509: 
+  00510:     model = pyramid_trans_expr2(
+  00511:         img_size=224,
+  00512:         num_classes=7,
+  00513:     )
+  00514: 
+  00515:     raw_checkpoint = torch.load(
+
+[FILE] /home/hifza/POSTER_V2/evaluate_fer2013_private.py
+  relative: evaluate_fer2013_private.py
+  sha256: 672ebb013ecbcf2b0aaef6d2fd688200351a45a7c52355d4f720a8310dff6cd1
+  --- lines 226-238 ---
+  00226:         if count == 0:
+  00227:             continue
+  00228: 
+  00229:         bin_accuracy = float(
+  00230:             correct[mask].mean()
+  00231:         )
+  00232: 
+  00233:         bin_confidence = float(
+  00234:             confidences[mask].mean()
+  00235:         )
+  00236: 
+  00237:         ece += (
+  00238:             count / number_of_samples
+  --- lines 290-298 ---
+  00290:     )
+  00291: 
+  00292:     image = axis.imshow(
+  00293:         matrix,
+  00294:         interpolation="nearest",
+  00295:         cmap="Blues",
+  00296:     )
+  00297: 
+  00298:     figure.colorbar(
+  --- lines 419-439 ---
+  00419:     print("Checkpoint:", args.checkpoint)
+  00420:     print("Manifest:  ", args.manifest)
+  00421:     print("Output:    ", args.output_dir)
+  00422: 
+  00423:     evaluation_transform = transforms.Compose([
+  00424:         transforms.Resize((224, 224)),
+  00425:         transforms.ToTensor(),
+  00426:         transforms.Normalize(
+  00427:             mean=[0.485, 0.456, 0.406],
+  00428:             std=[0.229, 0.224, 0.225],
+  00429:         ),
+  00430:     ])
+  00431: 
+  00432:     dataset = FER2013ManifestDataset(
+  00433:         manifest_csv=args.manifest,
+  00434:         image_root=args.data_root,
+  00435:         transform=evaluation_transform,
+  00436:         validate_paths=True,
+  00437:     )
+  00438: 
+  00439:     if len(dataset) != 3589:
+  --- lines 472-480 ---
+  00472:         **loader_arguments
+  00473:     )
+  00474: 
+  00475:     model = pyramid_trans_expr2(
+  00476:         img_size=224,
+  00477:         num_classes=7,
+  00478:     )
+  00479: 
+  00480:     raw_checkpoint = torch.load(
+
+[FILE] /home/hifza/POSTER_V2/evaluation/fer_metrics.py
+  relative: evaluation/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/POSTER_V2/main.py
+  relative: main.py
+  sha256: 133ceebf1bc79da8fa055a51e7d9dc9c980201310de03d3eed4d7990c24d6ebc
+  --- lines 54-62 ---
+  00054:     best_acc = 0
+  00055:     print('Training time: ' + now.strftime("%m-%d %H:%M"))
+  00056: 
+  00057:     # create model
+  00058:     model = pyramid_trans_expr2(img_size=224, num_classes=7)
+  00059: 
+  00060:     model = torch.nn.DataParallel(model).cuda()
+  00061: 
+  00062:     criterion = torch.nn.CrossEntropyLoss()
+  --- lines 99-120 ---
+  00099:     if args.evaluate is None:
+  00100: 
+  00101:         if args.data_type == 'RAF-DB':
+  00102:             train_dataset = datasets.ImageFolder(traindir,
+  00103:                                                  transforms.Compose([transforms.Resize((224, 224)),
+  00104:                                                                      transforms.RandomHorizontalFlip(),
+  00105:                                                                      transforms.ToTensor(),
+  00106:                                                                      transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00107:                                                                                           std=[0.229, 0.224, 0.225]),
+  00108:                                                                      transforms.RandomErasing(scale=(0.02, 0.1))]))
+  00109:         else:
+  00110:             train_dataset = datasets.ImageFolder(traindir,
+  00111:                                                  transforms.Compose([transforms.Resize((224, 224)),
+  00112:                                                                      transforms.RandomHorizontalFlip(),
+  00113:                                                                      transforms.ToTensor(),
+  00114:                                                                      transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00115:                                                                                           std=[0.229, 0.224, 0.225]),
+  00116:                                                                      transforms.RandomErasing(p=1, scale=(0.05, 0.05))]))
+  00117: 
+  00118:         if args.data_type == 'AffectNet-7':
+  00119: 
+  00120:             train_loader = torch.utils.data.DataLoader(train_dataset,
+  --- lines 132-143 ---
+  00132:                                                        num_workers=args.workers,
+  00133:                                                        pin_memory=True)
+  00134: 
+  00135:     test_dataset = datasets.ImageFolder(valdir,
+  00136:                                         transforms.Compose([transforms.Resize((224, 224)),
+  00137:                                                             transforms.ToTensor(),
+  00138:                                                             transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00139:                                                                                  std=[0.229, 0.224, 0.225]),
+  00140:                                                             ]))
+  00141: 
+  00142: 
+  00143:     val_loader = torch.utils.data.DataLoader(test_dataset,
+  --- lines 405-413 ---
+  00405:         self.y_pred = output
+  00406:         self.y_true = target
+  00407: 
+  00408:     def plot_confusion_matrix(self, cm, title='Confusion Matrix', cmap=plt.cm.binary):
+  00409:         plt.imshow(cm, interpolation='nearest', cmap=cmap)
+  00410:         y_true = self.y_true
+  00411:         y_pred = self.y_pred
+  00412: 
+  00413:         plt.title(title)
+
+[FILE] /home/hifza/POSTER_V2/main_8.py
+  relative: main_8.py
+  sha256: cd1261cadeda712ca35b5ddff777f5e77ac32c49a95604afdfa5025cd3c63545
+  --- lines 53-61 ---
+  00053:     best_acc = 0
+  00054:     print('Training time: ' + now.strftime("%m-%d %H:%M"))
+  00055: 
+  00056:     # create model
+  00057:     model = pyramid_trans_expr2(img_size=224, num_classes=8)
+  00058: 
+  00059:     model = torch.nn.DataParallel(model).cuda()
+  00060: 
+  00061:     criterion = torch.nn.CrossEntropyLoss()
+  --- lines 98-111 ---
+  00098: 
+  00099:     if args.evaluate is None:
+  00100: 
+  00101:         train_dataset = datasets.ImageFolder(traindir,
+  00102:                                              transforms.Compose([transforms.Resize((224, 224)),
+  00103:                                                                  transforms.RandomHorizontalFlip(),
+  00104:                                                                  transforms.ToTensor(),
+  00105:                                                                  transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00106:                                                                                       std=[0.229, 0.224, 0.225]),
+  00107:                                                                  transforms.RandomErasing(p=1, scale=(0.05, 0.05))]))
+  00108: 
+  00109:         train_loader = torch.utils.data.DataLoader(train_dataset,
+  00110:                                                    batch_size=args.batch_size,
+  00111:                                                    shuffle=True,
+  --- lines 119-130 ---
+  00119:                                                    num_workers=args.workers,
+  00120:                                                    pin_memory=True)
+  00121: 
+  00122:     test_dataset = datasets.ImageFolder(valdir,
+  00123:                                         transforms.Compose([transforms.Resize((224, 224)),
+  00124:                                                             transforms.ToTensor(),
+  00125:                                                             transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00126:                                                                                  std=[0.229, 0.224, 0.225]),
+  00127:                                                             ]))
+  00128: 
+  00129:     val_loader = torch.utils.data.DataLoader(test_dataset,
+  00130:                                              batch_size=args.batch_size,
+  --- lines 384-392 ---
+  00384:         self.y_pred = output
+  00385:         self.y_true = target
+  00386: 
+  00387:     def plot_confusion_matrix(self, cm, title='Confusion Matrix', cmap=plt.cm.binary):
+  00388:         plt.imshow(cm, interpolation='nearest', cmap=cmap)
+  00389:         y_true = self.y_true
+  00390:         y_pred = self.y_pred
+  00391: 
+  00392:         plt.title(title)
+
+[FILE] /home/hifza/POSTER_V2/main_8_locked_es.py
+  relative: main_8_locked_es.py
+  sha256: c1858fa1788aafe243e6372e855ba1b70e60045e60e850674d46b31c538c879a
+  --- lines 55-63 ---
+  00055:     epochs_no_improve = 0
+  00056:     print('Training time: ' + now.strftime("%m-%d %H:%M"))
+  00057: 
+  00058:     # create model
+  00059:     model = pyramid_trans_expr2(img_size=224, num_classes=8)
+  00060: 
+  00061:     model = torch.nn.DataParallel(model).cuda()
+  00062: 
+  00063:     criterion = torch.nn.CrossEntropyLoss()
+  --- lines 100-113 ---
+  00100: 
+  00101:     if args.evaluate is None:
+  00102: 
+  00103:         train_dataset = datasets.ImageFolder(traindir,
+  00104:                                              transforms.Compose([transforms.Resize((224, 224)),
+  00105:                                                                  transforms.RandomHorizontalFlip(),
+  00106:                                                                  transforms.ToTensor(),
+  00107:                                                                  transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00108:                                                                                       std=[0.229, 0.224, 0.225]),
+  00109:                                                                  transforms.RandomErasing(p=1, scale=(0.05, 0.05))]))
+  00110: 
+  00111:         train_loader = torch.utils.data.DataLoader(train_dataset,
+  00112:                                                    batch_size=args.batch_size,
+  00113:                                                    shuffle=True,
+  --- lines 121-132 ---
+  00121:                                                    num_workers=args.workers,
+  00122:                                                    pin_memory=True)
+  00123: 
+  00124:     test_dataset = datasets.ImageFolder(valdir,
+  00125:                                         transforms.Compose([transforms.Resize((224, 224)),
+  00126:                                                             transforms.ToTensor(),
+  00127:                                                             transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00128:                                                                                  std=[0.229, 0.224, 0.225]),
+  00129:                                                             ]))
+  00130: 
+  00131:     val_loader = torch.utils.data.DataLoader(test_dataset,
+  00132:                                              batch_size=args.batch_size,
+  --- lines 396-404 ---
+  00396:         self.y_pred = output
+  00397:         self.y_true = target
+  00398: 
+  00399:     def plot_confusion_matrix(self, cm, title='Confusion Matrix', cmap=plt.cm.binary):
+  00400:         plt.imshow(cm, interpolation='nearest', cmap=cmap)
+  00401:         y_true = self.y_true
+  00402:         y_pred = self.y_pred
+  00403: 
+  00404:         plt.title(title)
+
+[FILE] /home/hifza/POSTER_V2/main_affectnet7_locked_full_eval.py
+  relative: main_affectnet7_locked_full_eval.py
+  sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNetManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_7class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNetManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_7class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 275866:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=7,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/main_affectnet8_locked_full_eval.py
+  relative: main_affectnet8_locked_full_eval.py
+  sha256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNet8ManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_8class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNet8ManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_8class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 279470:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=8,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/main_expw_locked_full_eval.py
+  relative: main_expw_locked_full_eval.py
+  sha256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+  --- lines 111-138 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  --- lines 147-162 ---
+  00147: 
+  00148:     train_dataset = ExpWManifestDataset(
+  00149:         manifest_csv=manifest_root / "train.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = ExpWManifestDataset(
+  00156:         manifest_csv=manifest_root / "val.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=evaluation_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 57810:
+  --- lines 211-219 ---
+  00211: 
+  00212: 
+  00213: def build_model(device: torch.device):
+  00214:     model = pyramid_trans_expr2(
+  00215:         img_size=224,
+  00216:         num_classes=7,
+  00217:     )
+  00218: 
+  00219:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/main_fer2013_locked_full_eval.py
+  relative: main_fer2013_locked_full_eval.py
+  sha256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+  --- lines 111-138 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  --- lines 147-162 ---
+  00147: 
+  00148:     train_dataset = FER2013ManifestDataset(
+  00149:         manifest_csv=manifest_root / "train.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = FER2013ManifestDataset(
+  00156:         manifest_csv=manifest_root / "val.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=evaluation_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 28709:
+  --- lines 211-219 ---
+  00211: 
+  00212: 
+  00213: def build_model(device: torch.device):
+  00214:     model = pyramid_trans_expr2(
+  00215:         img_size=224,
+  00216:         num_classes=7,
+  00217:     )
+  00218: 
+  00219:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/main_locked_es.py
+  relative: main_locked_es.py
+  sha256: 46dd9106ede316eabb0fa4dbb57ab0252fdc4b9e6dc3a44dfd2a5dbd1e45c58d
+  --- lines 56-64 ---
+  00056:     epochs_no_improve = 0
+  00057:     print('Training time: ' + now.strftime("%m-%d %H:%M"))
+  00058: 
+  00059:     # create model
+  00060:     model = pyramid_trans_expr2(img_size=224, num_classes=7)
+  00061: 
+  00062:     model = torch.nn.DataParallel(model).cuda()
+  00063: 
+  00064:     criterion = torch.nn.CrossEntropyLoss()
+  --- lines 101-122 ---
+  00101:     if args.evaluate is None:
+  00102: 
+  00103:         if args.data_type == 'RAF-DB':
+  00104:             train_dataset = datasets.ImageFolder(traindir,
+  00105:                                                  transforms.Compose([transforms.Resize((224, 224)),
+  00106:                                                                      transforms.RandomHorizontalFlip(),
+  00107:                                                                      transforms.ToTensor(),
+  00108:                                                                      transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00109:                                                                                           std=[0.229, 0.224, 0.225]),
+  00110:                                                                      transforms.RandomErasing(scale=(0.02, 0.1))]))
+  00111:         else:
+  00112:             train_dataset = datasets.ImageFolder(traindir,
+  00113:                                                  transforms.Compose([transforms.Resize((224, 224)),
+  00114:                                                                      transforms.RandomHorizontalFlip(),
+  00115:                                                                      transforms.ToTensor(),
+  00116:                                                                      transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00117:                                                                                           std=[0.229, 0.224, 0.225]),
+  00118:                                                                      transforms.RandomErasing(p=1, scale=(0.05, 0.05))]))
+  00119: 
+  00120:         if args.data_type == 'AffectNet-7':
+  00121: 
+  00122:             train_loader = torch.utils.data.DataLoader(train_dataset,
+  --- lines 134-145 ---
+  00134:                                                        num_workers=args.workers,
+  00135:                                                        pin_memory=True)
+  00136: 
+  00137:     test_dataset = datasets.ImageFolder(valdir,
+  00138:                                         transforms.Compose([transforms.Resize((224, 224)),
+  00139:                                                             transforms.ToTensor(),
+  00140:                                                             transforms.Normalize(mean=[0.485, 0.456, 0.406],
+  00141:                                                                                  std=[0.229, 0.224, 0.225]),
+  00142:                                                             ]))
+  00143: 
+  00144: 
+  00145:     val_loader = torch.utils.data.DataLoader(test_dataset,
+  --- lines 417-425 ---
+  00417:         self.y_pred = output
+  00418:         self.y_true = target
+  00419: 
+  00420:     def plot_confusion_matrix(self, cm, title='Confusion Matrix', cmap=plt.cm.binary):
+  00421:         plt.imshow(cm, interpolation='nearest', cmap=cmap)
+  00422:         y_true = self.y_true
+  00423:         y_pred = self.y_pred
+  00424: 
+  00425:         plt.title(title)
+
+[FILE] /home/hifza/POSTER_V2/main_rafdb_locked_full_eval.py
+  relative: main_rafdb_locked_full_eval.py
+  sha256: f3a5945df60c40599f97a69d7ce40a3a5a81e6b5e179ace78d112c22c4cd672d
+  --- lines 110-159 ---
+  00110:     random.seed(worker_seed)
+  00111: 
+  00112: 
+  00113: def build_transforms():
+  00114:     train_transform = transforms.Compose([
+  00115:         transforms.Resize((224, 224)),
+  00116:         transforms.RandomHorizontalFlip(),
+  00117:         transforms.ToTensor(),
+  00118:         transforms.Normalize(
+  00119:             mean=[0.485, 0.456, 0.406],
+  00120:             std=[0.229, 0.224, 0.225],
+  00121:         ),
+  00122:         transforms.RandomErasing(
+  00123:             p=0.5,
+  00124:             scale=(0.02, 0.10),
+  00125:         ),
+  00126:     ])
+  00127: 
+  00128:     test_transform = transforms.Compose([
+  00129:         transforms.Resize((224, 224)),
+  00130:         transforms.ToTensor(),
+  00131:         transforms.Normalize(
+  00132:             mean=[0.485, 0.456, 0.406],
+  00133:             std=[0.229, 0.224, 0.225],
+  00134:         ),
+  00135:     ])
+  00136: 
+  00137:     return train_transform, test_transform
+  00138: 
+  00139: 
+  00140: def build_dataloaders(args):
+  00141:     manifest_root = Path(args.manifest_root)
+  00142: 
+  00143:     train_transform, test_transform = build_transforms()
+  00144: 
+  00145:     train_dataset = RAFDBManifestDataset(
+  00146:         manifest_csv=manifest_root / "train.csv",
+  00147:         image_root=args.image_root,
+  00148:         transform=train_transform,
+  00149:         validate_paths=False,
+  00150:     )
+  00151: 
+  00152:     test_dataset = RAFDBManifestDataset(
+  00153:         manifest_csv=manifest_root / "test.csv",
+  00154:         image_root=args.image_root,
+  00155:         transform=test_transform,
+  00156:         validate_paths=False,
+  00157:     )
+  00158: 
+  00159:     if len(train_dataset) != 12271:
+  --- lines 206-214 ---
+  00206: 
+  00207: 
+  00208: def build_model(device: torch.device):
+  00209:     model = pyramid_trans_expr2(
+  00210:         img_size=224,
+  00211:         num_classes=7,
+  00212:     )
+  00213: 
+  00214:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/main_rafdb_official_code_full_eval.py
+  relative: main_rafdb_official_code_full_eval.py
+  sha256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+  --- lines 111-160 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  00139: 
+  00140: 
+  00141: def build_dataloaders(args):
+  00142:     manifest_root = Path(args.manifest_root)
+  00143: 
+  00144:     train_transform, test_transform = build_transforms()
+  00145: 
+  00146:     train_dataset = RAFDBManifestDataset(
+  00147:         manifest_csv=manifest_root / "train.csv",
+  00148:         image_root=args.image_root,
+  00149:         transform=train_transform,
+  00150:         validate_paths=False,
+  00151:     )
+  00152: 
+  00153:     test_dataset = RAFDBManifestDataset(
+  00154:         manifest_csv=manifest_root / "test.csv",
+  00155:         image_root=args.image_root,
+  00156:         transform=test_transform,
+  00157:         validate_paths=False,
+  00158:     )
+  00159: 
+  00160:     if len(train_dataset) != 12271:
+  --- lines 207-215 ---
+  00207: 
+  00208: 
+  00209: def build_model(device: torch.device):
+  00210:     model = pyramid_trans_expr2(
+  00211:         img_size=224,
+  00212:         num_classes=7,
+  00213:     )
+  00214: 
+  00215:     model = model.to(device)
+
+[FILE] /home/hifza/POSTER_V2/models/PosterV2_7cls.py
+  relative: models/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/models/PosterV2_8cls.py
+  relative: models/PosterV2_8cls.py
+  sha256: 0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674
+  --- lines 112-120 ---
+  00112:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00113:         self.attn_drop = nn.Dropout(attn_drop)
+  00114:         self.proj = nn.Linear(dim, dim)
+  00115:         self.proj_drop = nn.Dropout(proj_drop)
+  00116:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00117:         self.softmax = nn.Softmax(dim=-1)
+  00118: 
+  00119:     def forward(self, x, q_global):
+  00120:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 233-244 ---
+  00233:         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+  00234:         return x
+  00235: 
+  00236: class pyramid_trans_expr2(nn.Module):
+  00237:     def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00238:         super().__init__()
+  00239: 
+  00240:         self.img_size = img_size
+  00241:         self.num_heads = num_heads
+  00242:         self.dim_head = []
+  00243:         for num_head, dim in zip(num_heads, dims):
+  00244:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 279-287 ---
+  00279: 
+  00280:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00281:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00282:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00283:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00284: 
+  00285:     def forward(self, x):
+  00286:         x_face = F.interpolate(x, size=112)
+  00287:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/POSTER_V2/models/matrix.py
+  relative: models/matrix.py
+  sha256: 85370071e27c9a0de76f5ea28f9c659785a7a7107ab3c04cea1c73f39cd4bf72
+  --- lines 24-32 ---
+  00024:         print('Confusion matrix, without normalization')
+  00025: 
+  00026:     print(cm)
+  00027: 
+  00028:     plt.imshow(cm, interpolation='nearest', cmap=plt.cm.Blues)
+  00029:     plt.title(title)
+  00030:     plt.colorbar()
+  00031:     tick_marks = np.arange(len(classes))
+  00032:     plt.xticks(tick_marks, classes, fontsize=16)
+
+[FILE] /home/hifza/POSTER_V2/models/mobilefacenet.py
+  relative: models/mobilefacenet.py
+  sha256: 747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff
+  --- lines 90-98 ---
+  00090: 
+  00091:     def forward(self, x):
+  00092:         x = self.bn1(x)
+  00093:         x_norm = torch.norm(x, 2, 1, True)
+  00094:         x_norm_mean = torch.mean(x_norm)
+  00095:         weight = x_norm_mean / x_norm
+  00096:         x = x * weight
+  00097:         x = self.pool(x)
+  00098:         x = x.view(x.shape[0], -1)
+  --- lines 117-128 ---
+  00117:         return x
+  00118: 
+  00119: 
+  00120: class MobileFaceNet(Module):
+  00121:     def __init__(self, input_size, embedding_size=512, output_name="GDC"):
+  00122:         super(MobileFaceNet, self).__init__()
+  00123:         assert output_name in ["GNAP", 'GDC']
+  00124:         assert input_size[0] in [112]
+  00125:         self.conv1 = Conv_block(3, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1))
+  00126:         self.conv2_dw = Conv_block(64, 64, kernel=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+  00127:         self.conv_23 = Depth_Wise(64, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1), groups=128)
+  00128:         self.conv_3 = Residual(64, num_block=4, groups=128, kernel=(3, 3), stride=(1, 1), padding=(1, 1))
+
+[FILE] /home/hifza/POSTER_V2/models/vit_model.py
+  relative: models/vit_model.py
+  sha256: 18a51b879a7ed5ea60c9b322d17ed64dac0b2fb4cad6c4d6c9d681afdb5f88f2
+  --- lines 108-131 ---
+  00108:     """
+  00109:     2D Image to Patch Embedding
+  00110:     """
+  00111: 
+  00112:     def __init__(self, img_size=14, patch_size=16, in_c=256, embed_dim=768, norm_layer=None):
+  00113:         super().__init__()
+  00114:         img_size = (img_size, img_size)
+  00115:         patch_size = (patch_size, patch_size)
+  00116:         self.img_size = img_size
+  00117:         self.patch_size = patch_size
+  00118:         self.grid_size = (img_size[0] // patch_size[0], img_size[1] // patch_size[1])
+  00119:         self.num_patches = self.grid_size[0] * self.grid_size[1]
+  00120: 
+  00121:         self.proj = nn.Conv2d(256, 768, kernel_size=1)
+  00122:         self.norm = norm_layer(embed_dim) if norm_layer else nn.Identity()
+  00123: 
+  00124:     def forward(self, x):
+  00125:         B, C, H, W = x.shape
+  00126:         # assert H == self.img_size[0] and W == self.img_size[1], \
+  00127:         #     f"Input image size ({H}*{W}) doesn't match model ({self.img_size[0]}*{self.img_size[1]})."
+  00128:         # print(x.shape)
+  00129: 
+  00130:         # flatten: [B, C, H, W] -> [B, C, HW]
+  00131:         # transpose: [B, C, HW] -> [B, HW, C]
+  --- lines 352-360 ---
+  00352: # class IR20(nn.Module):
+  00353: #     def __init__(self, img_size_=112, num_classes=7, layers=[2, 2, 2, 2]):
+  00354: #         super().__init__()
+  00355: #         norm_layer = nn.BatchNorm2d
+  00356: #         self.img_size = img_size_
+  00357: #         self._norm_layer = norm_layer
+  00358: #         self.num_classes = num_classes
+  00359: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00360: #         self.bn1 = norm_layer(64)
+  --- lines 421-429 ---
+  00421: #         #     depth = 6
+  00422: #         # if type == "large":
+  00423: #         #     depth = 8
+  00424: #
+  00425: #         self.img_size = img_size_
+  00426: #         self.num_classes = num_classes
+  00427: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00428: #         # self.bn1 = norm_layer(64)
+  00429: #         self.relu = nn.ReLU(inplace=True)
+  --- lines 510-525 ---
+  00510:         return x
+  00511: 
+  00512: 
+  00513: class VisionTransformer(nn.Module):
+  00514:     def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=7,
+  00515:                  embed_dim=768, depth=6, num_heads=8, mlp_ratio=4.0, qkv_bias=True,
+  00516:                  qk_scale=None, representation_size=None, distilled=False, drop_ratio=0.,
+  00517:                  attn_drop_ratio=0., drop_path_ratio=0., embed_layer=PatchEmbed, norm_layer=None,
+  00518:                  act_layer=None):
+  00519:         """
+  00520:         Args:
+  00521:             img_size (int, tuple): input image size
+  00522:             patch_size (int, tuple): patch size
+  00523:             in_c (int): number of input channels
+  00524:             num_classes (int): number of classes for classification head
+  00525:             embed_dim (int): embedding dimension
+  --- lines 549-557 ---
+  00549: 
+  00550:         self.se_block = SE_block(input_dim=embed_dim)
+  00551: 
+  00552: 
+  00553:         self.patch_embed = embed_layer(img_size=img_size, patch_size=patch_size, in_c=256, embed_dim=768)
+  00554:         num_patches = self.patch_embed.num_patches
+  00555:         self.head = ClassificationHead(input_dim=embed_dim, target_dim=self.num_classes)
+  00556:         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+  00557:         self.dist_token = nn.Parameter(torch.zeros(1, 1, embed_dim)) if distilled else None
+  --- lines 598-610 ---
+  00598:         if distilled:
+  00599:             self.head_dist = nn.Linear(self.embed_dim, self.num_classes) if num_classes > 0 else nn.Identity()
+  00600: 
+  00601:         # Weight init
+  00602:         nn.init.trunc_normal_(self.pos_embed, std=0.02)
+  00603:         if self.dist_token is not None:
+  00604:             nn.init.trunc_normal_(self.dist_token, std=0.02)
+  00605: 
+  00606:         nn.init.trunc_normal_(self.cls_token, std=0.02)
+  00607:         self.apply(_init_vit_weights)
+  00608: 
+  00609:     def forward_features(self, x):
+  00610:         # [B, C, H, W] -> [B, num_patches, embed_dim]
+  --- lines 640-648 ---
+  00640:         #
+  00641:         # # print(x.shape)
+  00642:         # # x = self.IRLinear1(x)
+  00643:         # # print(x)
+  00644:         # x_cls = torch.mean(x, 1).view(B, 1, -1)
+  00645:         # x = torch.cat((x_cls, x), dim=1)
+  00646:         # # print(x.shape)
+  00647:         # x = self.pos_drop(x + self.pos_embed)
+  00648:         # # print(x.shape)
+  --- lines 679-687 ---
+  00679:     ViT weight initialization
+  00680:     :param m: module
+  00681:     """
+  00682:     if isinstance(m, nn.Linear):
+  00683:         nn.init.trunc_normal_(m.weight, std=.01)
+  00684:         if m.bias is not None:
+  00685:             nn.init.zeros_(m.bias)
+  00686:     elif isinstance(m, nn.Conv2d):
+  00687:         nn.init.kaiming_normal_(m.weight, mode="fan_out")
+  --- lines 698-706 ---
+  00698:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00699:     weights ported from official Google JAX impl:
+  00700:     链接: https://pan.baidu.com/s/1zqb08naP0RPqqfSXfkB2EA  密码: eu9f
+  00701:     """
+  00702:     model = VisionTransformer(img_size=224,
+  00703:                               patch_size=16,
+  00704:                               embed_dim=768,
+  00705:                               depth=12,
+  00706:                               num_heads=12,
+  --- lines 716-724 ---
+  00716:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00717:     weights ported from official Google JAX impl:
+  00718:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch16_224_in21k-e5005f0a.pth
+  00719:     """
+  00720:     model = VisionTransformer(img_size=224,
+  00721:                               patch_size=16,
+  00722:                               embed_dim=768,
+  00723:                               depth=12,
+  00724:                               num_heads=12,
+  --- lines 733-741 ---
+  00733:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00734:     weights ported from official Google JAX impl:
+  00735:     链接: https://pan.baidu.com/s/1hCv0U8pQomwAtHBYc4hmZg  密码: s5hl
+  00736:     """
+  00737:     model = VisionTransformer(img_size=224,
+  00738:                               patch_size=32,
+  00739:                               embed_dim=768,
+  00740:                               depth=12,
+  00741:                               num_heads=12,
+  --- lines 750-758 ---
+  00750:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00751:     weights ported from official Google JAX impl:
+  00752:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch32_224_in21k-8db57226.pth
+  00753:     """
+  00754:     model = VisionTransformer(img_size=224,
+  00755:                               patch_size=32,
+  00756:                               embed_dim=768,
+  00757:                               depth=12,
+  00758:                               num_heads=12,
+  --- lines 767-775 ---
+  00767:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00768:     weights ported from official Google JAX impl:
+  00769:     链接: https://pan.baidu.com/s/1cxBgZJJ6qUWPSBNcE4TdRQ  密码: qqt8
+  00770:     """
+  00771:     model = VisionTransformer(img_size=224,
+  00772:                               patch_size=16,
+  00773:                               embed_dim=1024,
+  00774:                               depth=24,
+  00775:                               num_heads=16,
+  --- lines 784-792 ---
+  00784:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00785:     weights ported from official Google JAX impl:
+  00786:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch16_224_in21k-606da67d.pth
+  00787:     """
+  00788:     model = VisionTransformer(img_size=224,
+  00789:                               patch_size=16,
+  00790:                               embed_dim=1024,
+  00791:                               depth=24,
+  00792:                               num_heads=16,
+  --- lines 801-809 ---
+  00801:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00802:     weights ported from official Google JAX impl:
+  00803:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch32_224_in21k-9046d2e7.pth
+  00804:     """
+  00805:     model = VisionTransformer(img_size=224,
+  00806:                               patch_size=32,
+  00807:                               embed_dim=1024,
+  00808:                               depth=24,
+  00809:                               num_heads=16,
+  --- lines 817-825 ---
+  00817:     ViT-Huge model (ViT-H/14) from original paper (https://arxiv.org/abs/2010.11929).
+  00818:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00819:     NOTE: converted weights not currently available, too large for github release hosting.
+  00820:     """
+  00821:     model = VisionTransformer(img_size=224,
+  00822:                               patch_size=14,
+  00823:                               embed_dim=1280,
+  00824:                               depth=32,
+  00825:                               num_heads=16,
+
+[FILE] /home/hifza/POSTER_V2/models/vit_model_8.py
+  relative: models/vit_model_8.py
+  sha256: ae61650d34098ee8b91a460c49f8b73a3bf5408cda274f01ffb45ead4c68d6a2
+  --- lines 108-131 ---
+  00108:     """
+  00109:     2D Image to Patch Embedding
+  00110:     """
+  00111: 
+  00112:     def __init__(self, img_size=14, patch_size=16, in_c=256, embed_dim=768, norm_layer=None):
+  00113:         super().__init__()
+  00114:         img_size = (img_size, img_size)
+  00115:         patch_size = (patch_size, patch_size)
+  00116:         self.img_size = img_size
+  00117:         self.patch_size = patch_size
+  00118:         self.grid_size = (img_size[0] // patch_size[0], img_size[1] // patch_size[1])
+  00119:         self.num_patches = self.grid_size[0] * self.grid_size[1]
+  00120: 
+  00121:         self.proj = nn.Conv2d(256, 768, kernel_size=1)
+  00122:         self.norm = norm_layer(embed_dim) if norm_layer else nn.Identity()
+  00123: 
+  00124:     def forward(self, x):
+  00125:         B, C, H, W = x.shape
+  00126:         # assert H == self.img_size[0] and W == self.img_size[1], \
+  00127:         #     f"Input image size ({H}*{W}) doesn't match model ({self.img_size[0]}*{self.img_size[1]})."
+  00128:         # print(x.shape)
+  00129: 
+  00130:         # flatten: [B, C, H, W] -> [B, C, HW]
+  00131:         # transpose: [B, C, HW] -> [B, HW, C]
+  --- lines 352-360 ---
+  00352: # class IR20(nn.Module):
+  00353: #     def __init__(self, img_size_=112, num_classes=7, layers=[2, 2, 2, 2]):
+  00354: #         super().__init__()
+  00355: #         norm_layer = nn.BatchNorm2d
+  00356: #         self.img_size = img_size_
+  00357: #         self._norm_layer = norm_layer
+  00358: #         self.num_classes = num_classes
+  00359: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00360: #         self.bn1 = norm_layer(64)
+  --- lines 421-429 ---
+  00421: #         #     depth = 6
+  00422: #         # if type == "large":
+  00423: #         #     depth = 8
+  00424: #
+  00425: #         self.img_size = img_size_
+  00426: #         self.num_classes = num_classes
+  00427: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00428: #         # self.bn1 = norm_layer(64)
+  00429: #         self.relu = nn.ReLU(inplace=True)
+  --- lines 510-525 ---
+  00510:         return x
+  00511: 
+  00512: 
+  00513: class VisionTransformer(nn.Module):
+  00514:     def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=8,
+  00515:                  embed_dim=768, depth=6, num_heads=8, mlp_ratio=4.0, qkv_bias=True,
+  00516:                  qk_scale=None, representation_size=None, distilled=False, drop_ratio=0.,
+  00517:                  attn_drop_ratio=0., drop_path_ratio=0., embed_layer=PatchEmbed, norm_layer=None,
+  00518:                  act_layer=None):
+  00519:         """
+  00520:         Args:
+  00521:             img_size (int, tuple): input image size
+  00522:             patch_size (int, tuple): patch size
+  00523:             in_c (int): number of input channels
+  00524:             num_classes (int): number of classes for classification head
+  00525:             embed_dim (int): embedding dimension
+  --- lines 549-557 ---
+  00549: 
+  00550:         self.se_block = SE_block(input_dim=embed_dim)
+  00551: 
+  00552: 
+  00553:         self.patch_embed = embed_layer(img_size=img_size, patch_size=patch_size, in_c=256, embed_dim=768)
+  00554:         num_patches = self.patch_embed.num_patches
+  00555:         self.head = ClassificationHead(input_dim=embed_dim, target_dim=self.num_classes)
+  00556:         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+  00557:         self.dist_token = nn.Parameter(torch.zeros(1, 1, embed_dim)) if distilled else None
+  --- lines 598-610 ---
+  00598:         if distilled:
+  00599:             self.head_dist = nn.Linear(self.embed_dim, self.num_classes) if num_classes > 0 else nn.Identity()
+  00600: 
+  00601:         # Weight init
+  00602:         nn.init.trunc_normal_(self.pos_embed, std=0.02)
+  00603:         if self.dist_token is not None:
+  00604:             nn.init.trunc_normal_(self.dist_token, std=0.02)
+  00605: 
+  00606:         nn.init.trunc_normal_(self.cls_token, std=0.02)
+  00607:         self.apply(_init_vit_weights)
+  00608: 
+  00609:     def forward_features(self, x):
+  00610:         # [B, C, H, W] -> [B, num_patches, embed_dim]
+  --- lines 640-648 ---
+  00640:         #
+  00641:         # # print(x.shape)
+  00642:         # # x = self.IRLinear1(x)
+  00643:         # # print(x)
+  00644:         # x_cls = torch.mean(x, 1).view(B, 1, -1)
+  00645:         # x = torch.cat((x_cls, x), dim=1)
+  00646:         # # print(x.shape)
+  00647:         # x = self.pos_drop(x + self.pos_embed)
+  00648:         # # print(x.shape)
+  --- lines 679-687 ---
+  00679:     ViT weight initialization
+  00680:     :param m: module
+  00681:     """
+  00682:     if isinstance(m, nn.Linear):
+  00683:         nn.init.trunc_normal_(m.weight, std=.01)
+  00684:         if m.bias is not None:
+  00685:             nn.init.zeros_(m.bias)
+  00686:     elif isinstance(m, nn.Conv2d):
+  00687:         nn.init.kaiming_normal_(m.weight, mode="fan_out")
+  --- lines 698-706 ---
+  00698:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00699:     weights ported from official Google JAX impl:
+  00700:     链接: https://pan.baidu.com/s/1zqb08naP0RPqqfSXfkB2EA  密码: eu9f
+  00701:     """
+  00702:     model = VisionTransformer(img_size=224,
+  00703:                               patch_size=16,
+  00704:                               embed_dim=768,
+  00705:                               depth=12,
+  00706:                               num_heads=12,
+  --- lines 716-724 ---
+  00716:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00717:     weights ported from official Google JAX impl:
+  00718:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch16_224_in21k-e5005f0a.pth
+  00719:     """
+  00720:     model = VisionTransformer(img_size=224,
+  00721:                               patch_size=16,
+  00722:                               embed_dim=768,
+  00723:                               depth=12,
+  00724:                               num_heads=12,
+  --- lines 733-741 ---
+  00733:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00734:     weights ported from official Google JAX impl:
+  00735:     链接: https://pan.baidu.com/s/1hCv0U8pQomwAtHBYc4hmZg  密码: s5hl
+  00736:     """
+  00737:     model = VisionTransformer(img_size=224,
+  00738:                               patch_size=32,
+  00739:                               embed_dim=768,
+  00740:                               depth=12,
+  00741:                               num_heads=12,
+  --- lines 750-758 ---
+  00750:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00751:     weights ported from official Google JAX impl:
+  00752:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch32_224_in21k-8db57226.pth
+  00753:     """
+  00754:     model = VisionTransformer(img_size=224,
+  00755:                               patch_size=32,
+  00756:                               embed_dim=768,
+  00757:                               depth=12,
+  00758:                               num_heads=12,
+  --- lines 767-775 ---
+  00767:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00768:     weights ported from official Google JAX impl:
+  00769:     链接: https://pan.baidu.com/s/1cxBgZJJ6qUWPSBNcE4TdRQ  密码: qqt8
+  00770:     """
+  00771:     model = VisionTransformer(img_size=224,
+  00772:                               patch_size=16,
+  00773:                               embed_dim=1024,
+  00774:                               depth=24,
+  00775:                               num_heads=16,
+  --- lines 784-792 ---
+  00784:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00785:     weights ported from official Google JAX impl:
+  00786:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch16_224_in21k-606da67d.pth
+  00787:     """
+  00788:     model = VisionTransformer(img_size=224,
+  00789:                               patch_size=16,
+  00790:                               embed_dim=1024,
+  00791:                               depth=24,
+  00792:                               num_heads=16,
+  --- lines 801-809 ---
+  00801:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00802:     weights ported from official Google JAX impl:
+  00803:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch32_224_in21k-9046d2e7.pth
+  00804:     """
+  00805:     model = VisionTransformer(img_size=224,
+  00806:                               patch_size=32,
+  00807:                               embed_dim=1024,
+  00808:                               depth=24,
+  00809:                               num_heads=16,
+  --- lines 817-825 ---
+  00817:     ViT-Huge model (ViT-H/14) from original paper (https://arxiv.org/abs/2010.11929).
+  00818:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00819:     NOTE: converted weights not currently available, too large for github release hosting.
+  00820:     """
+  00821:     model = VisionTransformer(img_size=224,
+  00822:                               patch_size=14,
+  00823:                               embed_dim=1280,
+  00824:                               depth=32,
+  00825:                               num_heads=16,
+
+[FILE] /home/hifza/POSTER_V2/rrl_audit/runtime_tensor_check.py
+  relative: rrl_audit/runtime_tensor_check.py
+  sha256: 311f591e195943bef735d28e141db2009f2eb2db76ad65512af1af9b57b6068f
+  --- lines 93-101 ---
+  00093: 
+  00094:     print()
+  00095:     print("===== MODEL INITIALIZATION =====")
+  00096:     model = pyramid_trans_expr2(
+  00097:         img_size=224,
+  00098:         num_classes=7,
+  00099:         window_size=[28, 14, 7],
+  00100:         num_heads=[2, 4, 8],
+  00101:         dims=[64, 128, 256],
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/affectnet8_manifest.py
+  relative: datasets/affectnet8_manifest.py
+  sha256: 3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6
+  --- lines 30-38 ---
+  00030:         validate_paths: bool = False,
+  00031:     ) -> None:
+  00032:         self.manifest_csv = Path(manifest_csv)
+  00033:         self.image_root = Path(image_root)
+  00034:         self.transform = transform
+  00035: 
+  00036:         if not self.manifest_csv.is_file():
+  00037:             raise FileNotFoundError(
+  00038:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/affectnet_manifest.py
+  relative: datasets/affectnet_manifest.py
+  sha256: 5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/expw_manifest.py
+  relative: datasets/expw_manifest.py
+  sha256: e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: "
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/fer2013_manifest.py
+  relative: datasets/fer2013_manifest.py
+  sha256: cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/datasets/rafdb_manifest.py
+  relative: datasets/rafdb_manifest.py
+  sha256: d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e
+  --- lines 29-37 ---
+  00029:         validate_paths: bool = False,
+  00030:     ) -> None:
+  00031:         self.manifest_csv = Path(manifest_csv)
+  00032:         self.image_root = Path(image_root)
+  00033:         self.transform = transform
+  00034: 
+  00035:         if not self.manifest_csv.is_file():
+  00036:             raise FileNotFoundError(
+  00037:                 f"Manifest does not exist: {self.manifest_csv}"
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/evaluation/fer_metrics.py
+  relative: evaluation/fer_metrics.py
+  sha256: 448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb
+  --- lines 89-98 ---
+  00089: 
+  00090:         if count == 0:
+  00091:             continue
+  00092: 
+  00093:         bin_accuracy = float(correct[mask].mean())
+  00094:         bin_confidence = float(confidence[mask].mean())
+  00095: 
+  00096:         ece += (
+  00097:             count / sample_count
+  00098:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 117-126 ---
+  00117:     for indices in index_bins:
+  00118:         if len(indices) == 0:
+  00119:             continue
+  00120: 
+  00121:         bin_accuracy = float(correct[indices].mean())
+  00122:         bin_confidence = float(confidence[indices].mean())
+  00123: 
+  00124:         aece += (
+  00125:             len(indices) / sample_count
+  00126:         ) * abs(bin_accuracy - bin_confidence)
+  --- lines 139-147 ---
+  00139:         dtype=np.float64,
+  00140:     )[y_true]
+  00141: 
+  00142:     return float(
+  00143:         np.mean(
+  00144:             np.sum(
+  00145:                 (probabilities - one_hot) ** 2,
+  00146:                 axis=1,
+  00147:             )
+  --- lines 160-168 ---
+  00160:         y_true,
+  00161:     ]
+  00162: 
+  00163:     return float(
+  00164:         -np.mean(
+  00165:             np.log(
+  00166:                 np.clip(
+  00167:                     true_probabilities,
+  00168:                     epsilon,
+  --- lines 275-283 ---
+  00275:         ),
+  00276:         where=row_sums != 0,
+  00277:     )
+  00278: 
+  00279:     macro_f1 = float(np.mean(f1))
+  00280:     weighted_f1 = float(
+  00281:         np.average(
+  00282:             f1,
+  00283:             weights=support,
+  --- lines 333-347 ---
+  00333:                 num_bins=calibration_bins,
+  00334:             )
+  00335:         ),
+  00336:         "mean_confidence": float(
+  00337:             confidence.mean()
+  00338:         ),
+  00339:         "mean_entropy": float(
+  00340:             entropy.mean()
+  00341:         ),
+  00342:         "normalized_mean_entropy": float(
+  00343:             entropy.mean() / maximum_entropy
+  00344:         ),
+  00345:         "per_class": per_class,
+  00346:         "raw_confusion_matrix": raw_confusion.tolist(),
+  00347:         "normalized_confusion_matrix": (
+  --- lines 364-372 ---
+  00364:     )
+  00365: 
+  00366:     image = axis.imshow(
+  00367:         matrix,
+  00368:         interpolation="nearest",
+  00369:     )
+  00370: 
+  00371:     figure.colorbar(
+  00372:         image,
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_7cls.py
+  relative: models/PosterV2_7cls.py
+  sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+  --- lines 113-121 ---
+  00113:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00114:         self.attn_drop = nn.Dropout(attn_drop)
+  00115:         self.proj = nn.Linear(dim, dim)
+  00116:         self.proj_drop = nn.Dropout(proj_drop)
+  00117:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00118:         self.softmax = nn.Softmax(dim=-1)
+  00119: 
+  00120:     def forward(self, x, q_global):
+  00121:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 235-246 ---
+  00235:         return x
+  00236: 
+  00237: 
+  00238: class pyramid_trans_expr2(nn.Module):
+  00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00240:         super().__init__()
+  00241: 
+  00242:         self.img_size = img_size
+  00243:         self.num_heads = num_heads
+  00244:         self.dim_head = []
+  00245:         for num_head, dim in zip(num_heads, dims):
+  00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 281-289 ---
+  00281: 
+  00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00286: 
+  00287:     def forward(self, x):
+  00288:         x_face = F.interpolate(x, size=112)
+  00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_8cls.py
+  relative: models/PosterV2_8cls.py
+  sha256: 0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674
+  --- lines 112-120 ---
+  00112:         self.qkv = nn.Linear(dim, dim * 2, bias=qkv_bias)
+  00113:         self.attn_drop = nn.Dropout(attn_drop)
+  00114:         self.proj = nn.Linear(dim, dim)
+  00115:         self.proj_drop = nn.Dropout(proj_drop)
+  00116:         trunc_normal_(self.relative_position_bias_table, std=.02)
+  00117:         self.softmax = nn.Softmax(dim=-1)
+  00118: 
+  00119:     def forward(self, x, q_global):
+  00120:         # print(f'q_global.shape:{q_global.shape}')
+  --- lines 233-244 ---
+  00233:         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+  00234:         return x
+  00235: 
+  00236: class pyramid_trans_expr2(nn.Module):
+  00237:     def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+  00238:         super().__init__()
+  00239: 
+  00240:         self.img_size = img_size
+  00241:         self.num_heads = num_heads
+  00242:         self.dim_head = []
+  00243:         for num_head, dim in zip(num_heads, dims):
+  00244:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+  --- lines 279-287 ---
+  00279: 
+  00280:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+  00281:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+  00282:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+  00283:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+  00284: 
+  00285:     def forward(self, x):
+  00286:         x_face = F.interpolate(x, size=112)
+  00287:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/mobilefacenet.py
+  relative: models/mobilefacenet.py
+  sha256: 747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff
+  --- lines 90-98 ---
+  00090: 
+  00091:     def forward(self, x):
+  00092:         x = self.bn1(x)
+  00093:         x_norm = torch.norm(x, 2, 1, True)
+  00094:         x_norm_mean = torch.mean(x_norm)
+  00095:         weight = x_norm_mean / x_norm
+  00096:         x = x * weight
+  00097:         x = self.pool(x)
+  00098:         x = x.view(x.shape[0], -1)
+  --- lines 117-128 ---
+  00117:         return x
+  00118: 
+  00119: 
+  00120: class MobileFaceNet(Module):
+  00121:     def __init__(self, input_size, embedding_size=512, output_name="GDC"):
+  00122:         super(MobileFaceNet, self).__init__()
+  00123:         assert output_name in ["GNAP", 'GDC']
+  00124:         assert input_size[0] in [112]
+  00125:         self.conv1 = Conv_block(3, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1))
+  00126:         self.conv2_dw = Conv_block(64, 64, kernel=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+  00127:         self.conv_23 = Depth_Wise(64, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1), groups=128)
+  00128:         self.conv_3 = Residual(64, num_block=4, groups=128, kernel=(3, 3), stride=(1, 1), padding=(1, 1))
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/vit_model.py
+  relative: models/vit_model.py
+  sha256: 18a51b879a7ed5ea60c9b322d17ed64dac0b2fb4cad6c4d6c9d681afdb5f88f2
+  --- lines 108-131 ---
+  00108:     """
+  00109:     2D Image to Patch Embedding
+  00110:     """
+  00111: 
+  00112:     def __init__(self, img_size=14, patch_size=16, in_c=256, embed_dim=768, norm_layer=None):
+  00113:         super().__init__()
+  00114:         img_size = (img_size, img_size)
+  00115:         patch_size = (patch_size, patch_size)
+  00116:         self.img_size = img_size
+  00117:         self.patch_size = patch_size
+  00118:         self.grid_size = (img_size[0] // patch_size[0], img_size[1] // patch_size[1])
+  00119:         self.num_patches = self.grid_size[0] * self.grid_size[1]
+  00120: 
+  00121:         self.proj = nn.Conv2d(256, 768, kernel_size=1)
+  00122:         self.norm = norm_layer(embed_dim) if norm_layer else nn.Identity()
+  00123: 
+  00124:     def forward(self, x):
+  00125:         B, C, H, W = x.shape
+  00126:         # assert H == self.img_size[0] and W == self.img_size[1], \
+  00127:         #     f"Input image size ({H}*{W}) doesn't match model ({self.img_size[0]}*{self.img_size[1]})."
+  00128:         # print(x.shape)
+  00129: 
+  00130:         # flatten: [B, C, H, W] -> [B, C, HW]
+  00131:         # transpose: [B, C, HW] -> [B, HW, C]
+  --- lines 352-360 ---
+  00352: # class IR20(nn.Module):
+  00353: #     def __init__(self, img_size_=112, num_classes=7, layers=[2, 2, 2, 2]):
+  00354: #         super().__init__()
+  00355: #         norm_layer = nn.BatchNorm2d
+  00356: #         self.img_size = img_size_
+  00357: #         self._norm_layer = norm_layer
+  00358: #         self.num_classes = num_classes
+  00359: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00360: #         self.bn1 = norm_layer(64)
+  --- lines 421-429 ---
+  00421: #         #     depth = 6
+  00422: #         # if type == "large":
+  00423: #         #     depth = 8
+  00424: #
+  00425: #         self.img_size = img_size_
+  00426: #         self.num_classes = num_classes
+  00427: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00428: #         # self.bn1 = norm_layer(64)
+  00429: #         self.relu = nn.ReLU(inplace=True)
+  --- lines 510-525 ---
+  00510:         return x
+  00511: 
+  00512: 
+  00513: class VisionTransformer(nn.Module):
+  00514:     def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=7,
+  00515:                  embed_dim=768, depth=6, num_heads=8, mlp_ratio=4.0, qkv_bias=True,
+  00516:                  qk_scale=None, representation_size=None, distilled=False, drop_ratio=0.,
+  00517:                  attn_drop_ratio=0., drop_path_ratio=0., embed_layer=PatchEmbed, norm_layer=None,
+  00518:                  act_layer=None):
+  00519:         """
+  00520:         Args:
+  00521:             img_size (int, tuple): input image size
+  00522:             patch_size (int, tuple): patch size
+  00523:             in_c (int): number of input channels
+  00524:             num_classes (int): number of classes for classification head
+  00525:             embed_dim (int): embedding dimension
+  --- lines 549-557 ---
+  00549: 
+  00550:         self.se_block = SE_block(input_dim=embed_dim)
+  00551: 
+  00552: 
+  00553:         self.patch_embed = embed_layer(img_size=img_size, patch_size=patch_size, in_c=256, embed_dim=768)
+  00554:         num_patches = self.patch_embed.num_patches
+  00555:         self.head = ClassificationHead(input_dim=embed_dim, target_dim=self.num_classes)
+  00556:         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+  00557:         self.dist_token = nn.Parameter(torch.zeros(1, 1, embed_dim)) if distilled else None
+  --- lines 598-610 ---
+  00598:         if distilled:
+  00599:             self.head_dist = nn.Linear(self.embed_dim, self.num_classes) if num_classes > 0 else nn.Identity()
+  00600: 
+  00601:         # Weight init
+  00602:         nn.init.trunc_normal_(self.pos_embed, std=0.02)
+  00603:         if self.dist_token is not None:
+  00604:             nn.init.trunc_normal_(self.dist_token, std=0.02)
+  00605: 
+  00606:         nn.init.trunc_normal_(self.cls_token, std=0.02)
+  00607:         self.apply(_init_vit_weights)
+  00608: 
+  00609:     def forward_features(self, x):
+  00610:         # [B, C, H, W] -> [B, num_patches, embed_dim]
+  --- lines 640-648 ---
+  00640:         #
+  00641:         # # print(x.shape)
+  00642:         # # x = self.IRLinear1(x)
+  00643:         # # print(x)
+  00644:         # x_cls = torch.mean(x, 1).view(B, 1, -1)
+  00645:         # x = torch.cat((x_cls, x), dim=1)
+  00646:         # # print(x.shape)
+  00647:         # x = self.pos_drop(x + self.pos_embed)
+  00648:         # # print(x.shape)
+  --- lines 679-687 ---
+  00679:     ViT weight initialization
+  00680:     :param m: module
+  00681:     """
+  00682:     if isinstance(m, nn.Linear):
+  00683:         nn.init.trunc_normal_(m.weight, std=.01)
+  00684:         if m.bias is not None:
+  00685:             nn.init.zeros_(m.bias)
+  00686:     elif isinstance(m, nn.Conv2d):
+  00687:         nn.init.kaiming_normal_(m.weight, mode="fan_out")
+  --- lines 698-706 ---
+  00698:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00699:     weights ported from official Google JAX impl:
+  00700:     链接: https://pan.baidu.com/s/1zqb08naP0RPqqfSXfkB2EA  密码: eu9f
+  00701:     """
+  00702:     model = VisionTransformer(img_size=224,
+  00703:                               patch_size=16,
+  00704:                               embed_dim=768,
+  00705:                               depth=12,
+  00706:                               num_heads=12,
+  --- lines 716-724 ---
+  00716:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00717:     weights ported from official Google JAX impl:
+  00718:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch16_224_in21k-e5005f0a.pth
+  00719:     """
+  00720:     model = VisionTransformer(img_size=224,
+  00721:                               patch_size=16,
+  00722:                               embed_dim=768,
+  00723:                               depth=12,
+  00724:                               num_heads=12,
+  --- lines 733-741 ---
+  00733:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00734:     weights ported from official Google JAX impl:
+  00735:     链接: https://pan.baidu.com/s/1hCv0U8pQomwAtHBYc4hmZg  密码: s5hl
+  00736:     """
+  00737:     model = VisionTransformer(img_size=224,
+  00738:                               patch_size=32,
+  00739:                               embed_dim=768,
+  00740:                               depth=12,
+  00741:                               num_heads=12,
+  --- lines 750-758 ---
+  00750:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00751:     weights ported from official Google JAX impl:
+  00752:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch32_224_in21k-8db57226.pth
+  00753:     """
+  00754:     model = VisionTransformer(img_size=224,
+  00755:                               patch_size=32,
+  00756:                               embed_dim=768,
+  00757:                               depth=12,
+  00758:                               num_heads=12,
+  --- lines 767-775 ---
+  00767:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00768:     weights ported from official Google JAX impl:
+  00769:     链接: https://pan.baidu.com/s/1cxBgZJJ6qUWPSBNcE4TdRQ  密码: qqt8
+  00770:     """
+  00771:     model = VisionTransformer(img_size=224,
+  00772:                               patch_size=16,
+  00773:                               embed_dim=1024,
+  00774:                               depth=24,
+  00775:                               num_heads=16,
+  --- lines 784-792 ---
+  00784:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00785:     weights ported from official Google JAX impl:
+  00786:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch16_224_in21k-606da67d.pth
+  00787:     """
+  00788:     model = VisionTransformer(img_size=224,
+  00789:                               patch_size=16,
+  00790:                               embed_dim=1024,
+  00791:                               depth=24,
+  00792:                               num_heads=16,
+  --- lines 801-809 ---
+  00801:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00802:     weights ported from official Google JAX impl:
+  00803:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch32_224_in21k-9046d2e7.pth
+  00804:     """
+  00805:     model = VisionTransformer(img_size=224,
+  00806:                               patch_size=32,
+  00807:                               embed_dim=1024,
+  00808:                               depth=24,
+  00809:                               num_heads=16,
+  --- lines 817-825 ---
+  00817:     ViT-Huge model (ViT-H/14) from original paper (https://arxiv.org/abs/2010.11929).
+  00818:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00819:     NOTE: converted weights not currently available, too large for github release hosting.
+  00820:     """
+  00821:     model = VisionTransformer(img_size=224,
+  00822:                               patch_size=14,
+  00823:                               embed_dim=1280,
+  00824:                               depth=32,
+  00825:                               num_heads=16,
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/vit_model_8.py
+  relative: models/vit_model_8.py
+  sha256: ae61650d34098ee8b91a460c49f8b73a3bf5408cda274f01ffb45ead4c68d6a2
+  --- lines 108-131 ---
+  00108:     """
+  00109:     2D Image to Patch Embedding
+  00110:     """
+  00111: 
+  00112:     def __init__(self, img_size=14, patch_size=16, in_c=256, embed_dim=768, norm_layer=None):
+  00113:         super().__init__()
+  00114:         img_size = (img_size, img_size)
+  00115:         patch_size = (patch_size, patch_size)
+  00116:         self.img_size = img_size
+  00117:         self.patch_size = patch_size
+  00118:         self.grid_size = (img_size[0] // patch_size[0], img_size[1] // patch_size[1])
+  00119:         self.num_patches = self.grid_size[0] * self.grid_size[1]
+  00120: 
+  00121:         self.proj = nn.Conv2d(256, 768, kernel_size=1)
+  00122:         self.norm = norm_layer(embed_dim) if norm_layer else nn.Identity()
+  00123: 
+  00124:     def forward(self, x):
+  00125:         B, C, H, W = x.shape
+  00126:         # assert H == self.img_size[0] and W == self.img_size[1], \
+  00127:         #     f"Input image size ({H}*{W}) doesn't match model ({self.img_size[0]}*{self.img_size[1]})."
+  00128:         # print(x.shape)
+  00129: 
+  00130:         # flatten: [B, C, H, W] -> [B, C, HW]
+  00131:         # transpose: [B, C, HW] -> [B, HW, C]
+  --- lines 352-360 ---
+  00352: # class IR20(nn.Module):
+  00353: #     def __init__(self, img_size_=112, num_classes=7, layers=[2, 2, 2, 2]):
+  00354: #         super().__init__()
+  00355: #         norm_layer = nn.BatchNorm2d
+  00356: #         self.img_size = img_size_
+  00357: #         self._norm_layer = norm_layer
+  00358: #         self.num_classes = num_classes
+  00359: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00360: #         self.bn1 = norm_layer(64)
+  --- lines 421-429 ---
+  00421: #         #     depth = 6
+  00422: #         # if type == "large":
+  00423: #         #     depth = 8
+  00424: #
+  00425: #         self.img_size = img_size_
+  00426: #         self.num_classes = num_classes
+  00427: #         self.conv1 = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False)
+  00428: #         # self.bn1 = norm_layer(64)
+  00429: #         self.relu = nn.ReLU(inplace=True)
+  --- lines 510-525 ---
+  00510:         return x
+  00511: 
+  00512: 
+  00513: class VisionTransformer(nn.Module):
+  00514:     def __init__(self, img_size=14, patch_size=14, in_c=147, num_classes=8,
+  00515:                  embed_dim=768, depth=6, num_heads=8, mlp_ratio=4.0, qkv_bias=True,
+  00516:                  qk_scale=None, representation_size=None, distilled=False, drop_ratio=0.,
+  00517:                  attn_drop_ratio=0., drop_path_ratio=0., embed_layer=PatchEmbed, norm_layer=None,
+  00518:                  act_layer=None):
+  00519:         """
+  00520:         Args:
+  00521:             img_size (int, tuple): input image size
+  00522:             patch_size (int, tuple): patch size
+  00523:             in_c (int): number of input channels
+  00524:             num_classes (int): number of classes for classification head
+  00525:             embed_dim (int): embedding dimension
+  --- lines 549-557 ---
+  00549: 
+  00550:         self.se_block = SE_block(input_dim=embed_dim)
+  00551: 
+  00552: 
+  00553:         self.patch_embed = embed_layer(img_size=img_size, patch_size=patch_size, in_c=256, embed_dim=768)
+  00554:         num_patches = self.patch_embed.num_patches
+  00555:         self.head = ClassificationHead(input_dim=embed_dim, target_dim=self.num_classes)
+  00556:         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+  00557:         self.dist_token = nn.Parameter(torch.zeros(1, 1, embed_dim)) if distilled else None
+  --- lines 598-610 ---
+  00598:         if distilled:
+  00599:             self.head_dist = nn.Linear(self.embed_dim, self.num_classes) if num_classes > 0 else nn.Identity()
+  00600: 
+  00601:         # Weight init
+  00602:         nn.init.trunc_normal_(self.pos_embed, std=0.02)
+  00603:         if self.dist_token is not None:
+  00604:             nn.init.trunc_normal_(self.dist_token, std=0.02)
+  00605: 
+  00606:         nn.init.trunc_normal_(self.cls_token, std=0.02)
+  00607:         self.apply(_init_vit_weights)
+  00608: 
+  00609:     def forward_features(self, x):
+  00610:         # [B, C, H, W] -> [B, num_patches, embed_dim]
+  --- lines 640-648 ---
+  00640:         #
+  00641:         # # print(x.shape)
+  00642:         # # x = self.IRLinear1(x)
+  00643:         # # print(x)
+  00644:         # x_cls = torch.mean(x, 1).view(B, 1, -1)
+  00645:         # x = torch.cat((x_cls, x), dim=1)
+  00646:         # # print(x.shape)
+  00647:         # x = self.pos_drop(x + self.pos_embed)
+  00648:         # # print(x.shape)
+  --- lines 679-687 ---
+  00679:     ViT weight initialization
+  00680:     :param m: module
+  00681:     """
+  00682:     if isinstance(m, nn.Linear):
+  00683:         nn.init.trunc_normal_(m.weight, std=.01)
+  00684:         if m.bias is not None:
+  00685:             nn.init.zeros_(m.bias)
+  00686:     elif isinstance(m, nn.Conv2d):
+  00687:         nn.init.kaiming_normal_(m.weight, mode="fan_out")
+  --- lines 698-706 ---
+  00698:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00699:     weights ported from official Google JAX impl:
+  00700:     链接: https://pan.baidu.com/s/1zqb08naP0RPqqfSXfkB2EA  密码: eu9f
+  00701:     """
+  00702:     model = VisionTransformer(img_size=224,
+  00703:                               patch_size=16,
+  00704:                               embed_dim=768,
+  00705:                               depth=12,
+  00706:                               num_heads=12,
+  --- lines 716-724 ---
+  00716:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00717:     weights ported from official Google JAX impl:
+  00718:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch16_224_in21k-e5005f0a.pth
+  00719:     """
+  00720:     model = VisionTransformer(img_size=224,
+  00721:                               patch_size=16,
+  00722:                               embed_dim=768,
+  00723:                               depth=12,
+  00724:                               num_heads=12,
+  --- lines 733-741 ---
+  00733:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00734:     weights ported from official Google JAX impl:
+  00735:     链接: https://pan.baidu.com/s/1hCv0U8pQomwAtHBYc4hmZg  密码: s5hl
+  00736:     """
+  00737:     model = VisionTransformer(img_size=224,
+  00738:                               patch_size=32,
+  00739:                               embed_dim=768,
+  00740:                               depth=12,
+  00741:                               num_heads=12,
+  --- lines 750-758 ---
+  00750:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00751:     weights ported from official Google JAX impl:
+  00752:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_patch32_224_in21k-8db57226.pth
+  00753:     """
+  00754:     model = VisionTransformer(img_size=224,
+  00755:                               patch_size=32,
+  00756:                               embed_dim=768,
+  00757:                               depth=12,
+  00758:                               num_heads=12,
+  --- lines 767-775 ---
+  00767:     ImageNet-1k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00768:     weights ported from official Google JAX impl:
+  00769:     链接: https://pan.baidu.com/s/1cxBgZJJ6qUWPSBNcE4TdRQ  密码: qqt8
+  00770:     """
+  00771:     model = VisionTransformer(img_size=224,
+  00772:                               patch_size=16,
+  00773:                               embed_dim=1024,
+  00774:                               depth=24,
+  00775:                               num_heads=16,
+  --- lines 784-792 ---
+  00784:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00785:     weights ported from official Google JAX impl:
+  00786:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch16_224_in21k-606da67d.pth
+  00787:     """
+  00788:     model = VisionTransformer(img_size=224,
+  00789:                               patch_size=16,
+  00790:                               embed_dim=1024,
+  00791:                               depth=24,
+  00792:                               num_heads=16,
+  --- lines 801-809 ---
+  00801:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00802:     weights ported from official Google JAX impl:
+  00803:     https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_large_patch32_224_in21k-9046d2e7.pth
+  00804:     """
+  00805:     model = VisionTransformer(img_size=224,
+  00806:                               patch_size=32,
+  00807:                               embed_dim=1024,
+  00808:                               depth=24,
+  00809:                               num_heads=16,
+  --- lines 817-825 ---
+  00817:     ViT-Huge model (ViT-H/14) from original paper (https://arxiv.org/abs/2010.11929).
+  00818:     ImageNet-21k weights @ 224x224, source https://github.com/google-research/vision_transformer.
+  00819:     NOTE: converted weights not currently available, too large for github release hosting.
+  00820:     """
+  00821:     model = VisionTransformer(img_size=224,
+  00822:                               patch_size=14,
+  00823:                               embed_dim=1280,
+  00824:                               depth=32,
+  00825:                               num_heads=16,
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py
+  relative: training_reference/main_affectnet7_locked_full_eval.py
+  sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNetManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_7class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNetManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_7class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 275866:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=7,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py
+  relative: training_reference/main_affectnet8_locked_full_eval.py
+  sha256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+  --- lines 113-162 ---
+  00113:     random.seed(worker_seed)
+  00114: 
+  00115: 
+  00116: def build_transforms():
+  00117:     train_transform = transforms.Compose([
+  00118:         transforms.Resize((224, 224)),
+  00119:         transforms.RandomHorizontalFlip(),
+  00120:         transforms.ToTensor(),
+  00121:         transforms.Normalize(
+  00122:             mean=[0.485, 0.456, 0.406],
+  00123:             std=[0.229, 0.224, 0.225],
+  00124:         ),
+  00125:         transforms.RandomErasing(
+  00126:             p=1.0,
+  00127:             scale=(0.05, 0.05),
+  00128:         ),
+  00129:     ])
+  00130: 
+  00131:     val_transform = transforms.Compose([
+  00132:         transforms.Resize((224, 224)),
+  00133:         transforms.ToTensor(),
+  00134:         transforms.Normalize(
+  00135:             mean=[0.485, 0.456, 0.406],
+  00136:             std=[0.229, 0.224, 0.225],
+  00137:         ),
+  00138:     ])
+  00139: 
+  00140:     return train_transform, val_transform
+  00141: 
+  00142: 
+  00143: def build_dataloaders(args):
+  00144:     manifest_root = Path(args.manifest_root)
+  00145: 
+  00146:     train_transform, val_transform = build_transforms()
+  00147: 
+  00148:     train_dataset = AffectNet8ManifestDataset(
+  00149:         manifest_csv=manifest_root / "train_8class.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = AffectNet8ManifestDataset(
+  00156:         manifest_csv=manifest_root / "val_8class.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=val_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 279470:
+  --- lines 212-220 ---
+  00212: 
+  00213: 
+  00214: def build_model(device: torch.device):
+  00215:     model = pyramid_trans_expr2(
+  00216:         img_size=224,
+  00217:         num_classes=8,
+  00218:     )
+  00219: 
+  00220:     model = model.to(device)
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py
+  relative: training_reference/main_expw_locked_full_eval.py
+  sha256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+  --- lines 111-138 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  --- lines 147-162 ---
+  00147: 
+  00148:     train_dataset = ExpWManifestDataset(
+  00149:         manifest_csv=manifest_root / "train.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = ExpWManifestDataset(
+  00156:         manifest_csv=manifest_root / "val.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=evaluation_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 57810:
+  --- lines 211-219 ---
+  00211: 
+  00212: 
+  00213: def build_model(device: torch.device):
+  00214:     model = pyramid_trans_expr2(
+  00215:         img_size=224,
+  00216:         num_classes=7,
+  00217:     )
+  00218: 
+  00219:     model = model.to(device)
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py
+  relative: training_reference/main_fer2013_locked_full_eval.py
+  sha256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+  --- lines 111-138 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  --- lines 147-162 ---
+  00147: 
+  00148:     train_dataset = FER2013ManifestDataset(
+  00149:         manifest_csv=manifest_root / "train.csv",
+  00150:         image_root=args.image_root,
+  00151:         transform=train_transform,
+  00152:         validate_paths=False,
+  00153:     )
+  00154: 
+  00155:     val_dataset = FER2013ManifestDataset(
+  00156:         manifest_csv=manifest_root / "val.csv",
+  00157:         image_root=args.image_root,
+  00158:         transform=evaluation_transform,
+  00159:         validate_paths=False,
+  00160:     )
+  00161: 
+  00162:     if len(train_dataset) != 28709:
+  --- lines 211-219 ---
+  00211: 
+  00212: 
+  00213: def build_model(device: torch.device):
+  00214:     model = pyramid_trans_expr2(
+  00215:         img_size=224,
+  00216:         num_classes=7,
+  00217:     )
+  00218: 
+  00219:     model = model.to(device)
+
+[FILE] /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py
+  relative: training_reference/main_rafdb_official_code_full_eval.py
+  sha256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+  --- lines 111-160 ---
+  00111:     random.seed(worker_seed)
+  00112: 
+  00113: 
+  00114: def build_transforms():
+  00115:     train_transform = transforms.Compose([
+  00116:         transforms.Resize((224, 224)),
+  00117:         transforms.RandomHorizontalFlip(),
+  00118:         transforms.ToTensor(),
+  00119:         transforms.Normalize(
+  00120:             mean=[0.485, 0.456, 0.406],
+  00121:             std=[0.229, 0.224, 0.225],
+  00122:         ),
+  00123:         transforms.RandomErasing(
+  00124:             p=0.5,
+  00125:             scale=(0.02, 0.10),
+  00126:         ),
+  00127:     ])
+  00128: 
+  00129:     test_transform = transforms.Compose([
+  00130:         transforms.Resize((224, 224)),
+  00131:         transforms.ToTensor(),
+  00132:         transforms.Normalize(
+  00133:             mean=[0.485, 0.456, 0.406],
+  00134:             std=[0.229, 0.224, 0.225],
+  00135:         ),
+  00136:     ])
+  00137: 
+  00138:     return train_transform, test_transform
+  00139: 
+  00140: 
+  00141: def build_dataloaders(args):
+  00142:     manifest_root = Path(args.manifest_root)
+  00143: 
+  00144:     train_transform, test_transform = build_transforms()
+  00145: 
+  00146:     train_dataset = RAFDBManifestDataset(
+  00147:         manifest_csv=manifest_root / "train.csv",
+  00148:         image_root=args.image_root,
+  00149:         transform=train_transform,
+  00150:         validate_paths=False,
+  00151:     )
+  00152: 
+  00153:     test_dataset = RAFDBManifestDataset(
+  00154:         manifest_csv=manifest_root / "test.csv",
+  00155:         image_root=args.image_root,
+  00156:         transform=test_transform,
+  00157:         validate_paths=False,
+  00158:     )
+  00159: 
+  00160:     if len(train_dataset) != 12271:
+  --- lines 207-215 ---
+  00207: 
+  00208: 
+  00209: def build_model(device: torch.device):
+  00210:     model = pyramid_trans_expr2(
+  00211:         img_size=224,
+  00212:         num_classes=7,
+  00213:     )
+  00214: 
+  00215:     model = model.to(device)
+
+FINAL STATUS: PASS
+JSON report: /home/hifza/RRL_FER/audits/phase3/phase3f_posterv2_preprocessing_inventory.json

@@ -1,0 +1,2569 @@
+===== PHASE 3H POSTER++ INITIALIZATION INVENTORY =====
+
+========================================================================================
+SOURCE: affectnet7_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet7_locked_full_eval.py
+sha256: 9a7bd8103f968d46069bba9baa01889d6ab31b9ba4769b55ffdf516dfdf4b20f
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, sampler=train_sampler, shuffle=False, drop_last=False, **common_loader_args, )
+line 198: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 215: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 464: model.state_dict()
+line 465: optimizer.state_dict()
+line 466: scheduler.state_dict()
+line 486: torch.load( checkpoint_path, map_location=device, )
+line 491: model.load_state_dict( checkpoint["state_dict"] )
+line 499: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 507: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 534: load_checkpoint( checkpoint_path=checkpoint_path, model=model, device=device, )
+line 651: build_dataloaders(args)
+line 715: load_checkpoint( checkpoint_path=args.resume, model=model, device=device, optimizer=optimizer, scheduler=scheduler, )
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 19-35
+00019: from datasets.affectnet_manifest import (
+00020:     AFFECTNET7_CLASS_NAMES,
+00021:     AffectNetManifestDataset,
+00022: )
+00023: from evaluation.fer_metrics import (
+00024:     compute_fer_metrics,
+00025:     save_fer_evaluation,
+00026: )
+00027: from models.PosterV2_7cls import pyramid_trans_expr2
+00028: 
+00029: 
+00030: def parse_args():
+00031:     parser = argparse.ArgumentParser(
+00032:         description="POSTER V2 AffectNet-7 locked baseline"
+00033:     )
+00034: 
+00035:     parser.add_argument(
+
+[CONTEXT] lines 60-85
+00060:     parser.add_argument("--weight-decay", type=float, default=0.0)
+00061:     parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+00062:     parser.add_argument("--sam-rho", type=float, default=0.05)
+00063: 
+00064:     parser.add_argument("--seed", type=int, default=42)
+00065:     parser.add_argument("--print-freq", type=int, default=100)
+00066: 
+00067:     parser.add_argument(
+00068:         "--resume",
+00069:         type=str,
+00070:         default=None,
+00071:         help="Resume full training checkpoint.",
+00072:     )
+00073:     parser.add_argument(
+00074:         "--evaluate",
+00075:         type=str,
+00076:         default=None,
+00077:         help="Evaluate a checkpoint without training.",
+00078:     )
+00079: 
+00080:     parser.add_argument(
+00081:         "--max-train-batches",
+00082:         type=int,
+00083:         default=None,
+00084:         help="Debugging only. Limit training batches.",
+00085:     )
+
+[CONTEXT] lines 207-223
+00207:         train_dataset,
+00208:         val_dataset,
+00209:         train_loader,
+00210:         val_loader,
+00211:     )
+00212: 
+00213: 
+00214: def build_model(device: torch.device):
+00215:     model = pyramid_trans_expr2(
+00216:         img_size=224,
+00217:         num_classes=7,
+00218:     )
+00219: 
+00220:     model = model.to(device)
+00221: 
+00222:     return model
+00223: 
+
+[CONTEXT] lines 443-519
+00443:     temporary_path = output_path.with_suffix(
+00444:         output_path.suffix + ".tmp"
+00445:     )
+00446: 
+00447:     torch.save(state, temporary_path)
+00448:     temporary_path.replace(output_path)
+00449: 
+00450: 
+00451: def build_checkpoint(
+00452:     epoch,
+00453:     model,
+00454:     optimizer,
+00455:     scheduler,
+00456:     args,
+00457:     best_accuracy,
+00458:     best_macro_f1,
+00459:     epochs_no_improve,
+00460:     val_metrics,
+00461: ):
+00462:     return {
+00463:         "epoch": epoch,
+00464:         "state_dict": model.state_dict(),
+00465:         "optimizer": optimizer.state_dict(),
+00466:         "scheduler": scheduler.state_dict(),
+00467:         "best_accuracy": best_accuracy,
+00468:         "best_macro_f1": best_macro_f1,
+00469:         "epochs_no_improve": epochs_no_improve,
+00470:         "validation_metrics": val_metrics,
+00471:         "seed": args.seed,
+00472:         "arguments": vars(args),
+00473:         "class_names": list(
+00474:             AFFECTNET7_CLASS_NAMES
+00475:         ),
+00476:     }
+00477: 
+00478: 
+00479: def load_checkpoint(
+00480:     checkpoint_path,
+00481:     model,
+00482:     device,
+00483:     optimizer=None,
+00484:     scheduler=None,
+00485: ):
+00486:     checkpoint = torch.load(
+00487:         checkpoint_path,
+00488:         map_location=device,
+00489:     )
+00490: 
+00491:     model.load_state_dict(
+00492:         checkpoint["state_dict"]
+00493:     )
+00494: 
+00495:     if (
+00496:         optimizer is not None
+00497:         and "optimizer" in checkpoint
+00498:     ):
+00499:         optimizer.load_state_dict(
+00500:             checkpoint["optimizer"]
+00501:         )
+00502: 
+00503:     if (
+00504:         scheduler is not None
+00505:         and "scheduler" in checkpoint
+00506:     ):
+00507:         scheduler.load_state_dict(
+00508:             checkpoint["scheduler"]
+00509:         )
+00510: 
+00511:     return checkpoint
+00512: 
+00513: 
+00514: def save_epoch_history(
+00515:     history,
+00516:     output_path: Path,
+00517: ):
+00518:     dataframe = pd.DataFrame(history)
+00519:     dataframe.to_csv(
+
+[CONTEXT] lines 522-543
+00522:     )
+00523: 
+00524: 
+00525: def save_full_evaluation(
+00526:     model,
+00527:     loader,
+00528:     criterion,
+00529:     device,
+00530:     checkpoint_path,
+00531:     evaluation_dir,
+00532:     max_val_batches=None,
+00533: ):
+00534:     checkpoint = load_checkpoint(
+00535:         checkpoint_path=checkpoint_path,
+00536:         model=model,
+00537:         device=device,
+00538:     )
+00539: 
+00540:     metrics, outputs = validate(
+00541:         model=model,
+00542:         loader=loader,
+00543:         criterion=criterion,
+
+[CONTEXT] lines 556-576
+00556:         ],
+00557:         sample_indices=outputs["indices"],
+00558:     )
+00559: 
+00560:     saved_metrics["loss"] = metrics["loss"]
+00561:     saved_metrics["duration_seconds"] = (
+00562:         metrics["duration_seconds"]
+00563:     )
+00564:     saved_metrics["checkpoint"] = str(
+00565:         checkpoint_path
+00566:     )
+00567:     saved_metrics["checkpoint_epoch"] = int(
+00568:         checkpoint["epoch"]
+00569:     )
+00570: 
+00571:     with open(
+00572:         Path(evaluation_dir) / "metrics.json",
+00573:         "w",
+00574:     ) as file:
+00575:         json.dump(
+00576:             saved_metrics,
+
+[CONTEXT] lines 585-608
+00585:     args = parse_args()
+00586: 
+00587:     set_seed(args.seed)
+00588: 
+00589:     output_dir = Path(
+00590:         args.output_dir
+00591:     ).resolve()
+00592: 
+00593:     checkpoint_dir = (
+00594:         output_dir / "checkpoints"
+00595:     )
+00596:     evaluation_root = (
+00597:         output_dir / "evaluation"
+00598:     )
+00599: 
+00600:     checkpoint_dir.mkdir(
+00601:         parents=True,
+00602:         exist_ok=True,
+00603:     )
+00604:     evaluation_root.mkdir(
+00605:         parents=True,
+00606:         exist_ok=True,
+00607:     )
+00608: 
+
+[CONTEXT] lines 680-696
+00680:     )
+00681: 
+00682:     if args.evaluate is not None:
+00683:         metrics = save_full_evaluation(
+00684:             model=model,
+00685:             loader=val_loader,
+00686:             criterion=criterion,
+00687:             device=device,
+00688:             checkpoint_path=Path(
+00689:                 args.evaluate
+00690:             ),
+00691:             evaluation_dir=(
+00692:                 evaluation_root
+00693:                 / "manual_evaluation"
+00694:             ),
+00695:             max_val_batches=(
+00696:                 args.max_val_batches
+
+[CONTEXT] lines 706-763
+00706:     )
+00707: 
+00708:     start_epoch = 1
+00709:     best_accuracy = -1.0
+00710:     best_macro_f1 = -1.0
+00711:     epochs_no_improve = 0
+00712:     history = []
+00713: 
+00714:     if args.resume is not None:
+00715:         checkpoint = load_checkpoint(
+00716:             checkpoint_path=args.resume,
+00717:             model=model,
+00718:             device=device,
+00719:             optimizer=optimizer,
+00720:             scheduler=scheduler,
+00721:         )
+00722: 
+00723:         start_epoch = (
+00724:             int(checkpoint["epoch"]) + 1
+00725:         )
+00726:         best_accuracy = float(
+00727:             checkpoint.get(
+00728:                 "best_accuracy",
+00729:                 -1.0,
+00730:             )
+00731:         )
+00732:         best_macro_f1 = float(
+00733:             checkpoint.get(
+00734:                 "best_macro_f1",
+00735:                 -1.0,
+00736:             )
+00737:         )
+00738:         epochs_no_improve = int(
+00739:             checkpoint.get(
+00740:                 "epochs_no_improve",
+00741:                 0,
+00742:             )
+00743:         )
+00744: 
+00745:         history_path = (
+00746:             output_dir / "epoch_metrics.csv"
+00747:         )
+00748: 
+00749:         if history_path.is_file():
+00750:             history = pd.read_csv(
+00751:                 history_path
+00752:             ).to_dict("records")
+00753: 
+00754:         print(
+00755:             f"Resumed from epoch {start_epoch - 1}"
+00756:         )
+00757: 
+00758:     for epoch in range(
+00759:         start_epoch,
+00760:         args.epochs + 1,
+00761:     ):
+00762:         current_lr = (
+00763:             optimizer.param_groups[0]["lr"]
+
+[CONTEXT] lines 897-943
+00897:         save_epoch_history(
+00898:             history=history,
+00899:             output_path=(
+00900:                 output_dir
+00901:                 / "epoch_metrics.csv"
+00902:             ),
+00903:         )
+00904: 
+00905:         checkpoint_state = build_checkpoint(
+00906:             epoch=epoch,
+00907:             model=model,
+00908:             optimizer=optimizer,
+00909:             scheduler=scheduler,
+00910:             args=args,
+00911:             best_accuracy=best_accuracy,
+00912:             best_macro_f1=best_macro_f1,
+00913:             epochs_no_improve=(
+00914:                 epochs_no_improve
+00915:             ),
+00916:             val_metrics=val_metrics,
+00917:         )
+00918: 
+00919:         atomic_torch_save(
+00920:             checkpoint_state,
+00921:             checkpoint_dir
+00922:             / "last_checkpoint.pth",
+00923:         )
+00924: 
+00925:         if accuracy_improved:
+00926:             atomic_torch_save(
+00927:                 checkpoint_state,
+00928:                 checkpoint_dir
+00929:                 / "best_accuracy.pth",
+00930:             )
+00931: 
+00932:         if macro_f1_improved:
+00933:             atomic_torch_save(
+00934:                 checkpoint_state,
+00935:                 checkpoint_dir
+00936:                 / "best_macro_f1.pth",
+00937:             )
+00938: 
+00939:         print(
+00940:             f"Train loss: "
+00941:             f"{train_metrics['loss']:.5f}"
+00942:         )
+00943:         print(
+
+[CONTEXT] lines 983-1055
+00983:             >= args.patience
+00984:         ):
+00985:             print(
+00986:                 "Early stopping activated."
+00987:             )
+00988:             break
+00989: 
+00990:     best_accuracy_path = (
+00991:         checkpoint_dir
+00992:         / "best_accuracy.pth"
+00993:     )
+00994:     best_macro_f1_path = (
+00995:         checkpoint_dir
+00996:         / "best_macro_f1.pth"
+00997:     )
+00998: 
+00999:     print("\nRunning final full evaluations...")
+01000: 
+01001:     if best_accuracy_path.is_file():
+01002:         accuracy_metrics = (
+01003:             save_full_evaluation(
+01004:                 model=model,
+01005:                 loader=val_loader,
+01006:                 criterion=criterion,
+01007:                 device=device,
+01008:                 checkpoint_path=(
+01009:                     best_accuracy_path
+01010:                 ),
+01011:                 evaluation_dir=(
+01012:                     evaluation_root
+01013:                     / "best_accuracy"
+01014:                 ),
+01015:                 max_val_batches=(
+01016:                     args.max_val_batches
+01017:                 ),
+01018:             )
+01019:         )
+01020: 
+01021:         print(
+01022:             "Best-accuracy checkpoint:",
+01023:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01024:         )
+01025: 
+01026:     if best_macro_f1_path.is_file():
+01027:         macro_metrics = (
+01028:             save_full_evaluation(
+01029:                 model=model,
+01030:                 loader=val_loader,
+01031:                 criterion=criterion,
+01032:                 device=device,
+01033:                 checkpoint_path=(
+01034:                     best_macro_f1_path
+01035:                 ),
+01036:                 evaluation_dir=(
+01037:                     evaluation_root
+01038:                     / "best_macro_f1"
+01039:                 ),
+01040:                 max_val_batches=(
+01041:                     args.max_val_batches
+01042:                 ),
+01043:             )
+01044:         )
+01045: 
+01046:         print(
+01047:             "Best-Macro-F1 checkpoint:",
+01048:             f"{macro_metrics['macro_f1'] * 100:.3f}%",
+01049:         )
+01050: 
+01051:     print(
+01052:         "\nPOSTER V2 AFFECTNET-7 "
+01053:         "RUN COMPLETED"
+01054:     )
+01055: 
+
+========================================================================================
+SOURCE: affectnet8_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_affectnet8_locked_full_eval.py
+sha256: 1a7ce9e02bba83c5459a44f2f51c8496febcc1457f86d0442c59dec5792342fe
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, sampler=train_sampler, shuffle=False, drop_last=False, **common_loader_args, )
+line 198: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 215: pyramid_trans_expr2( img_size=224, num_classes=8, )
+line 464: model.state_dict()
+line 465: optimizer.state_dict()
+line 466: scheduler.state_dict()
+line 486: torch.load( checkpoint_path, map_location=device, )
+line 491: model.load_state_dict( checkpoint["state_dict"] )
+line 499: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 507: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 534: load_checkpoint( checkpoint_path=checkpoint_path, model=model, device=device, )
+line 651: build_dataloaders(args)
+line 715: load_checkpoint( checkpoint_path=args.resume, model=model, device=device, optimizer=optimizer, scheduler=scheduler, )
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 19-35
+00019: from datasets.affectnet8_manifest import (
+00020:     AFFECTNET8_CLASS_NAMES,
+00021:     AffectNet8ManifestDataset,
+00022: )
+00023: from evaluation.fer_metrics import (
+00024:     compute_fer_metrics,
+00025:     save_fer_evaluation,
+00026: )
+00027: from models.PosterV2_8cls import pyramid_trans_expr2
+00028: 
+00029: 
+00030: def parse_args():
+00031:     parser = argparse.ArgumentParser(
+00032:         description="POSTER V2 AffectNet-8 locked baseline"
+00033:     )
+00034: 
+00035:     parser.add_argument(
+
+[CONTEXT] lines 60-85
+00060:     parser.add_argument("--weight-decay", type=float, default=0.0)
+00061:     parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+00062:     parser.add_argument("--sam-rho", type=float, default=0.05)
+00063: 
+00064:     parser.add_argument("--seed", type=int, default=42)
+00065:     parser.add_argument("--print-freq", type=int, default=100)
+00066: 
+00067:     parser.add_argument(
+00068:         "--resume",
+00069:         type=str,
+00070:         default=None,
+00071:         help="Resume full training checkpoint.",
+00072:     )
+00073:     parser.add_argument(
+00074:         "--evaluate",
+00075:         type=str,
+00076:         default=None,
+00077:         help="Evaluate a checkpoint without training.",
+00078:     )
+00079: 
+00080:     parser.add_argument(
+00081:         "--max-train-batches",
+00082:         type=int,
+00083:         default=None,
+00084:         help="Debugging only. Limit training batches.",
+00085:     )
+
+[CONTEXT] lines 207-223
+00207:         train_dataset,
+00208:         val_dataset,
+00209:         train_loader,
+00210:         val_loader,
+00211:     )
+00212: 
+00213: 
+00214: def build_model(device: torch.device):
+00215:     model = pyramid_trans_expr2(
+00216:         img_size=224,
+00217:         num_classes=8,
+00218:     )
+00219: 
+00220:     model = model.to(device)
+00221: 
+00222:     return model
+00223: 
+
+[CONTEXT] lines 443-519
+00443:     temporary_path = output_path.with_suffix(
+00444:         output_path.suffix + ".tmp"
+00445:     )
+00446: 
+00447:     torch.save(state, temporary_path)
+00448:     temporary_path.replace(output_path)
+00449: 
+00450: 
+00451: def build_checkpoint(
+00452:     epoch,
+00453:     model,
+00454:     optimizer,
+00455:     scheduler,
+00456:     args,
+00457:     best_accuracy,
+00458:     best_macro_f1,
+00459:     epochs_no_improve,
+00460:     val_metrics,
+00461: ):
+00462:     return {
+00463:         "epoch": epoch,
+00464:         "state_dict": model.state_dict(),
+00465:         "optimizer": optimizer.state_dict(),
+00466:         "scheduler": scheduler.state_dict(),
+00467:         "best_accuracy": best_accuracy,
+00468:         "best_macro_f1": best_macro_f1,
+00469:         "epochs_no_improve": epochs_no_improve,
+00470:         "validation_metrics": val_metrics,
+00471:         "seed": args.seed,
+00472:         "arguments": vars(args),
+00473:         "class_names": list(
+00474:             AFFECTNET8_CLASS_NAMES
+00475:         ),
+00476:     }
+00477: 
+00478: 
+00479: def load_checkpoint(
+00480:     checkpoint_path,
+00481:     model,
+00482:     device,
+00483:     optimizer=None,
+00484:     scheduler=None,
+00485: ):
+00486:     checkpoint = torch.load(
+00487:         checkpoint_path,
+00488:         map_location=device,
+00489:     )
+00490: 
+00491:     model.load_state_dict(
+00492:         checkpoint["state_dict"]
+00493:     )
+00494: 
+00495:     if (
+00496:         optimizer is not None
+00497:         and "optimizer" in checkpoint
+00498:     ):
+00499:         optimizer.load_state_dict(
+00500:             checkpoint["optimizer"]
+00501:         )
+00502: 
+00503:     if (
+00504:         scheduler is not None
+00505:         and "scheduler" in checkpoint
+00506:     ):
+00507:         scheduler.load_state_dict(
+00508:             checkpoint["scheduler"]
+00509:         )
+00510: 
+00511:     return checkpoint
+00512: 
+00513: 
+00514: def save_epoch_history(
+00515:     history,
+00516:     output_path: Path,
+00517: ):
+00518:     dataframe = pd.DataFrame(history)
+00519:     dataframe.to_csv(
+
+[CONTEXT] lines 522-543
+00522:     )
+00523: 
+00524: 
+00525: def save_full_evaluation(
+00526:     model,
+00527:     loader,
+00528:     criterion,
+00529:     device,
+00530:     checkpoint_path,
+00531:     evaluation_dir,
+00532:     max_val_batches=None,
+00533: ):
+00534:     checkpoint = load_checkpoint(
+00535:         checkpoint_path=checkpoint_path,
+00536:         model=model,
+00537:         device=device,
+00538:     )
+00539: 
+00540:     metrics, outputs = validate(
+00541:         model=model,
+00542:         loader=loader,
+00543:         criterion=criterion,
+
+[CONTEXT] lines 556-576
+00556:         ],
+00557:         sample_indices=outputs["indices"],
+00558:     )
+00559: 
+00560:     saved_metrics["loss"] = metrics["loss"]
+00561:     saved_metrics["duration_seconds"] = (
+00562:         metrics["duration_seconds"]
+00563:     )
+00564:     saved_metrics["checkpoint"] = str(
+00565:         checkpoint_path
+00566:     )
+00567:     saved_metrics["checkpoint_epoch"] = int(
+00568:         checkpoint["epoch"]
+00569:     )
+00570: 
+00571:     with open(
+00572:         Path(evaluation_dir) / "metrics.json",
+00573:         "w",
+00574:     ) as file:
+00575:         json.dump(
+00576:             saved_metrics,
+
+[CONTEXT] lines 585-608
+00585:     args = parse_args()
+00586: 
+00587:     set_seed(args.seed)
+00588: 
+00589:     output_dir = Path(
+00590:         args.output_dir
+00591:     ).resolve()
+00592: 
+00593:     checkpoint_dir = (
+00594:         output_dir / "checkpoints"
+00595:     )
+00596:     evaluation_root = (
+00597:         output_dir / "evaluation"
+00598:     )
+00599: 
+00600:     checkpoint_dir.mkdir(
+00601:         parents=True,
+00602:         exist_ok=True,
+00603:     )
+00604:     evaluation_root.mkdir(
+00605:         parents=True,
+00606:         exist_ok=True,
+00607:     )
+00608: 
+
+[CONTEXT] lines 680-696
+00680:     )
+00681: 
+00682:     if args.evaluate is not None:
+00683:         metrics = save_full_evaluation(
+00684:             model=model,
+00685:             loader=val_loader,
+00686:             criterion=criterion,
+00687:             device=device,
+00688:             checkpoint_path=Path(
+00689:                 args.evaluate
+00690:             ),
+00691:             evaluation_dir=(
+00692:                 evaluation_root
+00693:                 / "manual_evaluation"
+00694:             ),
+00695:             max_val_batches=(
+00696:                 args.max_val_batches
+
+[CONTEXT] lines 706-763
+00706:     )
+00707: 
+00708:     start_epoch = 1
+00709:     best_accuracy = -1.0
+00710:     best_macro_f1 = -1.0
+00711:     epochs_no_improve = 0
+00712:     history = []
+00713: 
+00714:     if args.resume is not None:
+00715:         checkpoint = load_checkpoint(
+00716:             checkpoint_path=args.resume,
+00717:             model=model,
+00718:             device=device,
+00719:             optimizer=optimizer,
+00720:             scheduler=scheduler,
+00721:         )
+00722: 
+00723:         start_epoch = (
+00724:             int(checkpoint["epoch"]) + 1
+00725:         )
+00726:         best_accuracy = float(
+00727:             checkpoint.get(
+00728:                 "best_accuracy",
+00729:                 -1.0,
+00730:             )
+00731:         )
+00732:         best_macro_f1 = float(
+00733:             checkpoint.get(
+00734:                 "best_macro_f1",
+00735:                 -1.0,
+00736:             )
+00737:         )
+00738:         epochs_no_improve = int(
+00739:             checkpoint.get(
+00740:                 "epochs_no_improve",
+00741:                 0,
+00742:             )
+00743:         )
+00744: 
+00745:         history_path = (
+00746:             output_dir / "epoch_metrics.csv"
+00747:         )
+00748: 
+00749:         if history_path.is_file():
+00750:             history = pd.read_csv(
+00751:                 history_path
+00752:             ).to_dict("records")
+00753: 
+00754:         print(
+00755:             f"Resumed from epoch {start_epoch - 1}"
+00756:         )
+00757: 
+00758:     for epoch in range(
+00759:         start_epoch,
+00760:         args.epochs + 1,
+00761:     ):
+00762:         current_lr = (
+00763:             optimizer.param_groups[0]["lr"]
+
+[CONTEXT] lines 897-943
+00897:         save_epoch_history(
+00898:             history=history,
+00899:             output_path=(
+00900:                 output_dir
+00901:                 / "epoch_metrics.csv"
+00902:             ),
+00903:         )
+00904: 
+00905:         checkpoint_state = build_checkpoint(
+00906:             epoch=epoch,
+00907:             model=model,
+00908:             optimizer=optimizer,
+00909:             scheduler=scheduler,
+00910:             args=args,
+00911:             best_accuracy=best_accuracy,
+00912:             best_macro_f1=best_macro_f1,
+00913:             epochs_no_improve=(
+00914:                 epochs_no_improve
+00915:             ),
+00916:             val_metrics=val_metrics,
+00917:         )
+00918: 
+00919:         atomic_torch_save(
+00920:             checkpoint_state,
+00921:             checkpoint_dir
+00922:             / "last_checkpoint.pth",
+00923:         )
+00924: 
+00925:         if accuracy_improved:
+00926:             atomic_torch_save(
+00927:                 checkpoint_state,
+00928:                 checkpoint_dir
+00929:                 / "best_accuracy.pth",
+00930:             )
+00931: 
+00932:         if macro_f1_improved:
+00933:             atomic_torch_save(
+00934:                 checkpoint_state,
+00935:                 checkpoint_dir
+00936:                 / "best_macro_f1.pth",
+00937:             )
+00938: 
+00939:         print(
+00940:             f"Train loss: "
+00941:             f"{train_metrics['loss']:.5f}"
+00942:         )
+00943:         print(
+
+[CONTEXT] lines 983-1055
+00983:             >= args.patience
+00984:         ):
+00985:             print(
+00986:                 "Early stopping activated."
+00987:             )
+00988:             break
+00989: 
+00990:     best_accuracy_path = (
+00991:         checkpoint_dir
+00992:         / "best_accuracy.pth"
+00993:     )
+00994:     best_macro_f1_path = (
+00995:         checkpoint_dir
+00996:         / "best_macro_f1.pth"
+00997:     )
+00998: 
+00999:     print("\nRunning final full evaluations...")
+01000: 
+01001:     if best_accuracy_path.is_file():
+01002:         accuracy_metrics = (
+01003:             save_full_evaluation(
+01004:                 model=model,
+01005:                 loader=val_loader,
+01006:                 criterion=criterion,
+01007:                 device=device,
+01008:                 checkpoint_path=(
+01009:                     best_accuracy_path
+01010:                 ),
+01011:                 evaluation_dir=(
+01012:                     evaluation_root
+01013:                     / "best_accuracy"
+01014:                 ),
+01015:                 max_val_batches=(
+01016:                     args.max_val_batches
+01017:                 ),
+01018:             )
+01019:         )
+01020: 
+01021:         print(
+01022:             "Best-accuracy checkpoint:",
+01023:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01024:         )
+01025: 
+01026:     if best_macro_f1_path.is_file():
+01027:         macro_metrics = (
+01028:             save_full_evaluation(
+01029:                 model=model,
+01030:                 loader=val_loader,
+01031:                 criterion=criterion,
+01032:                 device=device,
+01033:                 checkpoint_path=(
+01034:                     best_macro_f1_path
+01035:                 ),
+01036:                 evaluation_dir=(
+01037:                     evaluation_root
+01038:                     / "best_macro_f1"
+01039:                 ),
+01040:                 max_val_batches=(
+01041:                     args.max_val_batches
+01042:                 ),
+01043:             )
+01044:         )
+01045: 
+01046:         print(
+01047:             "Best-Macro-F1 checkpoint:",
+01048:             f"{macro_metrics['macro_f1'] * 100:.3f}%",
+01049:         )
+01050: 
+01051:     print(
+01052:         "\nPOSTER V2 AFFECTNET-8 "
+01053:         "POSTER V2 AFFECTNET-8 RUN COMPLETED"
+01054:     )
+01055: 
+
+========================================================================================
+SOURCE: rafdb_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_rafdb_official_code_full_eval.py
+sha256: 78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa
+
+----- IMPORTANT CALLS -----
+line 185: DataLoader( train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=False, **common_loader_args, )
+line 193: DataLoader( test_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 210: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 456: model.state_dict()
+line 457: optimizer.state_dict()
+line 458: scheduler.state_dict()
+line 478: torch.load( checkpoint_path, map_location=device, )
+line 483: model.load_state_dict( checkpoint["state_dict"] )
+line 491: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 499: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 526: load_checkpoint( checkpoint_path=checkpoint_path, model=model, device=device, )
+line 643: build_dataloaders(args)
+line 707: load_checkpoint( checkpoint_path=args.resume, model=model, device=device, optimizer=optimizer, scheduler=scheduler, )
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 18-34
+00018:     RAFDB_CLASS_NAMES,
+00019:     RAFDBManifestDataset,
+00020: )
+00021: from evaluation.fer_metrics import (
+00022:     compute_fer_metrics,
+00023:     save_fer_evaluation,
+00024: )
+00025: from data_preprocessing.sam import SAM
+00026: from models.PosterV2_7cls import pyramid_trans_expr2
+00027: 
+00028: 
+00029: def parse_args():
+00030:     parser = argparse.ArgumentParser(
+00031:         description="POSTER V2 RAF-DB locked benchmark"
+00032:     )
+00033: 
+00034:     parser.add_argument(
+
+[CONTEXT] lines 58-83
+00058:     parser.add_argument("--lr", type=float, default=3.5e-5)
+00059:     parser.add_argument("--weight-decay", type=float, default=0.0)
+00060:     parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+00061: 
+00062:     parser.add_argument("--seed", type=int, default=42)
+00063:     parser.add_argument("--print-freq", type=int, default=100)
+00064: 
+00065:     parser.add_argument(
+00066:         "--resume",
+00067:         type=str,
+00068:         default=None,
+00069:         help="Resume full training checkpoint.",
+00070:     )
+00071:     parser.add_argument(
+00072:         "--evaluate",
+00073:         type=str,
+00074:         default=None,
+00075:         help="Evaluate a checkpoint without training.",
+00076:     )
+00077: 
+00078:     parser.add_argument(
+00079:         "--max-train-batches",
+00080:         type=int,
+00081:         default=None,
+00082:         help="Debugging only. Limit training batches.",
+00083:     )
+
+[CONTEXT] lines 202-218
+00202:         train_dataset,
+00203:         test_dataset,
+00204:         train_loader,
+00205:         test_loader,
+00206:     )
+00207: 
+00208: 
+00209: def build_model(device: torch.device):
+00210:     model = pyramid_trans_expr2(
+00211:         img_size=224,
+00212:         num_classes=7,
+00213:     )
+00214: 
+00215:     model = model.to(device)
+00216: 
+00217:     return model
+00218: 
+
+[CONTEXT] lines 435-511
+00435:     temporary_path = output_path.with_suffix(
+00436:         output_path.suffix + ".tmp"
+00437:     )
+00438: 
+00439:     torch.save(state, temporary_path)
+00440:     temporary_path.replace(output_path)
+00441: 
+00442: 
+00443: def build_checkpoint(
+00444:     epoch,
+00445:     model,
+00446:     optimizer,
+00447:     scheduler,
+00448:     args,
+00449:     best_accuracy,
+00450:     best_macro_f1,
+00451:     epochs_no_improve,
+00452:     test_metrics,
+00453: ):
+00454:     return {
+00455:         "epoch": epoch,
+00456:         "state_dict": model.state_dict(),
+00457:         "optimizer": optimizer.state_dict(),
+00458:         "scheduler": scheduler.state_dict(),
+00459:         "best_accuracy": best_accuracy,
+00460:         "best_macro_f1": best_macro_f1,
+00461:         "epochs_no_improve": epochs_no_improve,
+00462:         "test_metrics": test_metrics,
+00463:         "seed": args.seed,
+00464:         "arguments": vars(args),
+00465:         "class_names": list(
+00466:             RAFDB_CLASS_NAMES
+00467:         ),
+00468:     }
+00469: 
+00470: 
+00471: def load_checkpoint(
+00472:     checkpoint_path,
+00473:     model,
+00474:     device,
+00475:     optimizer=None,
+00476:     scheduler=None,
+00477: ):
+00478:     checkpoint = torch.load(
+00479:         checkpoint_path,
+00480:         map_location=device,
+00481:     )
+00482: 
+00483:     model.load_state_dict(
+00484:         checkpoint["state_dict"]
+00485:     )
+00486: 
+00487:     if (
+00488:         optimizer is not None
+00489:         and "optimizer" in checkpoint
+00490:     ):
+00491:         optimizer.load_state_dict(
+00492:             checkpoint["optimizer"]
+00493:         )
+00494: 
+00495:     if (
+00496:         scheduler is not None
+00497:         and "scheduler" in checkpoint
+00498:     ):
+00499:         scheduler.load_state_dict(
+00500:             checkpoint["scheduler"]
+00501:         )
+00502: 
+00503:     return checkpoint
+00504: 
+00505: 
+00506: def save_epoch_history(
+00507:     history,
+00508:     output_path: Path,
+00509: ):
+00510:     dataframe = pd.DataFrame(history)
+00511:     dataframe.to_csv(
+
+[CONTEXT] lines 514-535
+00514:     )
+00515: 
+00516: 
+00517: def save_full_evaluation(
+00518:     model,
+00519:     loader,
+00520:     criterion,
+00521:     device,
+00522:     checkpoint_path,
+00523:     evaluation_dir,
+00524:     max_test_batches=None,
+00525: ):
+00526:     checkpoint = load_checkpoint(
+00527:         checkpoint_path=checkpoint_path,
+00528:         model=model,
+00529:         device=device,
+00530:     )
+00531: 
+00532:     metrics, outputs = validate(
+00533:         model=model,
+00534:         loader=loader,
+00535:         criterion=criterion,
+
+[CONTEXT] lines 548-568
+00548:         ],
+00549:         sample_indices=outputs["indices"],
+00550:     )
+00551: 
+00552:     saved_metrics["loss"] = metrics["loss"]
+00553:     saved_metrics["duration_seconds"] = (
+00554:         metrics["duration_seconds"]
+00555:     )
+00556:     saved_metrics["checkpoint"] = str(
+00557:         checkpoint_path
+00558:     )
+00559:     saved_metrics["checkpoint_epoch"] = int(
+00560:         checkpoint["epoch"]
+00561:     )
+00562: 
+00563:     with open(
+00564:         Path(evaluation_dir) / "metrics.json",
+00565:         "w",
+00566:     ) as file:
+00567:         json.dump(
+00568:             saved_metrics,
+
+[CONTEXT] lines 577-600
+00577:     args = parse_args()
+00578: 
+00579:     set_seed(args.seed)
+00580: 
+00581:     output_dir = Path(
+00582:         args.output_dir
+00583:     ).resolve()
+00584: 
+00585:     checkpoint_dir = (
+00586:         output_dir / "checkpoints"
+00587:     )
+00588:     evaluation_root = (
+00589:         output_dir / "evaluation"
+00590:     )
+00591: 
+00592:     checkpoint_dir.mkdir(
+00593:         parents=True,
+00594:         exist_ok=True,
+00595:     )
+00596:     evaluation_root.mkdir(
+00597:         parents=True,
+00598:         exist_ok=True,
+00599:     )
+00600: 
+
+[CONTEXT] lines 672-688
+00672:     )
+00673: 
+00674:     if args.evaluate is not None:
+00675:         metrics = save_full_evaluation(
+00676:             model=model,
+00677:             loader=test_loader,
+00678:             criterion=criterion,
+00679:             device=device,
+00680:             checkpoint_path=Path(
+00681:                 args.evaluate
+00682:             ),
+00683:             evaluation_dir=(
+00684:                 evaluation_root
+00685:                 / "manual_evaluation"
+00686:             ),
+00687:             max_test_batches=(
+00688:                 args.max_test_batches
+
+[CONTEXT] lines 698-755
+00698:     )
+00699: 
+00700:     start_epoch = 1
+00701:     best_accuracy = -1.0
+00702:     best_macro_f1 = -1.0
+00703:     epochs_no_improve = 0
+00704:     history = []
+00705: 
+00706:     if args.resume is not None:
+00707:         checkpoint = load_checkpoint(
+00708:             checkpoint_path=args.resume,
+00709:             model=model,
+00710:             device=device,
+00711:             optimizer=optimizer,
+00712:             scheduler=scheduler,
+00713:         )
+00714: 
+00715:         start_epoch = (
+00716:             int(checkpoint["epoch"]) + 1
+00717:         )
+00718:         best_accuracy = float(
+00719:             checkpoint.get(
+00720:                 "best_accuracy",
+00721:                 -1.0,
+00722:             )
+00723:         )
+00724:         best_macro_f1 = float(
+00725:             checkpoint.get(
+00726:                 "best_macro_f1",
+00727:                 -1.0,
+00728:             )
+00729:         )
+00730:         epochs_no_improve = int(
+00731:             checkpoint.get(
+00732:                 "epochs_no_improve",
+00733:                 0,
+00734:             )
+00735:         )
+00736: 
+00737:         history_path = (
+00738:             output_dir / "epoch_metrics.csv"
+00739:         )
+00740: 
+00741:         if history_path.is_file():
+00742:             history = pd.read_csv(
+00743:                 history_path
+00744:             ).to_dict("records")
+00745: 
+00746:         print(
+00747:             f"Resumed from epoch {start_epoch - 1}"
+00748:         )
+00749: 
+00750:     for epoch in range(
+00751:         start_epoch,
+00752:         args.epochs + 1,
+00753:     ):
+00754:         current_lr = (
+00755:             optimizer.param_groups[0]["lr"]
+
+[CONTEXT] lines 889-935
+00889:         save_epoch_history(
+00890:             history=history,
+00891:             output_path=(
+00892:                 output_dir
+00893:                 / "epoch_metrics.csv"
+00894:             ),
+00895:         )
+00896: 
+00897:         checkpoint_state = build_checkpoint(
+00898:             epoch=epoch,
+00899:             model=model,
+00900:             optimizer=optimizer,
+00901:             scheduler=scheduler,
+00902:             args=args,
+00903:             best_accuracy=best_accuracy,
+00904:             best_macro_f1=best_macro_f1,
+00905:             epochs_no_improve=(
+00906:                 epochs_no_improve
+00907:             ),
+00908:             test_metrics=test_metrics,
+00909:         )
+00910: 
+00911:         atomic_torch_save(
+00912:             checkpoint_state,
+00913:             checkpoint_dir
+00914:             / "last_checkpoint.pth",
+00915:         )
+00916: 
+00917:         if accuracy_improved:
+00918:             atomic_torch_save(
+00919:                 checkpoint_state,
+00920:                 checkpoint_dir
+00921:                 / "best_accuracy.pth",
+00922:             )
+00923: 
+00924:         if macro_f1_improved:
+00925:             atomic_torch_save(
+00926:                 checkpoint_state,
+00927:                 checkpoint_dir
+00928:                 / "best_macro_f1.pth",
+00929:             )
+00930: 
+00931:         print(
+00932:             f"Train loss: "
+00933:             f"{train_metrics['loss']:.5f}"
+00934:         )
+00935:         print(
+
+[CONTEXT] lines 975-1047
+00975:             >= args.patience
+00976:         ):
+00977:             print(
+00978:                 "Early stopping activated."
+00979:             )
+00980:             break
+00981: 
+00982:     best_accuracy_path = (
+00983:         checkpoint_dir
+00984:         / "best_accuracy.pth"
+00985:     )
+00986:     best_macro_f1_path = (
+00987:         checkpoint_dir
+00988:         / "best_macro_f1.pth"
+00989:     )
+00990: 
+00991:     print("\nRunning final full evaluations...")
+00992: 
+00993:     if best_accuracy_path.is_file():
+00994:         accuracy_metrics = (
+00995:             save_full_evaluation(
+00996:                 model=model,
+00997:                 loader=test_loader,
+00998:                 criterion=criterion,
+00999:                 device=device,
+01000:                 checkpoint_path=(
+01001:                     best_accuracy_path
+01002:                 ),
+01003:                 evaluation_dir=(
+01004:                     evaluation_root
+01005:                     / "best_accuracy"
+01006:                 ),
+01007:                 max_test_batches=(
+01008:                     args.max_test_batches
+01009:                 ),
+01010:             )
+01011:         )
+01012: 
+01013:         print(
+01014:             "Best-accuracy checkpoint:",
+01015:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01016:         )
+01017: 
+01018:     if best_macro_f1_path.is_file():
+01019:         macro_metrics = (
+01020:             save_full_evaluation(
+01021:                 model=model,
+01022:                 loader=test_loader,
+01023:                 criterion=criterion,
+01024:                 device=device,
+01025:                 checkpoint_path=(
+01026:                     best_macro_f1_path
+01027:                 ),
+01028:                 evaluation_dir=(
+01029:                     evaluation_root
+01030:                     / "best_macro_f1"
+01031:                 ),
+01032:                 max_test_batches=(
+01033:                     args.max_test_batches
+01034:                 ),
+01035:             )
+01036:         )
+01037: 
+01038:         print(
+01039:             "Best-Macro-F1 checkpoint:",
+01040:             f"{macro_metrics['macro_f1'] * 100:.3f}%",
+01041:         )
+01042: 
+01043:     print(
+01044:         "\nPOSTER V2 AFFECTNET-7 "
+01045:         "RUN COMPLETED"
+01046:     )
+01047: 
+
+========================================================================================
+SOURCE: fer2013_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_fer2013_locked_full_eval.py
+sha256: f283dd41a01c5436b7ee15953119fd7135f7ce2b5ede2cc93e256ea9ec4a78c7
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=False, **common_loader_args, )
+line 197: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 214: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 460: model.state_dict()
+line 461: optimizer.state_dict()
+line 462: scheduler.state_dict()
+line 482: torch.load( checkpoint_path, map_location=device, )
+line 487: model.load_state_dict( checkpoint["state_dict"] )
+line 495: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 503: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 530: load_checkpoint( checkpoint_path=checkpoint_path, model=model, device=device, )
+line 647: build_dataloaders(args)
+line 711: load_checkpoint( checkpoint_path=args.resume, model=model, device=device, optimizer=optimizer, scheduler=scheduler, )
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 18-34
+00018:     FER2013_CLASS_NAMES,
+00019:     FER2013ManifestDataset,
+00020: )
+00021: from evaluation.fer_metrics import (
+00022:     compute_fer_metrics,
+00023:     save_fer_evaluation,
+00024: )
+00025: from data_preprocessing.sam import SAM
+00026: from models.PosterV2_7cls import pyramid_trans_expr2
+00027: 
+00028: 
+00029: def parse_args():
+00030:     parser = argparse.ArgumentParser(
+00031:         description="POSTER V2 FER2013 canonical benchmark"
+00032:     )
+00033: 
+00034:     parser.add_argument(
+
+[CONTEXT] lines 58-83
+00058:     parser.add_argument("--lr", type=float, default=3.5e-5)
+00059:     parser.add_argument("--weight-decay", type=float, default=0.0)
+00060:     parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+00061: 
+00062:     parser.add_argument("--seed", type=int, default=42)
+00063:     parser.add_argument("--print-freq", type=int, default=100)
+00064: 
+00065:     parser.add_argument(
+00066:         "--resume",
+00067:         type=str,
+00068:         default=None,
+00069:         help="Resume full training checkpoint.",
+00070:     )
+00071:     parser.add_argument(
+00072:         "--evaluate",
+00073:         type=str,
+00074:         default=None,
+00075:         help="Evaluate a checkpoint without training.",
+00076:     )
+00077: 
+00078:     parser.add_argument(
+00079:         "--max-train-batches",
+00080:         type=int,
+00081:         default=None,
+00082:         help="Debugging only. Limit training batches.",
+00083:     )
+
+[CONTEXT] lines 206-222
+00206:         train_dataset,
+00207:         val_dataset,
+00208:         train_loader,
+00209:         val_loader,
+00210:     )
+00211: 
+00212: 
+00213: def build_model(device: torch.device):
+00214:     model = pyramid_trans_expr2(
+00215:         img_size=224,
+00216:         num_classes=7,
+00217:     )
+00218: 
+00219:     model = model.to(device)
+00220: 
+00221:     return model
+00222: 
+
+[CONTEXT] lines 439-515
+00439:     temporary_path = output_path.with_suffix(
+00440:         output_path.suffix + ".tmp"
+00441:     )
+00442: 
+00443:     torch.save(state, temporary_path)
+00444:     temporary_path.replace(output_path)
+00445: 
+00446: 
+00447: def build_checkpoint(
+00448:     epoch,
+00449:     model,
+00450:     optimizer,
+00451:     scheduler,
+00452:     args,
+00453:     best_accuracy,
+00454:     best_macro_f1,
+00455:     epochs_no_improve,
+00456:     val_metrics,
+00457: ):
+00458:     return {
+00459:         "epoch": epoch,
+00460:         "state_dict": model.state_dict(),
+00461:         "optimizer": optimizer.state_dict(),
+00462:         "scheduler": scheduler.state_dict(),
+00463:         "best_accuracy": best_accuracy,
+00464:         "best_macro_f1": best_macro_f1,
+00465:         "epochs_no_improve": epochs_no_improve,
+00466:         "val_metrics": val_metrics,
+00467:         "seed": args.seed,
+00468:         "arguments": vars(args),
+00469:         "class_names": list(
+00470:             FER2013_CLASS_NAMES
+00471:         ),
+00472:     }
+00473: 
+00474: 
+00475: def load_checkpoint(
+00476:     checkpoint_path,
+00477:     model,
+00478:     device,
+00479:     optimizer=None,
+00480:     scheduler=None,
+00481: ):
+00482:     checkpoint = torch.load(
+00483:         checkpoint_path,
+00484:         map_location=device,
+00485:     )
+00486: 
+00487:     model.load_state_dict(
+00488:         checkpoint["state_dict"]
+00489:     )
+00490: 
+00491:     if (
+00492:         optimizer is not None
+00493:         and "optimizer" in checkpoint
+00494:     ):
+00495:         optimizer.load_state_dict(
+00496:             checkpoint["optimizer"]
+00497:         )
+00498: 
+00499:     if (
+00500:         scheduler is not None
+00501:         and "scheduler" in checkpoint
+00502:     ):
+00503:         scheduler.load_state_dict(
+00504:             checkpoint["scheduler"]
+00505:         )
+00506: 
+00507:     return checkpoint
+00508: 
+00509: 
+00510: def save_epoch_history(
+00511:     history,
+00512:     output_path: Path,
+00513: ):
+00514:     dataframe = pd.DataFrame(history)
+00515:     dataframe.to_csv(
+
+[CONTEXT] lines 518-539
+00518:     )
+00519: 
+00520: 
+00521: def save_full_evaluation(
+00522:     model,
+00523:     loader,
+00524:     criterion,
+00525:     device,
+00526:     checkpoint_path,
+00527:     evaluation_dir,
+00528:     max_val_batches=None,
+00529: ):
+00530:     checkpoint = load_checkpoint(
+00531:         checkpoint_path=checkpoint_path,
+00532:         model=model,
+00533:         device=device,
+00534:     )
+00535: 
+00536:     metrics, outputs = validate(
+00537:         model=model,
+00538:         loader=loader,
+00539:         criterion=criterion,
+
+[CONTEXT] lines 552-572
+00552:         ],
+00553:         sample_indices=outputs["indices"],
+00554:     )
+00555: 
+00556:     saved_metrics["loss"] = metrics["loss"]
+00557:     saved_metrics["duration_seconds"] = (
+00558:         metrics["duration_seconds"]
+00559:     )
+00560:     saved_metrics["checkpoint"] = str(
+00561:         checkpoint_path
+00562:     )
+00563:     saved_metrics["checkpoint_epoch"] = int(
+00564:         checkpoint["epoch"]
+00565:     )
+00566: 
+00567:     with open(
+00568:         Path(evaluation_dir) / "metrics.json",
+00569:         "w",
+00570:     ) as file:
+00571:         json.dump(
+00572:             saved_metrics,
+
+[CONTEXT] lines 581-604
+00581:     args = parse_args()
+00582: 
+00583:     set_seed(args.seed)
+00584: 
+00585:     output_dir = Path(
+00586:         args.output_dir
+00587:     ).resolve()
+00588: 
+00589:     checkpoint_dir = (
+00590:         output_dir / "checkpoints"
+00591:     )
+00592:     evaluation_root = (
+00593:         output_dir / "evaluation"
+00594:     )
+00595: 
+00596:     checkpoint_dir.mkdir(
+00597:         parents=True,
+00598:         exist_ok=True,
+00599:     )
+00600:     evaluation_root.mkdir(
+00601:         parents=True,
+00602:         exist_ok=True,
+00603:     )
+00604: 
+
+[CONTEXT] lines 676-692
+00676:     )
+00677: 
+00678:     if args.evaluate is not None:
+00679:         metrics = save_full_evaluation(
+00680:             model=model,
+00681:             loader=val_loader,
+00682:             criterion=criterion,
+00683:             device=device,
+00684:             checkpoint_path=Path(
+00685:                 args.evaluate
+00686:             ),
+00687:             evaluation_dir=(
+00688:                 evaluation_root
+00689:                 / "manual_evaluation"
+00690:             ),
+00691:             max_val_batches=(
+00692:                 args.max_val_batches
+
+[CONTEXT] lines 702-759
+00702:     )
+00703: 
+00704:     start_epoch = 1
+00705:     best_accuracy = -1.0
+00706:     best_macro_f1 = -1.0
+00707:     epochs_no_improve = 0
+00708:     history = []
+00709: 
+00710:     if args.resume is not None:
+00711:         checkpoint = load_checkpoint(
+00712:             checkpoint_path=args.resume,
+00713:             model=model,
+00714:             device=device,
+00715:             optimizer=optimizer,
+00716:             scheduler=scheduler,
+00717:         )
+00718: 
+00719:         start_epoch = (
+00720:             int(checkpoint["epoch"]) + 1
+00721:         )
+00722:         best_accuracy = float(
+00723:             checkpoint.get(
+00724:                 "best_accuracy",
+00725:                 -1.0,
+00726:             )
+00727:         )
+00728:         best_macro_f1 = float(
+00729:             checkpoint.get(
+00730:                 "best_macro_f1",
+00731:                 -1.0,
+00732:             )
+00733:         )
+00734:         epochs_no_improve = int(
+00735:             checkpoint.get(
+00736:                 "epochs_no_improve",
+00737:                 0,
+00738:             )
+00739:         )
+00740: 
+00741:         history_path = (
+00742:             output_dir / "epoch_metrics.csv"
+00743:         )
+00744: 
+00745:         if history_path.is_file():
+00746:             history = pd.read_csv(
+00747:                 history_path
+00748:             ).to_dict("records")
+00749: 
+00750:         print(
+00751:             f"Resumed from epoch {start_epoch - 1}"
+00752:         )
+00753: 
+00754:     for epoch in range(
+00755:         start_epoch,
+00756:         args.epochs + 1,
+00757:     ):
+00758:         current_lr = (
+00759:             optimizer.param_groups[0]["lr"]
+
+[CONTEXT] lines 893-939
+00893:         save_epoch_history(
+00894:             history=history,
+00895:             output_path=(
+00896:                 output_dir
+00897:                 / "epoch_metrics.csv"
+00898:             ),
+00899:         )
+00900: 
+00901:         checkpoint_state = build_checkpoint(
+00902:             epoch=epoch,
+00903:             model=model,
+00904:             optimizer=optimizer,
+00905:             scheduler=scheduler,
+00906:             args=args,
+00907:             best_accuracy=best_accuracy,
+00908:             best_macro_f1=best_macro_f1,
+00909:             epochs_no_improve=(
+00910:                 epochs_no_improve
+00911:             ),
+00912:             val_metrics=val_metrics,
+00913:         )
+00914: 
+00915:         atomic_torch_save(
+00916:             checkpoint_state,
+00917:             checkpoint_dir
+00918:             / "last_checkpoint.pth",
+00919:         )
+00920: 
+00921:         if accuracy_improved:
+00922:             atomic_torch_save(
+00923:                 checkpoint_state,
+00924:                 checkpoint_dir
+00925:                 / "best_accuracy.pth",
+00926:             )
+00927: 
+00928:         if macro_f1_improved:
+00929:             atomic_torch_save(
+00930:                 checkpoint_state,
+00931:                 checkpoint_dir
+00932:                 / "best_macro_f1.pth",
+00933:             )
+00934: 
+00935:         print(
+00936:             f"Train loss: "
+00937:             f"{train_metrics['loss']:.5f}"
+00938:         )
+00939:         print(
+
+[CONTEXT] lines 979-1051
+00979:             >= args.patience
+00980:         ):
+00981:             print(
+00982:                 "Early stopping activated."
+00983:             )
+00984:             break
+00985: 
+00986:     best_accuracy_path = (
+00987:         checkpoint_dir
+00988:         / "best_accuracy.pth"
+00989:     )
+00990:     best_macro_f1_path = (
+00991:         checkpoint_dir
+00992:         / "best_macro_f1.pth"
+00993:     )
+00994: 
+00995:     print("\nRunning final full evaluations...")
+00996: 
+00997:     if best_accuracy_path.is_file():
+00998:         accuracy_metrics = (
+00999:             save_full_evaluation(
+01000:                 model=model,
+01001:                 loader=val_loader,
+01002:                 criterion=criterion,
+01003:                 device=device,
+01004:                 checkpoint_path=(
+01005:                     best_accuracy_path
+01006:                 ),
+01007:                 evaluation_dir=(
+01008:                     evaluation_root
+01009:                     / "best_accuracy"
+01010:                 ),
+01011:                 max_val_batches=(
+01012:                     args.max_val_batches
+01013:                 ),
+01014:             )
+01015:         )
+01016: 
+01017:         print(
+01018:             "Best-accuracy checkpoint:",
+01019:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01020:         )
+01021: 
+01022:     if best_macro_f1_path.is_file():
+01023:         macro_metrics = (
+01024:             save_full_evaluation(
+01025:                 model=model,
+01026:                 loader=val_loader,
+01027:                 criterion=criterion,
+01028:                 device=device,
+01029:                 checkpoint_path=(
+01030:                     best_macro_f1_path
+01031:                 ),
+01032:                 evaluation_dir=(
+01033:                     evaluation_root
+01034:                     / "best_macro_f1"
+01035:                 ),
+01036:                 max_val_batches=(
+01037:                     args.max_val_batches
+01038:                 ),
+01039:             )
+01040:         )
+01041: 
+01042:         print(
+01043:             "Best-Macro-F1 checkpoint:",
+01044:             f"{macro_metrics['macro_f1'] * 100:.3f}%",
+01045:         )
+01046: 
+01047:     print(
+01048:         "\nPOSTER V2 AFFECTNET-7 "
+01049:         "RUN COMPLETED"
+01050:     )
+01051: 
+
+========================================================================================
+SOURCE: expw_training
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/training_reference/main_expw_locked_full_eval.py
+sha256: e50c47db7ef403008c6545ae6e76b6f762b715574e9e79fd388cf1fa4ba2da38
+
+----- IMPORTANT CALLS -----
+line 189: DataLoader( train_dataset, batch_size=args.batch_size, shuffle=True, drop_last=False, **common_loader_args, )
+line 197: DataLoader( val_dataset, batch_size=args.batch_size, shuffle=False, drop_last=False, **common_loader_args, )
+line 214: pyramid_trans_expr2( img_size=224, num_classes=7, )
+line 460: model.state_dict()
+line 461: optimizer.state_dict()
+line 462: scheduler.state_dict()
+line 482: torch.load( checkpoint_path, map_location=device, )
+line 487: model.load_state_dict( checkpoint["state_dict"] )
+line 495: optimizer.load_state_dict( checkpoint["optimizer"] )
+line 503: scheduler.load_state_dict( checkpoint["scheduler"] )
+line 530: load_checkpoint( checkpoint_path=checkpoint_path, model=model, device=device, )
+line 647: build_dataloaders(args)
+line 711: load_checkpoint( checkpoint_path=args.resume, model=model, device=device, optimizer=optimizer, scheduler=scheduler, )
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 18-34
+00018:     EXPW_CLASS_NAMES,
+00019:     ExpWManifestDataset,
+00020: )
+00021: from evaluation.fer_metrics import (
+00022:     compute_fer_metrics,
+00023:     save_fer_evaluation,
+00024: )
+00025: from data_preprocessing.sam import SAM
+00026: from models.PosterV2_7cls import pyramid_trans_expr2
+00027: 
+00028: 
+00029: def parse_args():
+00030:     parser = argparse.ArgumentParser(
+00031:         description="POSTER V2 ExpW leakage-clean benchmark"
+00032:     )
+00033: 
+00034:     parser.add_argument(
+
+[CONTEXT] lines 58-83
+00058:     parser.add_argument("--lr", type=float, default=3.5e-5)
+00059:     parser.add_argument("--weight-decay", type=float, default=0.0)
+00060:     parser.add_argument("--scheduler-gamma", type=float, default=0.98)
+00061: 
+00062:     parser.add_argument("--seed", type=int, default=42)
+00063:     parser.add_argument("--print-freq", type=int, default=100)
+00064: 
+00065:     parser.add_argument(
+00066:         "--resume",
+00067:         type=str,
+00068:         default=None,
+00069:         help="Resume full training checkpoint.",
+00070:     )
+00071:     parser.add_argument(
+00072:         "--evaluate",
+00073:         type=str,
+00074:         default=None,
+00075:         help="Evaluate a checkpoint without training.",
+00076:     )
+00077: 
+00078:     parser.add_argument(
+00079:         "--max-train-batches",
+00080:         type=int,
+00081:         default=None,
+00082:         help="Debugging only. Limit training batches.",
+00083:     )
+
+[CONTEXT] lines 206-222
+00206:         train_dataset,
+00207:         val_dataset,
+00208:         train_loader,
+00209:         val_loader,
+00210:     )
+00211: 
+00212: 
+00213: def build_model(device: torch.device):
+00214:     model = pyramid_trans_expr2(
+00215:         img_size=224,
+00216:         num_classes=7,
+00217:     )
+00218: 
+00219:     model = model.to(device)
+00220: 
+00221:     return model
+00222: 
+
+[CONTEXT] lines 439-515
+00439:     temporary_path = output_path.with_suffix(
+00440:         output_path.suffix + ".tmp"
+00441:     )
+00442: 
+00443:     torch.save(state, temporary_path)
+00444:     temporary_path.replace(output_path)
+00445: 
+00446: 
+00447: def build_checkpoint(
+00448:     epoch,
+00449:     model,
+00450:     optimizer,
+00451:     scheduler,
+00452:     args,
+00453:     best_accuracy,
+00454:     best_macro_f1,
+00455:     epochs_no_improve,
+00456:     val_metrics,
+00457: ):
+00458:     return {
+00459:         "epoch": epoch,
+00460:         "state_dict": model.state_dict(),
+00461:         "optimizer": optimizer.state_dict(),
+00462:         "scheduler": scheduler.state_dict(),
+00463:         "best_accuracy": best_accuracy,
+00464:         "best_macro_f1": best_macro_f1,
+00465:         "epochs_no_improve": epochs_no_improve,
+00466:         "val_metrics": val_metrics,
+00467:         "seed": args.seed,
+00468:         "arguments": vars(args),
+00469:         "class_names": list(
+00470:             EXPW_CLASS_NAMES
+00471:         ),
+00472:     }
+00473: 
+00474: 
+00475: def load_checkpoint(
+00476:     checkpoint_path,
+00477:     model,
+00478:     device,
+00479:     optimizer=None,
+00480:     scheduler=None,
+00481: ):
+00482:     checkpoint = torch.load(
+00483:         checkpoint_path,
+00484:         map_location=device,
+00485:     )
+00486: 
+00487:     model.load_state_dict(
+00488:         checkpoint["state_dict"]
+00489:     )
+00490: 
+00491:     if (
+00492:         optimizer is not None
+00493:         and "optimizer" in checkpoint
+00494:     ):
+00495:         optimizer.load_state_dict(
+00496:             checkpoint["optimizer"]
+00497:         )
+00498: 
+00499:     if (
+00500:         scheduler is not None
+00501:         and "scheduler" in checkpoint
+00502:     ):
+00503:         scheduler.load_state_dict(
+00504:             checkpoint["scheduler"]
+00505:         )
+00506: 
+00507:     return checkpoint
+00508: 
+00509: 
+00510: def save_epoch_history(
+00511:     history,
+00512:     output_path: Path,
+00513: ):
+00514:     dataframe = pd.DataFrame(history)
+00515:     dataframe.to_csv(
+
+[CONTEXT] lines 518-539
+00518:     )
+00519: 
+00520: 
+00521: def save_full_evaluation(
+00522:     model,
+00523:     loader,
+00524:     criterion,
+00525:     device,
+00526:     checkpoint_path,
+00527:     evaluation_dir,
+00528:     max_val_batches=None,
+00529: ):
+00530:     checkpoint = load_checkpoint(
+00531:         checkpoint_path=checkpoint_path,
+00532:         model=model,
+00533:         device=device,
+00534:     )
+00535: 
+00536:     metrics, outputs = validate(
+00537:         model=model,
+00538:         loader=loader,
+00539:         criterion=criterion,
+
+[CONTEXT] lines 552-572
+00552:         ],
+00553:         sample_indices=outputs["indices"],
+00554:     )
+00555: 
+00556:     saved_metrics["loss"] = metrics["loss"]
+00557:     saved_metrics["duration_seconds"] = (
+00558:         metrics["duration_seconds"]
+00559:     )
+00560:     saved_metrics["checkpoint"] = str(
+00561:         checkpoint_path
+00562:     )
+00563:     saved_metrics["checkpoint_epoch"] = int(
+00564:         checkpoint["epoch"]
+00565:     )
+00566: 
+00567:     with open(
+00568:         Path(evaluation_dir) / "metrics.json",
+00569:         "w",
+00570:     ) as file:
+00571:         json.dump(
+00572:             saved_metrics,
+
+[CONTEXT] lines 581-604
+00581:     args = parse_args()
+00582: 
+00583:     set_seed(args.seed)
+00584: 
+00585:     output_dir = Path(
+00586:         args.output_dir
+00587:     ).resolve()
+00588: 
+00589:     checkpoint_dir = (
+00590:         output_dir / "checkpoints"
+00591:     )
+00592:     evaluation_root = (
+00593:         output_dir / "evaluation"
+00594:     )
+00595: 
+00596:     checkpoint_dir.mkdir(
+00597:         parents=True,
+00598:         exist_ok=True,
+00599:     )
+00600:     evaluation_root.mkdir(
+00601:         parents=True,
+00602:         exist_ok=True,
+00603:     )
+00604: 
+
+[CONTEXT] lines 676-692
+00676:     )
+00677: 
+00678:     if args.evaluate is not None:
+00679:         metrics = save_full_evaluation(
+00680:             model=model,
+00681:             loader=val_loader,
+00682:             criterion=criterion,
+00683:             device=device,
+00684:             checkpoint_path=Path(
+00685:                 args.evaluate
+00686:             ),
+00687:             evaluation_dir=(
+00688:                 evaluation_root
+00689:                 / "manual_evaluation"
+00690:             ),
+00691:             max_val_batches=(
+00692:                 args.max_val_batches
+
+[CONTEXT] lines 702-759
+00702:     )
+00703: 
+00704:     start_epoch = 1
+00705:     best_accuracy = -1.0
+00706:     best_macro_f1 = -1.0
+00707:     epochs_no_improve = 0
+00708:     history = []
+00709: 
+00710:     if args.resume is not None:
+00711:         checkpoint = load_checkpoint(
+00712:             checkpoint_path=args.resume,
+00713:             model=model,
+00714:             device=device,
+00715:             optimizer=optimizer,
+00716:             scheduler=scheduler,
+00717:         )
+00718: 
+00719:         start_epoch = (
+00720:             int(checkpoint["epoch"]) + 1
+00721:         )
+00722:         best_accuracy = float(
+00723:             checkpoint.get(
+00724:                 "best_accuracy",
+00725:                 -1.0,
+00726:             )
+00727:         )
+00728:         best_macro_f1 = float(
+00729:             checkpoint.get(
+00730:                 "best_macro_f1",
+00731:                 -1.0,
+00732:             )
+00733:         )
+00734:         epochs_no_improve = int(
+00735:             checkpoint.get(
+00736:                 "epochs_no_improve",
+00737:                 0,
+00738:             )
+00739:         )
+00740: 
+00741:         history_path = (
+00742:             output_dir / "epoch_metrics.csv"
+00743:         )
+00744: 
+00745:         if history_path.is_file():
+00746:             history = pd.read_csv(
+00747:                 history_path
+00748:             ).to_dict("records")
+00749: 
+00750:         print(
+00751:             f"Resumed from epoch {start_epoch - 1}"
+00752:         )
+00753: 
+00754:     for epoch in range(
+00755:         start_epoch,
+00756:         args.epochs + 1,
+00757:     ):
+00758:         current_lr = (
+00759:             optimizer.param_groups[0]["lr"]
+
+[CONTEXT] lines 893-939
+00893:         save_epoch_history(
+00894:             history=history,
+00895:             output_path=(
+00896:                 output_dir
+00897:                 / "epoch_metrics.csv"
+00898:             ),
+00899:         )
+00900: 
+00901:         checkpoint_state = build_checkpoint(
+00902:             epoch=epoch,
+00903:             model=model,
+00904:             optimizer=optimizer,
+00905:             scheduler=scheduler,
+00906:             args=args,
+00907:             best_accuracy=best_accuracy,
+00908:             best_macro_f1=best_macro_f1,
+00909:             epochs_no_improve=(
+00910:                 epochs_no_improve
+00911:             ),
+00912:             val_metrics=val_metrics,
+00913:         )
+00914: 
+00915:         atomic_torch_save(
+00916:             checkpoint_state,
+00917:             checkpoint_dir
+00918:             / "last_checkpoint.pth",
+00919:         )
+00920: 
+00921:         if accuracy_improved:
+00922:             atomic_torch_save(
+00923:                 checkpoint_state,
+00924:                 checkpoint_dir
+00925:                 / "best_accuracy.pth",
+00926:             )
+00927: 
+00928:         if macro_f1_improved:
+00929:             atomic_torch_save(
+00930:                 checkpoint_state,
+00931:                 checkpoint_dir
+00932:                 / "best_macro_f1.pth",
+00933:             )
+00934: 
+00935:         print(
+00936:             f"Train loss: "
+00937:             f"{train_metrics['loss']:.5f}"
+00938:         )
+00939:         print(
+
+[CONTEXT] lines 979-1051
+00979:             >= args.patience
+00980:         ):
+00981:             print(
+00982:                 "Early stopping activated."
+00983:             )
+00984:             break
+00985: 
+00986:     best_accuracy_path = (
+00987:         checkpoint_dir
+00988:         / "best_accuracy.pth"
+00989:     )
+00990:     best_macro_f1_path = (
+00991:         checkpoint_dir
+00992:         / "best_macro_f1.pth"
+00993:     )
+00994: 
+00995:     print("\nRunning final full evaluations...")
+00996: 
+00997:     if best_accuracy_path.is_file():
+00998:         accuracy_metrics = (
+00999:             save_full_evaluation(
+01000:                 model=model,
+01001:                 loader=val_loader,
+01002:                 criterion=criterion,
+01003:                 device=device,
+01004:                 checkpoint_path=(
+01005:                     best_accuracy_path
+01006:                 ),
+01007:                 evaluation_dir=(
+01008:                     evaluation_root
+01009:                     / "best_accuracy"
+01010:                 ),
+01011:                 max_val_batches=(
+01012:                     args.max_val_batches
+01013:                 ),
+01014:             )
+01015:         )
+01016: 
+01017:         print(
+01018:             "Best-accuracy checkpoint:",
+01019:             f"{accuracy_metrics['accuracy'] * 100:.3f}%",
+01020:         )
+01021: 
+01022:     if best_macro_f1_path.is_file():
+01023:         macro_metrics = (
+01024:             save_full_evaluation(
+01025:                 model=model,
+01026:                 loader=val_loader,
+01027:                 criterion=criterion,
+01028:                 device=device,
+01029:                 checkpoint_path=(
+01030:                     best_macro_f1_path
+01031:                 ),
+01032:                 evaluation_dir=(
+01033:                     evaluation_root
+01034:                     / "best_macro_f1"
+01035:                 ),
+01036:                 max_val_batches=(
+01037:                     args.max_val_batches
+01038:                 ),
+01039:             )
+01040:         )
+01041: 
+01042:         print(
+01043:             "Best-Macro-F1 checkpoint:",
+01044:             f"{macro_metrics['macro_f1'] * 100:.3f}%",
+01045:         )
+01046: 
+01047:     print(
+01048:         "\nPOSTER V2 AFFECTNET-7 "
+01049:         "RUN COMPLETED"
+01050:     )
+01051: 
+
+========================================================================================
+SOURCE: poster7_model
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_7cls.py
+sha256: 68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f
+
+----- IMPORTANT CALLS -----
+line 18: model.state_dict()
+line 21: state_dict.items()
+line 34: model.load_state_dict(model_dict)
+line 250: MobileFaceNet([112, 112], 136)
+line 251: torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+line 253: self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+line 260: Backbone(50, 0.0, 'ir')
+line 261: torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+line 263: load_ir50_pretrained(self.ir_back, ir_checkpoint)
+line 318: pyramid_trans_expr2()
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 1-42
+00001: import torch
+00002: import torch.nn as nn
+00003: from torch.nn import functional as F
+00004: from .mobilefacenet import MobileFaceNet
+00005: from .ir50 import Backbone
+00006: from .pretrained_loader import load_ir50_pretrained
+00007: from .vit_model import VisionTransformer, PatchEmbed
+00008: from timm.models.layers import trunc_normal_, DropPath
+00009: from thop import profile
+00010: 
+00011: 
+00012: def load_pretrained_weights(model, checkpoint):
+00013:     import collections
+00014:     if 'state_dict' in checkpoint:
+00015:         state_dict = checkpoint['state_dict']
+00016:     else:
+00017:         state_dict = checkpoint
+00018:     model_dict = model.state_dict()
+00019:     new_state_dict = collections.OrderedDict()
+00020:     matched_layers, discarded_layers = [], []
+00021:     for k, v in state_dict.items():
+00022:         # If the pretrained state_dict was saved as nn.DataParallel,
+00023:         # keys would contain "module.", which should be ignored.
+00024:         if k.startswith('module.'):
+00025:             k = k[7:]
+00026:         if k in model_dict and model_dict[k].size() == v.size():
+00027:             new_state_dict[k] = v
+00028:             matched_layers.append(k)
+00029:         else:
+00030:             discarded_layers.append(k)
+00031:     # new_state_dict.requires_grad = False
+00032:     model_dict.update(new_state_dict)
+00033: 
+00034:     model.load_state_dict(model_dict)
+00035:     print('load_weight', len(matched_layers))
+00036:     return model
+00037: 
+00038: def window_partition(x, window_size, h_w, w_w):
+00039:     """
+00040:     Args:
+00041:         x: (B, H, W, C)
+00042:         window_size: window size
+
+[CONTEXT] lines 230-271
+00230:         h_w = int(torch.div(H, self.window_size).item())
+00231:         w_w = int(torch.div(W, self.window_size).item())
+00232:         x = window_reverse(attn_windows, self.window_size, H, W, h_w, w_w)
+00233:         x = shortcut + self.drop_path(self.gamma1 * x)
+00234:         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+00235:         return x
+00236: 
+00237: 
+00238: class pyramid_trans_expr2(nn.Module):
+00239:     def __init__(self, img_size=224, num_classes=7, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+00240:         super().__init__()
+00241: 
+00242:         self.img_size = img_size
+00243:         self.num_heads = num_heads
+00244:         self.dim_head = []
+00245:         for num_head, dim in zip(num_heads, dims):
+00246:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+00247:         self.num_classes = num_classes
+00248:         self.window_size = window_size
+00249:         self.N = [win * win for win in window_size]
+00250:         self.face_landback = MobileFaceNet([112, 112], 136)
+00251:         face_landback_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+00252:                                               map_location=lambda storage, loc: storage)
+00253:         self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+00254: 
+00255:         for param in self.face_landback.parameters():
+00256:             param.requires_grad = False
+00257: 
+00258:         self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim)
+00259: 
+00260:         self.ir_back = Backbone(50, 0.0, 'ir')
+00261:         ir_checkpoint = torch.load(r'/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+00262: 
+00263:         self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+00264: 
+00265:         self.attn1 = WindowAttentionGlobal(dim=dims[0], num_heads=num_heads[0], window_size=window_size[0])
+00266:         self.attn2 = WindowAttentionGlobal(dim=dims[1], num_heads=num_heads[1], window_size=window_size[1])
+00267:         self.attn3 = WindowAttentionGlobal(dim=dims[2], num_heads=num_heads[2], window_size=window_size[2])
+00268:         self.window1 = window(window_size=window_size[0], dim=dims[0])
+00269:         self.window2 = window(window_size=window_size[1], dim=dims[1])
+00270:         self.window3 = window(window_size=window_size[2], dim=dims[2])
+00271:         self.conv1 = nn.Conv2d(in_channels=dims[0], out_channels=dims[0], kernel_size=3, stride=2, padding=1)
+
+[CONTEXT] lines 281-297
+00281: 
+00282:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+00283:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+00284:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+00285:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+00286: 
+00287:     def forward(self, x):
+00288:         x_face = F.interpolate(x, size=112)
+00289:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+00290:         x_face3 = self.last_face_conv(x_face3)
+00291:         x_face1, x_face2, x_face3 = _to_channel_last(x_face1), _to_channel_last(x_face2), _to_channel_last(x_face3)
+00292: 
+00293:         q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+00294:                      _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+00295:                      _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+00296: 
+00297:         x_ir1, x_ir2, x_ir3 = self.ir_back(x)
+
+[CONTEXT] lines 310-323
+00310:         o1, o2, o3 = self.embed_q(o1).flatten(2).transpose(1, 2), self.embed_k(o2).flatten(2).transpose(1, 2), self.embed_v(o3)
+00311: 
+00312:         o = torch.cat([o1, o2, o3], dim=1)
+00313: 
+00314:         out = self.VIT(o)
+00315:         return out
+00316: 
+00317: def compute_param_flop():
+00318:     model = pyramid_trans_expr2()
+00319:     img = torch.rand(size=(1,3,224,224))
+00320:     flops, params = profile(model, inputs=(img,))
+00321:     print(f'flops:{flops/1000**3}G,params:{params/1000**2}M')
+00322: 
+00323: 
+
+========================================================================================
+SOURCE: poster8_model
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/PosterV2_8cls.py
+sha256: 0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674
+
+----- IMPORTANT CALLS -----
+line 17: model.state_dict()
+line 20: state_dict.items()
+line 33: model.load_state_dict(model_dict)
+line 248: MobileFaceNet([112, 112], 136)
+line 249: torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar', map_location=lambda storage, loc: storage)
+line 251: self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+line 258: Backbone(50, 0.0, 'ir')
+line 259: torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+line 261: load_ir50_pretrained(self.ir_back, ir_checkpoint)
+line 315: pyramid_trans_expr2()
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 1-41
+00001: import torch
+00002: import torch.nn as nn
+00003: from torch.nn import functional as F
+00004: from .mobilefacenet import MobileFaceNet
+00005: from .ir50 import Backbone
+00006: from .pretrained_loader import load_ir50_pretrained
+00007: from .vit_model_8 import VisionTransformer, PatchEmbed
+00008: from timm.models.layers import trunc_normal_, DropPath
+00009: from thop import profile
+00010: 
+00011: def load_pretrained_weights(model, checkpoint):
+00012:     import collections
+00013:     if 'state_dict' in checkpoint:
+00014:         state_dict = checkpoint['state_dict']
+00015:     else:
+00016:         state_dict = checkpoint
+00017:     model_dict = model.state_dict()
+00018:     new_state_dict = collections.OrderedDict()
+00019:     matched_layers, discarded_layers = [], []
+00020:     for k, v in state_dict.items():
+00021:         # If the pretrained state_dict was saved as nn.DataParallel,
+00022:         # keys would contain "module.", which should be ignored.
+00023:         if k.startswith('module.'):
+00024:             k = k[7:]
+00025:         if k in model_dict and model_dict[k].size() == v.size():
+00026:             new_state_dict[k] = v
+00027:             matched_layers.append(k)
+00028:         else:
+00029:             discarded_layers.append(k)
+00030:     # new_state_dict.requires_grad = False
+00031:     model_dict.update(new_state_dict)
+00032: 
+00033:     model.load_state_dict(model_dict)
+00034:     print('load_weight', len(matched_layers))
+00035:     return model
+00036: 
+00037: def window_partition(x, window_size, h_w, w_w):
+00038:     """
+00039:     Args:
+00040:         x: (B, H, W, C)
+00041:         window_size: window size
+
+[CONTEXT] lines 228-269
+00228:         B, H, W, C = shortcut.shape
+00229:         h_w = int(torch.div(H, self.window_size).item())
+00230:         w_w = int(torch.div(W, self.window_size).item())
+00231:         x = window_reverse(attn_windows, self.window_size, H, W, h_w, w_w)
+00232:         x = shortcut + self.drop_path(self.gamma1 * x)
+00233:         x = x + self.drop_path(self.gamma2 * self.mlp(self.norm(x)))
+00234:         return x
+00235: 
+00236: class pyramid_trans_expr2(nn.Module):
+00237:     def __init__(self, img_size=224, num_classes=8, window_size=[28,14,7], num_heads=[2, 4, 8], dims=[64, 128, 256], embed_dim=768):
+00238:         super().__init__()
+00239: 
+00240:         self.img_size = img_size
+00241:         self.num_heads = num_heads
+00242:         self.dim_head = []
+00243:         for num_head, dim in zip(num_heads, dims):
+00244:             self.dim_head.append(int(torch.div(dim, num_head).item()))
+00245:         self.num_classes = num_classes
+00246:         self.window_size = window_size
+00247:         self.N = [win * win for win in window_size]
+00248:         self.face_landback = MobileFaceNet([112, 112], 136)
+00249:         face_landback_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar',
+00250:                                               map_location=lambda storage, loc: storage)
+00251:         self.face_landback.load_state_dict(face_landback_checkpoint['state_dict'])
+00252: 
+00253:         for param in self.face_landback.parameters():
+00254:             param.requires_grad = False
+00255: 
+00256:         self.VIT = VisionTransformer(depth=2, embed_dim=embed_dim, num_classes=num_classes)
+00257: 
+00258:         self.ir_back = Backbone(50, 0.0, 'ir')
+00259:         ir_checkpoint = torch.load('/home/hifza/POSTER_V2/models/pretrain/ir50.pth', map_location=lambda storage, loc: storage)
+00260: 
+00261:         self.ir_back = load_ir50_pretrained(self.ir_back, ir_checkpoint)
+00262: 
+00263:         self.attn1 = WindowAttentionGlobal(dim=dims[0], num_heads=num_heads[0], window_size=window_size[0])
+00264:         self.attn2 = WindowAttentionGlobal(dim=dims[1], num_heads=num_heads[1], window_size=window_size[1])
+00265:         self.attn3 = WindowAttentionGlobal(dim=dims[2], num_heads=num_heads[2], window_size=window_size[2])
+00266:         self.window1 = window(window_size=window_size[0], dim=dims[0])
+00267:         self.window2 = window(window_size=window_size[1], dim=dims[1])
+00268:         self.window3 = window(window_size=window_size[2], dim=dims[2])
+00269:         self.conv1 = nn.Conv2d(in_channels=dims[0], out_channels=dims[0], kernel_size=3, stride=2, padding=1)
+
+[CONTEXT] lines 279-295
+00279: 
+00280:         self.embed_q = nn.Sequential(nn.Conv2d(dims[0], 768, kernel_size=3, stride=2, padding=1),
+00281:                                      nn.Conv2d(768, 768, kernel_size=3, stride=2, padding=1))
+00282:         self.embed_k = nn.Sequential(nn.Conv2d(dims[1], 768, kernel_size=3, stride=2, padding=1))
+00283:         self.embed_v = PatchEmbed(img_size=14, patch_size=14, in_c=256, embed_dim=768)
+00284: 
+00285:     def forward(self, x):
+00286:         x_face = F.interpolate(x, size=112)
+00287:         x_face1 , x_face2, x_face3 = self.face_landback(x_face)
+00288:         x_face3 = self.last_face_conv(x_face3)
+00289:         x_face1, x_face2, x_face3 = _to_channel_last(x_face1), _to_channel_last(x_face2), _to_channel_last(x_face3)
+00290: 
+00291:         q1, q2, q3 = _to_query(x_face1, self.N[0], self.num_heads[0], self.dim_head[0]), \
+00292:                      _to_query(x_face2, self.N[1], self.num_heads[1], self.dim_head[1]), \
+00293:                      _to_query(x_face3, self.N[2], self.num_heads[2], self.dim_head[2])
+00294: 
+00295:         x_ir1, x_ir2, x_ir3 = self.ir_back(x)
+
+[CONTEXT] lines 307-318
+00307:         o1, o2, o3 = self.embed_q(o1).flatten(2).transpose(1, 2), self.embed_k(o2).flatten(2).transpose(1, 2), self.embed_v(o3)
+00308: 
+00309:         o = torch.cat([o1, o2, o3], dim=1)
+00310: 
+00311:         out = self.VIT(o)
+00312:         return out
+00313: 
+00314: def compute_param_flop():
+00315:     model = pyramid_trans_expr2()
+00316:     img = torch.rand(size=(1,3,224,224))
+00317:     flops, params = profile(model, inputs=(img,))
+00318:     print(f'flops:{flops/1000**3}G,params:{params/1000**2}M')
+
+========================================================================================
+SOURCE: mobilefacenet
+========================================================================================
+path: /home/hifza/RRL_FER/third_party/posterv2_locked_v2/models/mobilefacenet.py
+sha256: 747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff
+
+----- IMPORTANT CALLS -----
+[NONE]
+
+----- SOURCE CONTEXTS -----
+[CONTEXT] lines 10-26
+00010: 
+00011: ##################################  Original Arcface Model #############################################################
+00012: ######## ccc#######################
+00013: class Flatten(Module):
+00014:     def forward(self, input):
+00015:         return input.view(input.size(0), -1)
+00016: 
+00017: 
+00018: ##################################  MobileFaceNet #############################################################
+00019: 
+00020: class Conv_block(Module):
+00021:     def __init__(self, in_c, out_c, kernel=(1, 1), stride=(1, 1), padding=(0, 0), groups=1):
+00022:         super(Conv_block, self).__init__()
+00023:         self.conv = Conv2d(in_c, out_channels=out_c, kernel_size=kernel, groups=groups, stride=stride, padding=padding,
+00024:                            bias=False)
+00025:         self.bn = BatchNorm2d(out_c)
+00026:         self.prelu = PReLU(out_c)
+
+[CONTEXT] lines 112-130
+00112:     def forward(self, x):
+00113:         x = self.conv_6_dw(x)    #### [B, 512, 1, 1]
+00114:         x = self.conv_6_flatten(x)   #### [B, 512]
+00115:         x = self.linear(x)      #### [B, 136]
+00116:         x = self.bn(x)
+00117:         return x
+00118: 
+00119: 
+00120: class MobileFaceNet(Module):
+00121:     def __init__(self, input_size, embedding_size=512, output_name="GDC"):
+00122:         super(MobileFaceNet, self).__init__()
+00123:         assert output_name in ["GNAP", 'GDC']
+00124:         assert input_size[0] in [112]
+00125:         self.conv1 = Conv_block(3, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1))
+00126:         self.conv2_dw = Conv_block(64, 64, kernel=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+00127:         self.conv_23 = Depth_Wise(64, 64, kernel=(3, 3), stride=(2, 2), padding=(1, 1), groups=128)
+00128:         self.conv_3 = Residual(64, num_block=4, groups=128, kernel=(3, 3), stride=(1, 1), padding=(1, 1))
+00129:         self.conv_34 = Depth_Wise(64, 128, kernel=(3, 3), stride=(2, 2), padding=(1, 1), groups=256)
+00130:         self.conv_4 = Residual(128, num_block=6, groups=256, kernel=(3, 3), stride=(1, 1), padding=(1, 1))
+
+[CONTEXT] lines 169-185
+00169:         # print(out.shape)
+00170:         out = self.conv_5(out)  # [128, 7, 7]
+00171:         # print(out.shape)
+00172:         conv_features = self.conv_6_sep(out)    ##### [B, 512, 7, 7]
+00173:         out = self.output_layer(conv_features)  ##### [B, 136]
+00174:         return out3, out4, conv_features
+00175: 
+00176: 
+00177: # model = MobileFaceNet([112, 112],136)
+00178: # input = torch.ones(8,3,112,112).cuda()
+00179: # model = model.cuda()
+00180: # x = model(input)
+00181: # import numpy as np
+00182: # parameters = model.parameters()
+00183: # parameters = sum([np.prod(p.size()) for p in parameters]) / 1_000_000
+00184: # print('Total Parameters: %.3fM' % parameters)
+00185: #
+
+========================================================================================
+FINAL STATUS: PASS

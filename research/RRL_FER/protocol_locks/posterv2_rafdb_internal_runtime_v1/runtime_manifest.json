@@ -1,0 +1,234 @@
+{
+  "entrypoint": "/home/hifza/POSTER_V2/main_rafdb_internal_dev_control.py",
+  "poster_git_commit": "c4247d40990eac3b9a11ae5c5930ce633a2f9db9",
+  "poster_git_status_at_lock": [
+    "M data_preprocessing/sam.py",
+    " D log/save_log_here",
+    " M models/PosterV2_7cls.py",
+    " M models/PosterV2_8cls.py",
+    "?? __pycache__/",
+    "?? aggregate_posterv2_final_results.py",
+    "?? baseline_lock/",
+    "?? checkpoint/[06-17]-[19-39]-model.pth",
+    "?? checkpoint/[06-17]-[19-39]-model_best.pth",
+    "?? checkpoint/[06-21]-[18-01]-model.pth",
+    "?? checkpoint/[06-21]-[18-01]-model_best.pth",
+    "?? checkpoint/[06-25]-[02-19]-model.pth",
+    "?? checkpoint/[06-25]-[02-19]-model_best.pth",
+    "?? data_preprocessing/__pycache__/",
+    "?? data_preprocessing/sam.py.before_resume_fix",
+    "?? datasets/",
+    "?? evaluate_expw_test.py",
+    "?? evaluate_fer2013_private.py",
+    "?? evaluation/",
+    "?? launch_expw_test_eval.sh",
+    "?? launch_fer2013_private_eval.sh",
+    "?? launch_posterv2_affectnet7_seed.sh",
+    "?? launch_posterv2_affectnet7_seed42.sh",
+    "?? launch_posterv2_affectnet8_seed.sh",
+    "?? launch_posterv2_expw_seed.sh",
+    "?? launch_posterv2_fer2013_seed.sh",
+    "?? launch_posterv2_rafdb_code_sam_seed.sh",
+    "?? launch_posterv2_rafdb_code_sam_seed42.sh",
+    "?? launch_posterv2_rafdb_paper_seed.sh",
+    "?? lock_posterv2_final_baseline.py",
+    "?? logs/",
+    "?? main_8_locked_es.py",
+    "?? main_affectnet7_locked_full_eval.py",
+    "?? main_affectnet7_locked_full_eval.py.before_rafdb_generation",
+    "?? main_affectnet7_locked_full_eval.py.before_scheduler_fix",
+    "?? main_affectnet8_locked_full_eval.py",
+    "?? main_expw_locked_full_eval.py",
+    "?? main_fer2013_locked_full_eval.py",
+    "?? main_locked_es.py",
+    "?? main_rafdb_locked_full_eval.py",
+    "?? main_rafdb_locked_full_eval.py.before_paper_faithful_adam",
+    "?? main_rafdb_official_code_full_eval.py",
+    "?? main_rafdb_official_code_full_eval.py.before_fer2013_generation",
+    "?? models/PosterV2_7cls.py.before_ir50_fix",
+    "?? models/PosterV2_8cls.py.before_ir50_fix",
+    "?? models/__pycache__/",
+    "?? models/pretrain/ir50.pth",
+    "?? models/pretrain/mobilefacenet_model_best.pth.tar",
+    "?? models/pretrained_loader.py",
+    "?? msc/",
+    "?? results/",
+    "?? rrl_audit/"
+  ],
+  "poster_root": "/home/hifza/POSTER_V2",
+  "purpose": "Pure POSTER++ RAF-DB 10429/1842 internal development control",
+  "records": [
+    {
+      "active_path": "/home/hifza/POSTER_V2/data_preprocessing/sam.py",
+      "kind": "source",
+      "relative_path": "data_preprocessing/sam.py",
+      "sha256": "cf849c7073558bab305f48eb19a39f92be812e17be78fc2658294121a54f3d3e",
+      "size_bytes": 4206,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/data_preprocessing/sam.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/datasets/__init__.py",
+      "kind": "source",
+      "relative_path": "datasets/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/datasets/__init__.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/datasets/affectnet8_manifest.py",
+      "kind": "source",
+      "relative_path": "datasets/affectnet8_manifest.py",
+      "sha256": "3a0f5b199e020c3b9b6b65b646bfd61ece6878c901085a1be1f9e0b0ee361fb6",
+      "size_bytes": 4428,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/datasets/affectnet8_manifest.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/datasets/affectnet_manifest.py",
+      "kind": "source",
+      "relative_path": "datasets/affectnet_manifest.py",
+      "sha256": "5f1bc37c9a3e6e338ac8ddc17f6b8c9fa360d5432d46507985375dca91becab1",
+      "size_bytes": 3859,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/datasets/affectnet_manifest.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/datasets/expw_manifest.py",
+      "kind": "source",
+      "relative_path": "datasets/expw_manifest.py",
+      "sha256": "e83d08d75adc11c0ead19d7cdf351102e29afe74ab624b75816942f98b95f79c",
+      "size_bytes": 4650,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/datasets/expw_manifest.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/datasets/fer2013_manifest.py",
+      "kind": "source",
+      "relative_path": "datasets/fer2013_manifest.py",
+      "sha256": "cd18d2ff314222882833353090bab0d5f08652653cbb4ab382e3a5cb683dd110",
+      "size_bytes": 5223,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/datasets/fer2013_manifest.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/datasets/rafdb_manifest.py",
+      "kind": "source",
+      "relative_path": "datasets/rafdb_manifest.py",
+      "sha256": "d215b4026b51dc9215fc7b25a909a5b56a0187603bb3e00da72e14b5c269467e",
+      "size_bytes": 4140,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/datasets/rafdb_manifest.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/evaluation/__init__.py",
+      "kind": "source",
+      "relative_path": "evaluation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/evaluation/__init__.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/evaluation/fer_metrics.py",
+      "kind": "source",
+      "relative_path": "evaluation/fer_metrics.py",
+      "sha256": "448002bd2802fa1366954d4a96d55d1c1cb6cdfd402de9a85a329ca2f114a0eb",
+      "size_bytes": 14158,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/evaluation/fer_metrics.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/main_rafdb_internal_dev_control.py",
+      "kind": "source",
+      "relative_path": "main_rafdb_internal_dev_control.py",
+      "sha256": "d590b558fe1b026dd908b8decdcd74b2ceccba8eb8136ba15ec48e7b0f68a181",
+      "size_bytes": 28399,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/main_rafdb_internal_dev_control.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/main_rafdb_official_code_full_eval.py",
+      "kind": "source",
+      "relative_path": "main_rafdb_official_code_full_eval.py",
+      "sha256": "78d027119cf160a3223b0e865ae9c830ebc57168fb87655ff5dd8ab9c642fcfa",
+      "size_bytes": 24051,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/main_rafdb_official_code_full_eval.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/PosterV2_7cls.py",
+      "kind": "source",
+      "relative_path": "models/PosterV2_7cls.py",
+      "sha256": "68a725a8959756e34eab5bf33a978613c0a5d2bf4905463e5c3fe1f9eff64a4f",
+      "size_bytes": 13419,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/PosterV2_7cls.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/PosterV2_8cls.py",
+      "kind": "source",
+      "relative_path": "models/PosterV2_8cls.py",
+      "sha256": "0643a5ce84290e774eaa7f4f67e7c72c1ece06280bae0408b1a2e5619e7a1674",
+      "size_bytes": 13434,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/PosterV2_8cls.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/ir50.py",
+      "kind": "source",
+      "relative_path": "models/ir50.py",
+      "sha256": "fc259ee95dc1a2fc999f000fbcf522d87f14905b40acf4bc487b7785b5dcee00",
+      "size_bytes": 9869,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/ir50.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/matrix.py",
+      "kind": "source",
+      "relative_path": "models/matrix.py",
+      "sha256": "85370071e27c9a0de76f5ea28f9c659785a7a7107ab3c04cea1c73f39cd4bf72",
+      "size_bytes": 1996,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/matrix.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/mobilefacenet.py",
+      "kind": "source",
+      "relative_path": "models/mobilefacenet.py",
+      "sha256": "747818ba7b96dcbb900c125a076c186573921402774e8901a3171c3145071bff",
+      "size_bytes": 7430,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/mobilefacenet.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/pretrained_loader.py",
+      "kind": "source",
+      "relative_path": "models/pretrained_loader.py",
+      "sha256": "83817430613e9827b3f5f36aa62a6595fd6f4b7f8da6f6bb5d5d101d562897b7",
+      "size_bytes": 4025,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/pretrained_loader.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/vit_model.py",
+      "kind": "source",
+      "relative_path": "models/vit_model.py",
+      "sha256": "18a51b879a7ed5ea60c9b322d17ed64dac0b2fb4cad6c4d6c9d681afdb5f88f2",
+      "size_bytes": 32876,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/vit_model.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/vit_model_8.py",
+      "kind": "source",
+      "relative_path": "models/vit_model_8.py",
+      "sha256": "ae61650d34098ee8b91a460c49f8b73a3bf5408cda274f01ffb45ead4c68d6a2",
+      "size_bytes": 32874,
+      "snapshot_path": "/home/hifza/RRL_FER/protocol_locks/posterv2_rafdb_internal_runtime_v1/source_snapshot/models/vit_model_8.py"
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/pretrain/ir50.pth",
+      "kind": "weight",
+      "relative_path": "models/pretrain/ir50.pth",
+      "sha256": "f696a1d2216439c05dec042b42249a1c835f4a2106b91e14fbf09ed0fbd8acfa",
+      "size_bytes": 174472765,
+      "snapshot_path": null
+    },
+    {
+      "active_path": "/home/hifza/POSTER_V2/models/pretrain/mobilefacenet_model_best.pth.tar",
+      "kind": "weight",
+      "relative_path": "models/pretrain/mobilefacenet_model_best.pth.tar",
+      "sha256": "b994af026bfddbafc507a6f1c8737a9896bab20ed2b0cfb6ae90b81736970313",
+      "size_bytes": 12281146,
+      "snapshot_path": null
+    }
+  ],
+  "rrlfer_git_commit": "7e17149351ab3fcaca59733dbfa5a1d91ea9a4ec",
+  "source_file_count": 19,
+  "status": "LOCKED",
+  "weight_file_count": 2
+}

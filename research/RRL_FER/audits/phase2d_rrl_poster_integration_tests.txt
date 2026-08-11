@@ -1,0 +1,41 @@
+test_core_output_contract (tests.unit.test_crrf_primitives.TestCRRFCore) ... ok
+test_zero_reliability_produces_zero_evidence (tests.unit.test_crrf_primitives.TestCRRFCore) ... ok
+test_diffusion_is_region_permutation_equivariant (tests.unit.test_crrf_primitives.TestEvidenceDiffusion) ... ok
+test_gradient_reaches_regional_tokens (tests.unit.test_crrf_primitives.TestEvidenceDiffusion) ... ok
+test_pairwise_js_is_symmetric_and_bounded (tests.unit.test_crrf_primitives.TestEvidenceDiffusion) ... ok
+test_zero_diffusion_is_identity (tests.unit.test_crrf_primitives.TestEvidenceDiffusion) ... ok
+test_zero_reliability_isolates_region (tests.unit.test_crrf_primitives.TestEvidenceDiffusion) ... ok
+test_flip_permutation_is_an_involution (tests.unit.test_crrf_primitives.TestRegionField) ... ok
+test_region_field_is_differentiable (tests.unit.test_crrf_primitives.TestRegionField) ... ok
+test_soft_partition_matches_face_support (tests.unit.test_crrf_primitives.TestRegionField) ... ok
+test_token_shapes_and_finiteness (tests.unit.test_crrf_primitives.TestRegionalTokens) ... ok
+test_targeted_degradation_is_localized (tests.unit.test_crrf_reliability.TestAvailabilityTargets) ... ok
+test_reasoner_contract_for_seven_classes (tests.unit.test_crrf_reliability.TestCRRFReasoner) ... ok
+test_zero_override_removes_regional_evidence (tests.unit.test_crrf_reliability.TestCRRFReasoner) ... ok
+test_exact_zero_suppression (tests.unit.test_crrf_reliability.TestReliabilityFactorization) ... ok
+test_factor_head_contract (tests.unit.test_crrf_reliability.TestReliabilityFactorization) ... ok
+test_multiplicative_factorization (tests.unit.test_crrf_reliability.TestReliabilityFactorization) ... ok
+test_flip_alignment_restores_correspondence (tests.unit.test_crrf_reliability.TestStabilityTargets) ... ok
+test_identical_views_have_unit_stability (tests.unit.test_crrf_reliability.TestStabilityTargets) ... ok
+test_semantic_disagreement_reduces_stability (tests.unit.test_crrf_reliability.TestStabilityTargets) ... ok
+test_only_positive_evidence_drop_is_rewarded (tests.unit.test_crrf_reliability.TestUsefulnessTargets) ... ok
+test_each_intervention_removes_one_region (tests.unit.test_crrf_intervention.TestCounterfactualProbe) ... ok
+test_output_contract (tests.unit.test_crrf_intervention.TestCounterfactualProbe) ... ok
+test_vectorized_probe_matches_explicit_loop (tests.unit.test_crrf_intervention.TestCounterfactualProbe) ... ok
+test_consensus_has_negligible_conflict (tests.unit.test_crrf_intervention.TestReliabilityDiagnostics) ... ok
+test_diagnostics_are_region_permutation_invariant (tests.unit.test_crrf_intervention.TestReliabilityDiagnostics) ... ok
+test_low_reliability_and_entropy_increase_insufficiency (tests.unit.test_crrf_intervention.TestReliabilityDiagnostics) ... ok
+test_reliable_disagreement_increases_conflict (tests.unit.test_crrf_intervention.TestReliabilityDiagnostics) ... ok
+test_disabled_mode_is_exact_identity (tests.unit.test_crrf_intervention.TestResidualFusion) ... ok
+test_scale_is_nonnegative_and_trainable (tests.unit.test_crrf_intervention.TestResidualFusion) ... ok
+test_zero_regional_evidence_is_identity (tests.unit.test_crrf_intervention.TestResidualFusion) ... ok
+test_single_pass_capture_contract (tests.unit.test_rrl_poster_integration.TestPosterFeatureBridge) ... ok
+test_active_output_contract (tests.unit.test_rrl_poster_integration.TestRRLPosterIntegration) ... ok
+test_classification_gradient_does_not_train_reliability_heads (tests.unit.test_rrl_poster_integration.TestRRLPosterIntegration) ... ok
+test_disabled_mode_returns_exact_baseline_logits (tests.unit.test_rrl_poster_integration.TestRRLPosterIntegration) ... ok
+test_zero_reliability_active_path_is_identity (tests.unit.test_rrl_poster_integration.TestRRLPosterIntegration) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.117s
+
+OK

@@ -1,0 +1,44 @@
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+===== RRL-FER PHASE 2K REAL TWO-VIEW BATCH =====
+CUDA_VISIBLE_DEVICES: 1
+Device: NVIDIA GeForce RTX 4090
+[IMAGE 0] /home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0081.png
+[IMAGE 1] /home/hifza/Datasets/Drowsy_Datasets/DnD/train/drowsy/A0097.png
+[PASS] Student batch: (2, 3, 224, 224)
+[PASS] Teacher batch: (2, 3, 224, 224)
+[PASS] Degradation fields: (2, 1, 14, 14)
+[PASS] Mixed per-sample permutations: [[0, 1, 2, 3, 4, 5], [1, 0, 2, 3, 5, 4]]
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+[LOSS] total: 2.82670665
+[LOSS] classification: 2.00091362
+[LOSS] availability: 0.71658725
+[LOSS] stability: 0.00782377
+[LOSS] usefulness: 0.10138192
+[PASS] Automatic student and teacher landmarks.
+[PASS] Batched flip correspondence reached the stability target.
+[PASS] Reliability heads received finite nonzero gradients.
+[PASS] Frozen teacher received no gradients.
+[INFO] Pre-clipping gradient norm: 23.66127586
+[INFO] Student availability-target range: 0.516266 to 0.991137
+[INFO] Peak allocated GPU memory: 0.745 GiB
+
+========================================================================================
+FINAL STATUS
+========================================================================================
+PASS
+Real raw-image two-view RRL-P training batch completed.
+JSON report: /home/hifza/RRL_FER/audits/phase2/phase2k_real_twoview_batch_smoke.json

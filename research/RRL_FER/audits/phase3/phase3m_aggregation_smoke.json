@@ -1,0 +1,83 @@
+{
+  "architecture": "RRL-P",
+  "dataset": "rafdb",
+  "records": [
+    {
+      "accuracy": 0.14285714285714285,
+      "brier": 0.98606276512146,
+      "dataset": "rafdb",
+      "ece": 0.2963054169501577,
+      "macro_f1": 0.09581529581529581,
+      "mean_confidence": 0.4391625438417707,
+      "nll": 2.3127782004220143,
+      "normalized_mean_entropy": 0.7625169356817766,
+      "path": "audits/phase3/phase3m_rafdb_evaluation_smoke.json",
+      "seed": 42,
+      "split": "test",
+      "weighted_f1": 0.1764790764790765
+    }
+  ],
+  "seeds": [
+    42
+  ],
+  "split": "test",
+  "status": "PASS",
+  "summary": {
+    "accuracy": {
+      "count": 1,
+      "maximum": 0.14285714285714285,
+      "mean": 0.14285714285714285,
+      "minimum": 0.14285714285714285,
+      "std": null
+    },
+    "brier": {
+      "count": 1,
+      "maximum": 0.98606276512146,
+      "mean": 0.98606276512146,
+      "minimum": 0.98606276512146,
+      "std": null
+    },
+    "ece": {
+      "count": 1,
+      "maximum": 0.2963054169501577,
+      "mean": 0.2963054169501577,
+      "minimum": 0.2963054169501577,
+      "std": null
+    },
+    "macro_f1": {
+      "count": 1,
+      "maximum": 0.09581529581529581,
+      "mean": 0.09581529581529581,
+      "minimum": 0.09581529581529581,
+      "std": null
+    },
+    "mean_confidence": {
+      "count": 1,
+      "maximum": 0.4391625438417707,
+      "mean": 0.4391625438417707,
+      "minimum": 0.4391625438417707,
+      "std": null
+    },
+    "nll": {
+      "count": 1,
+      "maximum": 2.3127782004220143,
+      "mean": 2.3127782004220143,
+      "minimum": 2.3127782004220143,
+      "std": null
+    },
+    "normalized_mean_entropy": {
+      "count": 1,
+      "maximum": 0.7625169356817766,
+      "mean": 0.7625169356817766,
+      "minimum": 0.7625169356817766,
+      "std": null
+    },
+    "weighted_f1": {
+      "count": 1,
+      "maximum": 0.1764790764790765,
+      "mean": 0.1764790764790765,
+      "minimum": 0.1764790764790765,
+      "std": null
+    }
+  }
+}

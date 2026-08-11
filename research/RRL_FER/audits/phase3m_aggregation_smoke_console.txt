@@ -1,0 +1,11 @@
+FINAL STATUS: PASS
+Dataset: rafdb
+Seeds: [42]
+accuracy: 0.142857 ± N/A (n=1)
+macro_f1: 0.095815 ± N/A (n=1)
+weighted_f1: 0.176479 ± N/A (n=1)
+nll: 2.312778 ± N/A (n=1)
+brier: 0.986063 ± N/A (n=1)
+ece: 0.296305 ± N/A (n=1)
+mean_confidence: 0.439163 ± N/A (n=1)
+normalized_mean_entropy: 0.762517 ± N/A (n=1)

@@ -1,0 +1,35 @@
+===== RRL-P TRAINING =====
+Dataset: rafdb
+Device: cuda:0
+Seed: 42
+Output: /home/hifza/RRL_FER/audits/phase3/phase3k_rafdb_tiny_overfit
+CUDA_VISIBLE_DEVICES: 1
+/home/hifza/miniconda3/envs/rrlfer/lib/python3.9/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+IR50 pretrained loading:
+  Loaded tensors:             292
+  Missing active tensors:     0
+  Missing unused tensors:     10
+  Shape mismatches:           0
+  Active parameter coverage:  100.00%
+  Skipped checkpoint tensors: 57
+[RESUME] epoch=60
+
+========================================================================================
+FINAL STATUS: PASS
+Best accuracy: 1.000000
+Best macro-F1: 1.000000
+Summary: /home/hifza/RRL_FER/audits/phase3/phase3k_rafdb_tiny_overfit/training_summary.json
+
+========================================================================================
+Tiny-overfit best accuracy: 1.000000
+Required accuracy: 0.950000
+FINAL STATUS: PASS
+Result: /home/hifza/RRL_FER/audits/phase3/phase3k_rafdb_tiny_overfit/tiny_overfit_result.json

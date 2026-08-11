@@ -1,0 +1,13 @@
+RRL-FER Phase 1B.0 completed successfully.
+
+Date: 2026-08-05T22:35:03+08:00
+Branch: phase1/baseline-adaptation
+Revision before commit: 0f7fe3d7605196e1ae076aa85423dafd0d5bc0a6
+
+Locked:
+- docs/RRL_FER_RESEARCH_NOVELTY_CHARTER_v1.md
+- docs/RRL_FER_NOVELTY_CHARTER_SHA256SUMS
+
+Updated:
+- docs/DECISION_REGISTER.md
+- docs/CHANGELOG.md
