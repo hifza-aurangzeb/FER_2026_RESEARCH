@@ -22,3 +22,4 @@ FERMam-main/results_summary/
 .idea/
 .DS_Store
 Thumbs.db
+*.pth.tar
