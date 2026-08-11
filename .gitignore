@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Model weights
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+
+# Generated experiments
+**/results/
+**/results_standardized_2026/
+**/checkpoint/
+**/checkpoints/
+**/logs/
+**/log/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.before_*
+*.bak
+*.backup
+*~
