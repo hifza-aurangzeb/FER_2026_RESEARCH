@@ -1,0 +1,25 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Training runtime artifacts
+FERMam-main/logs/
+FERMam-main/checkpoint/
+FERMam-main/results/
+FERMam-main/results_summary/
+
+# Common model/checkpoint files
+*.pth
+*.pt
+*.ckpt
+
+# Runtime logs
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.pth.tar

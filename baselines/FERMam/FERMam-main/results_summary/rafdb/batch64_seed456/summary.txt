@@ -1,0 +1,7 @@
+checkpoint: checkpoint/rafdb_imagefolder_single_gpu_bs64_seed456/best_model.pth
+test_loss: 0.343005
+test_accuracy: 0.917862
+macro_f1: 0.872878
+weighted_f1: 0.917311
+classes: ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise']
+class_to_idx: {'angry': 0, 'disgust': 1, 'fear': 2, 'happy': 3, 'neutral': 4, 'sad': 5, 'surprise': 6}
