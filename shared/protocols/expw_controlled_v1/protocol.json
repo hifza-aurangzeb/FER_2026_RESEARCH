@@ -1,0 +1,39 @@
+{
+  "protocol": "ExpW_CONTROLLED_v1",
+  "source_protocol": "ExpW_LOCKED_v1.0",
+  "source_manifest": "/home/hifza/Datasets/DATASET_AUDITS/expw/expw_locked_v1_train_manifest.csv",
+  "source_manifest_sha256": "823170b141abc038b4b4b95996b29d535467f6ed42aa14c80d7c556b7a221f5f",
+  "split_strategy": "Deterministic class-stratified 10% validation split from the locked ExpW training manifest. Within each class, samples are sorted by SHA256('EXPW_CONTROLLED_V1|<split_id>'); the first round(0.10*N_class) samples form validation.",
+  "test_policy": "ExpW locked test split is never used for optimization, early stopping, hyperparameter selection, or checkpoint selection.",
+  "label_mapping": {
+    "0": "neutral",
+    "1": "happy",
+    "2": "sad",
+    "3": "surprise",
+    "4": "fear",
+    "5": "disgust",
+    "6": "angry"
+  },
+  "source_train_samples": 64253,
+  "controlled_train_samples": 57827,
+  "controlled_val_samples": 6426,
+  "heldout_test_samples": 9091,
+  "train_class_counts": {
+    "neutral": 21976,
+    "happy": 19237,
+    "sad": 6652,
+    "surprise": 4449,
+    "fear": 685,
+    "disgust": 2516,
+    "angry": 2312
+  },
+  "val_class_counts": {
+    "neutral": 2442,
+    "happy": 2138,
+    "sad": 739,
+    "surprise": 494,
+    "fear": 76,
+    "disgust": 280,
+    "angry": 257
+  }
+}
