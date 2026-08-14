@@ -23,6 +23,7 @@ from data_preprocessing.sam import SAM
 from evaluation.fer_metrics import compute_fer_metrics
 from models.emotion_hyp import pyramid_trans_expr
 from utils import LabelSmoothingCrossEntropy
+from pretrained_contract import prepare_pretrained_contract
 
 
 CLASS_NAMES = [
@@ -445,6 +446,8 @@ def evaluate_validation(
 def main():
     args = parse_args()
     set_seed(args.seed)
+
+    pretrained_artifacts = prepare_pretrained_contract()
 
     if not torch.cuda.is_available():
         raise RuntimeError(
@@ -894,6 +897,7 @@ def main():
                 len(val_dataset)
             ),
             "test_access_during_training": False,
+            "pretrained_artifacts": pretrained_artifacts,
             "best_accuracy": best_accuracy,
             "best_epoch": best_epoch,
             "validation_metrics": (

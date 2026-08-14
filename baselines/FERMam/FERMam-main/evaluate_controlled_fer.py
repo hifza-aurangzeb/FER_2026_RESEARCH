@@ -19,6 +19,7 @@ from evaluation.fer_metrics import (
     save_fer_evaluation,
 )
 from models.emotion_hyp import pyramid_trans_expr
+from pretrained_contract import prepare_pretrained_contract
 
 
 CLASS_NAMES = [
@@ -165,6 +166,8 @@ def get_logits(model_output):
 def main():
     args = parse_args()
     set_seed(args.seed)
+
+    prepare_pretrained_contract()
 
     if not torch.cuda.is_available():
         raise RuntimeError(
